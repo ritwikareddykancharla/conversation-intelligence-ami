@@ -11,7 +11,10 @@ from __future__ import annotations
 import base64
 import json
 import os
+import time
 from typing import Any
+
+import boto3
 
 from conv_intel.bedrock_extractor import (
     BASELINE_MODEL_ID,
@@ -25,11 +28,31 @@ from conv_intel.diarization import (
     format_raw_transcript,
     parse_custom_transcript,
 )
-from conv_intel.schemas import AnalyzeRequest, AnalyzeResponse
+from conv_intel.schemas import AnalyzeRequest, AnalyzeResponse, TtsRequest
 
 _MEETINGS = load_ami_meetings()
 _BENCHMARK = load_benchmark_results()
 _EXTRACTOR = BedrockMeetingExtractor()
+_POLLY_CLIENT: Any = None
+
+
+def _synthesize_polly_mp3(text: str, voice_id: str) -> tuple[bytes, float]:
+    global _POLLY_CLIENT
+    t0 = time.perf_counter()
+    if os.getenv("CONV_INTEL_OFFLINE", "0") == "1":
+        # Minimal valid ID3/MP3 frame stub for offline unit tests
+        return b"ID3\x03\x00\x00\x00\x00\x00\x00\xff\xfb\x90\x00" + b"\x00" * 64, 1.0
+    if _POLLY_CLIENT is None:
+        _POLLY_CLIENT = boto3.client("polly", region_name=os.getenv("AWS_REGION", "us-west-2"))
+    resp = _POLLY_CLIENT.synthesize_speech(
+        Text=text[:900],
+        OutputFormat="mp3",
+        VoiceId=voice_id,
+        Engine="neural",
+    )
+    audio_bytes = resp["AudioStream"].read()
+    latency_ms = round((time.perf_counter() - t0) * 1000.0, 1)
+    return audio_bytes, latency_ms
 
 
 def _json_response(status: int, payload: Any) -> dict[str, Any]:
@@ -200,5 +223,27 @@ def handler(event: dict[str, Any], _context: Any = None) -> dict[str, Any]:
             if "RateLimit" in err_msg or "Throttling" in err_msg or "budget" in err_msg.lower():
                 return _json_response(429, {"error": f"Bedrock rate limit reached: {err_msg}"})
             return _json_response(500, {"error": f"Live Bedrock analysis failed: {err_msg}"})
+
+    if path == "/api/tts" and method == "POST":
+        try:
+            body = _parse_body(event)
+            req = TtsRequest(**body)
+        except Exception as exc:  # noqa: BLE001
+            return _json_response(400, {"error": f"Invalid TTS request: {exc}"})
+        try:
+            audio_bytes, latency_ms = _synthesize_polly_mp3(req.text.strip(), req.voice_id)
+            return _json_response(
+                200,
+                {
+                    "audio_base64": base64.b64encode(audio_bytes).decode("ascii"),
+                    "content_type": "audio/mpeg",
+                    "voice_id": req.voice_id,
+                    "engine": "neural",
+                    "latency_ms": latency_ms,
+                    "chars": len(req.text.strip()),
+                },
+            )
+        except Exception as exc:  # noqa: BLE001
+            return _json_response(500, {"error": f"Polly TTS synthesis failed: {exc}"})
 
     return _json_response(404, {"error": f"Route not found: {method} {path}"})

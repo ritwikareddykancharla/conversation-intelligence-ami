@@ -139,6 +139,18 @@ let autoPlayTimer = null;
 let archZoom = 1.0;
 let transcriptView = "diarized";
 let sourceMode = "ami";
+let activeMeeting = null;
+let activePlayheadRaf = null;
+let exClipRange = { meetingId: "ES2004d", start: 0, end: 22 };
+let currentRecapScript = "";
+let liveTtsBlobUrl = null;
+
+function formatClock(sec) {
+  const s = Math.max(0, Number(sec) || 0);
+  const mins = Math.floor(s / 60);
+  const rem = (s % 60).toFixed(1).padStart(4, "0");
+  return `${String(mins).padStart(2, "0")}:${rem}`;
+}
 
 function esc(str) {
   return String(str ?? "")
@@ -285,6 +297,19 @@ function renderHeroAndExample() {
   let startIdx = showcaseMtg.turns.findIndex((t) => t.has_overlap);
   startIdx = Math.max(0, startIdx - 1);
   const snippet = showcaseMtg.turns.slice(startIdx, startIdx + 6);
+
+  // Wire §01 real AMI audio clip player to this exact 6-turn window
+  const exStart = snippet[0]?.start ?? 0;
+  const exEnd = Math.max(...snippet.map((t) => t.end ?? t.start + 2), exStart + 8);
+  exClipRange = { meetingId: showcaseMtg.meeting_id, start: exStart, end: exEnd };
+  const exAudio = document.getElementById("ex-audio-player");
+  if (exAudio) {
+    exAudio.src = `./audio/ami/${encodeURIComponent(showcaseMtg.meeting_id)}.mp3`;
+  }
+  const exMeta = document.getElementById("ex-audio-meta");
+  if (exMeta) {
+    exMeta.textContent = `Real AMI ${showcaseMtg.meeting_id} recording · ${exStart.toFixed(1)}s–${exEnd.toFixed(1)}s (${(exEnd - exStart).toFixed(1)}s excerpt)`;
+  }
 
   const rawBlob = snippet.map((t) => t.whisper_small_text || t.ref_text).join(" ");
   document.getElementById("example-raw-box").innerHTML = `<p style="color:var(--ink-muted);">"${esc(rawBlob)}"</p>`;
@@ -456,12 +481,95 @@ function renderBenchmarks() {
   });
 }
 
-/* §03 Workbench: Timeline, Transcript, Pre-loaded & Live Bedrock Results */
+/* §03 Workbench: Timeline, Synchronized Real Audio, Transcript & Live Bedrock Results */
+function seekAndPlayMeeting(startSec) {
+  const audio = document.getElementById("ami-audio-player");
+  if (!audio || !audio.src) return;
+  const target = Math.max(0, Number(startSec) || 0);
+  const doSeek = () => {
+    audio.currentTime = target;
+    audio.play().catch(() => {});
+  };
+  if (audio.readyState >= 1) {
+    doSeek();
+  } else {
+    audio.addEventListener("loadedmetadata", doSeek, { once: true });
+    audio.load();
+  }
+}
+
+function updateAudioSync() {
+  const audio = document.getElementById("ami-audio-player");
+  const mtg = activeMeeting;
+  if (!audio || !mtg) return;
+  const dur = Math.max(mtg.window_duration_sec || audio.duration || 60, 1);
+  const now = audio.currentTime || 0;
+  const pct = Math.max(0, Math.min(100, (now / dur) * 100));
+
+  const badge = document.getElementById("audio-time-badge");
+  if (badge) badge.textContent = `${formatClock(now)} / ${formatClock(dur)}`;
+
+  document.querySelectorAll(".lane-playhead").forEach((ph) => {
+    ph.style.left = `${pct.toFixed(2)}%`;
+    ph.classList.toggle("visible", now > 0 || !audio.paused);
+  });
+
+  const activeTurns = mtg.turns.filter((t) => now >= t.start && now <= t.end + 0.15);
+  const speakingEl = document.getElementById("audio-now-speaking");
+  if (speakingEl) {
+    if (activeTurns.length > 0) {
+      const uniq = [...new Set(activeTurns.map((t) => t.diarized_speaker))];
+      const pills = uniq
+        .map((s) => `<span class="spk-pill ${spkClass(s)}">${esc(s)}</span>`)
+        .join("");
+      const ov = uniq.length > 1 || activeTurns.some((t) => t.has_overlap)
+        ? `<span class="ov-pill">OVERLAP</span>`
+        : "";
+      speakingEl.innerHTML = `Now speaking: ${pills}${ov}`;
+    } else if (!audio.paused) {
+      speakingEl.textContent = "Pause between speaker turns...";
+    } else {
+      speakingEl.textContent = "Click Play or any speaker bar / transcript line to listen";
+    }
+  }
+
+  const activeIds = new Set(activeTurns.map((t) => String(t.turn_idx)));
+  let firstMatched = null;
+  document.querySelectorAll("#wb-transcript .transcript-line[data-turn-idx]").forEach((el) => {
+    const isAct = activeIds.has(el.dataset.turnIdx);
+    el.classList.toggle("active-turn", isAct);
+    if (isAct && !firstMatched) firstMatched = el;
+  });
+  if (firstMatched && !audio.paused) {
+    const box = document.getElementById("wb-transcript");
+    if (box) {
+      const top = firstMatched.offsetTop - box.offsetTop;
+      if (top < box.scrollTop || top + firstMatched.offsetHeight > box.scrollTop + box.clientHeight) {
+        box.scrollTo({ top: Math.max(0, top - 48), behavior: "smooth" });
+      }
+    }
+  }
+}
+
 function renderTimeline(mtg) {
+  activeMeeting = mtg;
   const dur = Math.max(mtg.window_duration_sec || 60, 1);
   const speakers = [...new Set(mtg.turns.map((t) => t.diarized_speaker))].sort();
   document.getElementById("timeline-meta").textContent =
     `${mtg.meeting_id} · ${dur.toFixed(1)}s window · ${mtg.num_turns} turns · ${mtg.num_overlap_intervals} real acoustic overlaps`;
+
+  const audio = document.getElementById("ami-audio-player");
+  if (audio) {
+    audio.pause();
+    audio.src = `./audio/ami/${encodeURIComponent(mtg.meeting_id)}.mp3`;
+    audio.load();
+  }
+  const trackTag = document.getElementById("audio-track-tag");
+  if (trackTag) trackTag.textContent = `AMI ${mtg.meeting_id} · 16 kHz Audio`;
+  const badge = document.getElementById("audio-time-badge");
+  if (badge) badge.textContent = `00:00.0 / ${formatClock(dur)}`;
+  const speakingEl = document.getElementById("audio-now-speaking");
+  if (speakingEl) speakingEl.textContent = "Click Play or any speaker bar / transcript line to listen";
 
   const legendPills = speakers
     .map((s) => `<span class="spk-pill ${spkClass(s)}">${esc(s.replace("Speaker ", ""))}</span>`)
@@ -484,16 +592,20 @@ function renderTimeline(mtg) {
         .map((t) => {
           const left = (t.start / dur) * 100;
           const width = Math.max(0.9, ((t.end - t.start) / dur) * 100);
-          const title = `[${t.start.toFixed(1)}s-${t.end.toFixed(1)}s] ${spk}${t.has_overlap ? " [OVERLAP]" : ""}: ${t.whisper_turbo_text || t.ref_text}`;
-          return `<div class="lane-seg" style="left:${left.toFixed(2)}%;width:${width.toFixed(2)}%;background:${color};" title="${esc(title)}"></div>`;
+          const title = `Click to play [${t.start.toFixed(1)}s-${t.end.toFixed(1)}s] ${spk}${t.has_overlap ? " [OVERLAP]" : ""}: ${t.whisper_turbo_text || t.ref_text}`;
+          return `<div class="lane-seg" data-start="${t.start}" style="left:${left.toFixed(2)}%;width:${width.toFixed(2)}%;background:${color};" title="${esc(title)}"></div>`;
         })
         .join("");
       return `<div class="lane-row">
         <div class="lane-label">${esc(spk)}</div>
-        <div class="lane-track">${segs}${ovOverlays}</div>
+        <div class="lane-track">${segs}${ovOverlays}<div class="lane-playhead"></div></div>
       </div>`;
     })
     .join("");
+
+  document.querySelectorAll("#timeline-lanes .lane-seg").forEach((seg) => {
+    seg.addEventListener("click", () => seekAndPlayMeeting(Number(seg.dataset.start)));
+  });
 }
 
 function renderTranscriptBox(mtg) {
@@ -505,13 +617,16 @@ function renderTranscriptBox(mtg) {
     box.innerHTML = mtg.turns
       .map((t) => {
         const ov = t.has_overlap ? `<span class="ov-pill">OVERLAP</span>` : "";
-        return `<div class="transcript-line">
+        return `<div class="transcript-line clickable" data-turn-idx="${t.turn_idx}" data-start="${t.start}" title="Click to jump audio to ${t.start.toFixed(1)}s">
           <span class="spk-pill ${spkClass(t.diarized_speaker)}">${esc(t.diarized_speaker)}</span>${ov}
-          <span class="mono" style="font-size:0.67rem;color:var(--ink-muted);margin-right:0.35rem;">${t.start.toFixed(1)}s</span>
+          <span class="mono" style="font-size:0.67rem;color:var(--ink-muted);margin-right:0.35rem;">▶ ${t.start.toFixed(1)}s</span>
           <span>${esc(t.whisper_turbo_text || t.ref_text)}</span>
         </div>`;
       })
       .join("");
+    box.querySelectorAll(".transcript-line.clickable").forEach((row) => {
+      row.addEventListener("click", () => seekAndPlayMeeting(Number(row.dataset.start)));
+    });
   }
 }
 
@@ -523,6 +638,30 @@ function renderExtractionPanel(payload, label) {
     ext.mode === "raw_baseline" ? "Before · Raw Baseline Output" : "After · Diarized Pydantic Output";
   document.getElementById("wb-model-meta").textContent = label;
   document.getElementById("wb-summary").textContent = ext.executive_summary || "";
+
+  // Build spoken recap script for closing-the-loop TTS playback
+  const topAct =
+    (ext.action_items || []).find((a) => String(a.owner || "").startsWith("Speaker ")) ||
+    (ext.action_items || [])[0];
+  const recapParts = [
+    `Executive brief for ${ext.meeting_id || "this meeting"}.`,
+    ext.executive_summary || "",
+  ];
+  if (topAct) {
+    recapParts.push(`Top action item assigned to ${topAct.owner}: ${topAct.task}.`);
+  }
+  currentRecapScript = recapParts.filter(Boolean).join(" ").slice(0, 900);
+
+  const ttsAudio = document.getElementById("tts-audio-player");
+  const ttsStatus = document.getElementById("tts-status");
+  if (ttsAudio && ext.meeting_id && MEETINGS_MAP[ext.meeting_id] && !String(label).startsWith("LIVE AWS")) {
+    ttsAudio.pause();
+    ttsAudio.src = `./audio/tts/${encodeURIComponent(ext.meeting_id)}_summary.mp3`;
+    ttsAudio.load();
+    if (ttsStatus) ttsStatus.textContent = `Pre-synthesized recap · AMI ${ext.meeting_id} (AWS Polly Neural)`;
+  } else if (ttsStatus && String(label).startsWith("LIVE AWS")) {
+    ttsStatus.textContent = "Click Synthesize Live Recap to voice this fresh extraction";
+  }
 
   if (judge) {
     document.getElementById("wb-judge-strip").innerHTML = [
@@ -705,6 +844,107 @@ async function initData() {
   }
 }
 
+async function synthesizeLiveRecap() {
+  const btn = document.getElementById("speak-live-btn");
+  const status = document.getElementById("tts-status");
+  const ttsAudio = document.getElementById("tts-audio-player");
+  if (!currentRecapScript) return;
+
+  btn.disabled = true;
+  btn.textContent = "Synthesizing...";
+  if (status) status.textContent = "Calling /api/tts -> AWS Polly Neural (Joanna)...";
+
+  try {
+    const resp = await fetch("/api/tts", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text: currentRecapScript, voice_id: "Joanna" }),
+    });
+    const data = await resp.json();
+    if (!resp.ok || !data.audio_base64) {
+      throw new Error(data.error || data.detail || `HTTP ${resp.status}`);
+    }
+    const raw = atob(data.audio_base64);
+    const bytes = new Uint8Array(raw.length);
+    for (let i = 0; i < raw.length; i += 1) bytes[i] = raw.charCodeAt(i);
+    const blob = new Blob([bytes], { type: data.content_type || "audio/mpeg" });
+    if (liveTtsBlobUrl) URL.revokeObjectURL(liveTtsBlobUrl);
+    liveTtsBlobUrl = URL.createObjectURL(blob);
+    ttsAudio.src = liveTtsBlobUrl;
+    ttsAudio.load();
+    ttsAudio.play().catch(() => {});
+    if (status) status.textContent = `Live AWS Polly Neural (${data.voice_id}) · ${data.latency_ms} ms`;
+  } catch (err) {
+    if (status) status.textContent = `Live TTS notice: ${err.message}`;
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Synthesize Live Recap";
+  }
+}
+
+function initAudioEvents() {
+  const amiAudio = document.getElementById("ami-audio-player");
+  if (amiAudio) {
+    const tick = () => {
+      updateAudioSync();
+      if (!amiAudio.paused && !amiAudio.ended) {
+        activePlayheadRaf = requestAnimationFrame(tick);
+      }
+    };
+    amiAudio.addEventListener("play", () => {
+      if (activePlayheadRaf) cancelAnimationFrame(activePlayheadRaf);
+      tick();
+    });
+    amiAudio.addEventListener("pause", () => {
+      if (activePlayheadRaf) cancelAnimationFrame(activePlayheadRaf);
+      updateAudioSync();
+    });
+    amiAudio.addEventListener("timeupdate", updateAudioSync);
+    amiAudio.addEventListener("seeked", updateAudioSync);
+  }
+
+  const exBtn = document.getElementById("ex-play-btn");
+  const exAudio = document.getElementById("ex-audio-player");
+  if (exBtn && exAudio) {
+    let stopAtEnd = false;
+    exBtn.addEventListener("click", () => {
+      if (!exAudio.paused) {
+        exAudio.pause();
+        stopAtEnd = false;
+        exBtn.textContent = "Play 6-Turn ES2004d Voices";
+        return;
+      }
+      const playWindow = () => {
+        stopAtEnd = true;
+        exAudio.currentTime = exClipRange.start;
+        exAudio.play().catch(() => {});
+        exBtn.textContent = "Pause ES2004d Excerpt";
+      };
+      if (exAudio.readyState >= 1) {
+        playWindow();
+      } else {
+        exAudio.addEventListener("loadedmetadata", playWindow, { once: true });
+        exAudio.load();
+      }
+    });
+    exAudio.addEventListener("timeupdate", () => {
+      if (stopAtEnd && exAudio.currentTime >= exClipRange.end) {
+        exAudio.pause();
+        stopAtEnd = false;
+        exBtn.textContent = "Play 6-Turn ES2004d Voices";
+      }
+    });
+    exAudio.addEventListener("pause", () => {
+      exBtn.textContent = "Play 6-Turn ES2004d Voices";
+    });
+  }
+
+  const speakBtn = document.getElementById("speak-live-btn");
+  if (speakBtn) {
+    speakBtn.addEventListener("click", synthesizeLiveRecap);
+  }
+}
+
 function initWorkbenchEvents() {
   document.getElementById("meeting-select").addEventListener("change", (e) => {
     loadMeetingIntoWorkbench(e.target.value);
@@ -737,6 +977,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initTheme();
   initPipeline();
   initArchZoom();
+  initAudioEvents();
   initWorkbenchEvents();
   initData();
 });

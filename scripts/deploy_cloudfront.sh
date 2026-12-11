@@ -31,7 +31,10 @@ fi
 
 aws iam put-role-policy --role-name "$ROLE_NAME" --policy-name BedrockInvoke --policy-document '{
   "Version":"2012-10-17",
-  "Statement":[{"Effect":"Allow","Action":["bedrock:InvokeModel","bedrock:Converse"],"Resource":"*"}]
+  "Statement":[
+    {"Effect":"Allow","Action":["bedrock:InvokeModel","bedrock:Converse"],"Resource":"*"},
+    {"Effect":"Allow","Action":["polly:SynthesizeSpeech"],"Resource":"*"}
+  ]
 }'
 aws iam put-role-policy --role-name "$ROLE_NAME" --policy-name PortfolioBedrockRateLimitAccess --policy-document "{
   \"Version\":\"2012-10-17\",
@@ -141,6 +144,11 @@ aws s3 cp "$REPO_ROOT/ui/data/results.json" "s3://${BUCKET_NAME}/data/results.js
   --content-type "application/json" --cache-control "no-cache"
 aws s3 cp "$REPO_ROOT/ui/data/ami_meetings.jsonl" "s3://${BUCKET_NAME}/data/ami_meetings.jsonl" \
   --content-type "application/x-ndjson" --cache-control "no-cache"
+
+if [ -d "$REPO_ROOT/ui/audio" ]; then
+  aws s3 sync "$REPO_ROOT/ui/audio" "s3://${BUCKET_NAME}/audio" \
+    --content-type "audio/mpeg" --cache-control "public, max-age=86400"
+fi
 
 # 5. CloudFront OAC + Distribution
 OAC_ID="$(aws cloudfront list-origin-access-controls --query "OriginAccessControlList.Items[?Name=='${OAC_NAME}'].Id | [0]" --output text)"

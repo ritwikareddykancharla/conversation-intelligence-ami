@@ -2,10 +2,13 @@
 
 from __future__ import annotations
 
+import base64
 import os
+import time
 from pathlib import Path
 from typing import Any
 
+import boto3
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
@@ -22,7 +25,7 @@ from conv_intel.diarization import (
     format_raw_transcript,
     parse_custom_transcript,
 )
-from conv_intel.schemas import AnalyzeRequest, AnalyzeResponse
+from conv_intel.schemas import AnalyzeRequest, AnalyzeResponse, TtsRequest
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 UI_DIR = REPO_ROOT / "ui"
@@ -169,6 +172,33 @@ def analyze_meeting(req: AnalyzeRequest) -> AnalyzeResponse:
         judge=judge_score,
         transcript_preview=transcript[:1200],
     )
+
+
+@app.post("/api/tts")
+def synthesize_tts(req: TtsRequest) -> dict[str, Any]:
+    t0 = time.perf_counter()
+    clean_text = req.text.strip()[:900]
+    if os.getenv("CONV_INTEL_OFFLINE", "0") == "1":
+        audio_bytes = b"ID3\x03\x00\x00\x00\x00\x00\x00\xff\xfb\x90\x00" + b"\x00" * 64
+        latency_ms = 1.0
+    else:
+        polly = boto3.client("polly", region_name=os.getenv("AWS_REGION", "us-west-2"))
+        resp = polly.synthesize_speech(
+            Text=clean_text,
+            OutputFormat="mp3",
+            VoiceId=req.voice_id,
+            Engine="neural",
+        )
+        audio_bytes = resp["AudioStream"].read()
+        latency_ms = round((time.perf_counter() - t0) * 1000.0, 1)
+    return {
+        "audio_base64": base64.b64encode(audio_bytes).decode("ascii"),
+        "content_type": "audio/mpeg",
+        "voice_id": req.voice_id,
+        "engine": "neural",
+        "latency_ms": latency_ms,
+        "chars": len(clean_text),
+    }
 
 
 if UI_DIR.exists():

@@ -82,7 +82,15 @@
     <section class="section" id="problem">
       <div class="section-kicker">§01 · The Problem in One Real Example</div>
       <h2>Why Raw Meeting Transcripts Lose Who Owns What</h2>
-      <p class="section-intro">Before looking at accuracy metrics, look at a six-turn exchange from real AMI meeting ES2004d. Notice what breaks when speaker boundaries disappear.</p>
+      <p class="section-intro">Before looking at accuracy metrics, listen to a six-turn exchange from real AMI meeting ES2004d. Notice what breaks when speaker boundaries disappear.</p>
+
+      <div class="ex-audio-bar">
+        <div style="display:flex;align-items:center;gap:0.55rem;flex-wrap:wrap;">
+          <button class="btn btn-accent" id="ex-play-btn" type="button">Play 6-Turn ES2004d Voices</button>
+          <span class="mono" style="font-size:0.72rem;color:var(--ink-muted);" id="ex-audio-meta">Real AMI headset recording · ES2004d</span>
+        </div>
+        <audio id="ex-audio-player" controls preload="none"></audio>
+      </div>
 
       <div class="grid-2">
         <div class="card compare-card bad">
@@ -292,16 +300,26 @@
         </div>
       </div>
 
-      <!-- Visual Speaker Turn Timeline -->
+      <!-- Visual Speaker Turn Timeline + Synchronized Real AMI Audio -->
       <div class="card timeline-card" id="timeline-card">
         <div class="timeline-header">
           <div>
-            <span class="tag tag-accent">Speaker Turn Timeline</span>
+            <span class="tag tag-accent">Real AMI Audio &amp; Speaker Turn Timeline</span>
             <span class="mono" style="font-size:0.73rem;margin-left:0.5rem;color:var(--ink-muted);" id="timeline-meta">Loading speaker turns...</span>
           </div>
           <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;font-family:'Martian Mono',monospace;font-size:0.67rem;" id="timeline-legend">
             <span class="ov-pill">HATCHED = OVERLAP</span>
           </div>
+        </div>
+        <div class="audio-deck">
+          <div class="audio-deck-top">
+            <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+              <span class="tag tag-teal" id="audio-track-tag">AMI Recording</span>
+              <span class="mono" style="font-size:0.73rem;font-weight:700;" id="audio-time-badge">00:00.0 / 00:00.0</span>
+            </div>
+            <div id="audio-now-speaking" class="mono" style="font-size:0.72rem;color:var(--ink-muted);">Click Play or any speaker bar / transcript line to listen</div>
+          </div>
+          <audio id="ami-audio-player" controls preload="metadata"></audio>
         </div>
         <div class="timeline-lanes" id="timeline-lanes"></div>
       </div>
@@ -325,7 +343,18 @@
             <span class="mono" style="font-size:0.69rem;color:var(--ink-muted);" id="wb-model-meta">Pre-loaded from AMI eval</span>
           </div>
 
-          <div id="wb-summary" style="font-size:0.92rem;line-height:1.58;margin-bottom:0.65rem;"></div>
+          <div id="wb-summary" style="font-size:0.92rem;line-height:1.58;margin-bottom:0.45rem;"></div>
+
+          <div class="tts-deck">
+            <div class="audio-deck-top">
+              <div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;">
+                <span class="tag tag-amber">Spoken Executive Brief (Voice Output)</span>
+                <span class="mono" style="font-size:0.68rem;color:var(--ink-muted);" id="tts-status">AWS Polly Neural · Joanna</span>
+              </div>
+              <button class="btn btn-secondary" id="speak-live-btn" type="button" style="padding:0.3rem 0.65rem;font-size:0.74rem;">Synthesize Live Recap</button>
+            </div>
+            <audio id="tts-audio-player" controls preload="none"></audio>
+          </div>
 
           <div class="judge-strip" id="wb-judge-strip"></div>
           <p id="wb-judge-rationale" style="font-size:0.81rem;color:var(--ink-muted);margin-top:0.5rem;font-style:italic;"></p>

@@ -128,3 +128,10 @@ class AnalyzeResponse(BaseModel):
     extraction: MeetingIntelligence
     judge: JudgeScore | None = None
     transcript_preview: str = ""
+
+
+class TtsRequest(BaseModel):
+    """API request to synthesize a spoken executive recap via AWS Polly Neural."""
+
+    text: str = Field(min_length=3, max_length=900)
+    voice_id: Literal["Joanna", "Matthew", "Danielle", "Gregory"] = "Joanna"

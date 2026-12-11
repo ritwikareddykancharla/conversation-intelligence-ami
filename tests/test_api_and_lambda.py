@@ -79,3 +79,14 @@ def test_lambda_handler_health_options_and_analyze(monkeypatch) -> None:
 
     not_found = lambda_handler.handler({"requestContext": {"http": {"method": "GET", "path": "/api/unknown"}}})
     assert not_found["statusCode"] == 404
+
+    tts = lambda_handler.handler(
+        {
+            "requestContext": {"http": {"method": "POST", "path": "/api/tts"}},
+            "body": json.dumps({"text": "Speaker B will send the updated bill of materials.", "voice_id": "Joanna"}),
+        }
+    )
+    assert tts["statusCode"] == 200
+    tbody = json.loads(tts["body"])
+    assert tbody["content_type"] == "audio/mpeg"
+    assert len(tbody["audio_base64"]) > 16
