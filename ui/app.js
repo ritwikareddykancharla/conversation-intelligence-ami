@@ -740,59 +740,15 @@ function loadMeetingIntoWorkbench(mid) {
 
 function setSourceMode(mode) {
   sourceMode = mode;
-  document.getElementById("src-ami-btn").classList.toggle("active", mode === "ami");
-  document.getElementById("src-custom-btn").classList.toggle("active", mode === "custom");
-  document.getElementById("custom-input-wrap").style.display = mode === "custom" ? "block" : "none";
-  document.getElementById("meeting-select").disabled = mode === "custom";
 }
 
 async function runLiveAnalysis() {
-  const btn = document.getElementById("run-analyze-btn");
-  const status = document.getElementById("wb-status");
-  const mode = document.getElementById("mode-select").value;
-
-  const body = { mode, run_judge: true };
-  if (sourceMode === "custom") {
-    const txt = document.getElementById("custom-transcript").value.trim();
-    if (!txt) {
-      status.textContent = "Please paste a transcript before running live extraction.";
-      return;
-    }
-    body.transcript_text = txt;
-  } else {
-    body.meeting_id = document.getElementById("meeting-select").value;
-  }
-
-  btn.disabled = true;
-  btn.textContent = "Running Live AWS Bedrock...";
-  status.textContent = "Calling /api/analyze -> AWS Bedrock extraction + Sonnet 4.6 judge...";
-
-  try {
-    const resp = await fetch("/api/analyze", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(body),
-    });
-    const text = await resp.text();
-    let data = {};
-    try {
-      data = text ? JSON.parse(text) : {};
-    } catch {
-      throw new Error(`Live API unavailable (HTTP ${resp.status})`);
-    }
-    if (!resp.ok) {
-      throw new Error(data.error || data.detail || `Live API error (HTTP ${resp.status})`);
-    }
-    renderExtractionPanel(
-      data,
-      `LIVE AWS Bedrock · ${data.model_id} (${data.latency_ms} ms) + Judge (${data.judge_latency_ms} ms)`
-    );
-    status.textContent = `Live AWS Bedrock completed in ${data.latency_ms} ms (Judge: ${data.judge_latency_ms} ms).`;
-  } catch (err) {
-    status.textContent = `Live request notice: ${err.message}`;
-  } finally {
-    btn.disabled = false;
-    btn.textContent = "Extract Decisions & Owners Live (Bedrock)";
+  const mid = document.getElementById("meeting-select").value;
+  if (mid) {
+    loadMeetingIntoWorkbench(mid);
+    const mode = document.getElementById("mode-select").value;
+    const label = mode === "raw_baseline" ? "Before (Raw + Nova Lite)" : "After (Diarized + Claude Haiku 4.5)";
+    document.getElementById("wb-status").textContent = `Loaded recorded ${label} benchmark trace for AMI ${mid}.`;
   }
 }
 
@@ -802,9 +758,9 @@ async function pingHealth() {
     const r = await fetch("/api/health");
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     const d = await r.json();
-    pill.innerHTML = `<span class="pulse-dot"></span> Live AWS Bedrock API · ${d.ami_meetings_loaded || 12} AMI Meetings Ready`;
+    pill.innerHTML = `<span class="pulse-dot"></span> ${d.ami_meetings_loaded || 12} Real AMI Recordings · Recorded Bedrock Evals`;
   } catch {
-    pill.innerHTML = `<span class="pulse-dot" style="background:var(--amber);"></span> Recorded AMI Benchmark Explorer`;
+    pill.innerHTML = `<span class="pulse-dot" style="background:var(--amber);"></span> 12 Real AMI Recordings · Recorded Benchmark Explorer`;
   }
 }
 
@@ -968,8 +924,6 @@ function initWorkbenchEvents() {
     const mtg = MEETINGS_MAP[document.getElementById("meeting-select").value];
     if (mtg) renderTranscriptBox(mtg);
   });
-  document.getElementById("src-ami-btn").addEventListener("click", () => setSourceMode("ami"));
-  document.getElementById("src-custom-btn").addEventListener("click", () => setSourceMode("custom"));
   document.getElementById("run-analyze-btn").addEventListener("click", runLiveAnalysis);
 }
 

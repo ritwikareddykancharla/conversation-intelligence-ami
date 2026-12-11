@@ -17,7 +17,7 @@
         <span>Conversation Intelligence</span>
       </a>
       <div class="nav-links">
-        <a class="btn btn-accent" href="#workbench">Try Live Analyzer</a>
+        <a class="btn btn-accent" href="#workbench">Listen &amp; Inspect AMI</a>
         <a class="btn btn-secondary" href="https://github.com/ritwikareddykancharla/conversation-intelligence-ami" target="_blank" rel="noopener">GitHub Repo</a>
         <button class="btn btn-secondary" id="theme-toggle" type="button">Dark Mode</button>
       </div>
@@ -40,7 +40,7 @@
     <section class="hero">
       <div class="hero-top-row">
         <span class="eyebrow">Voice AI · AMI Meeting Corpus · Whisper + WavLM + AWS Bedrock</span>
-        <span class="runtime-pill" id="runtime-pill"><span class="pulse-dot"></span> Checking Live Bedrock API...</span>
+        <span class="runtime-pill" id="runtime-pill"><span class="pulse-dot"></span> 12 Real AMI Recordings · Recorded Bedrock Evals</span>
       </div>
       <h1>Turning Messy Multi-Speaker Meetings Into Owned Action Items</h1>
       <div class="hero-lead">
@@ -253,11 +253,11 @@
       </div>
     </section>
 
-    <!-- §03 LIVE WORKBENCH -->
+    <!-- §03 INTERACTIVE WORKBENCH -->
     <section class="section" id="workbench">
-      <div class="section-kicker">§03 · Interactive Live Workbench</div>
-      <h2>Analyze a Real AMI Meeting Live</h2>
-      <p class="section-intro">Pick any of the 12 benchmarked AMI meetings below, or paste your own multi-speaker transcript. Inspect the speaker timeline, toggle raw vs. diarized text, and trigger live AWS Bedrock extraction.</p>
+      <div class="section-kicker">§03 · Interactive Audio &amp; Trace Workbench</div>
+      <h2>Listen to Real AMI Meetings &amp; Inspect Recorded Extractions</h2>
+      <p class="section-intro">Pick any of the 12 benchmarked AMI meetings below. Play the real multi-speaker headset audio synced to the timeline, toggle raw vs. diarized text, listen to the spoken executive brief, and compare Before vs. After recorded extractions.</p>
 
       <div class="card" style="margin-bottom:1rem;">
         <div class="workbench-bar">
@@ -276,28 +276,11 @@
           </div>
           <div>
             <button class="btn btn-accent" id="run-analyze-btn" type="button" style="height:40px;">
-              Extract Decisions &amp; Owners Live (Bedrock)
+              Load Recorded Extraction
             </button>
           </div>
         </div>
-
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:0.65rem;flex-wrap:wrap;">
-          <div class="tab-group">
-            <button class="tab-btn active" id="src-ami-btn" type="button">AMI Corpus Recording</button>
-            <button class="tab-btn" id="src-custom-btn" type="button">Paste Custom Transcript</button>
-          </div>
-          <span class="mono" style="font-size:0.71rem;color:var(--ink-muted);" id="wb-status">Select a meeting and click Extract to call live AWS Bedrock.</span>
-        </div>
-
-        <div id="custom-input-wrap" style="display:none;margin-top:0.85rem;">
-          <label class="field-label" for="custom-transcript">Multi-Speaker Transcript (use Speaker A:, optional [00:12] timestamps &amp; [OVERLAP])</label>
-          <textarea id="custom-transcript">[00:02] Speaker A: We need to keep the remote unit cost under twelve euros fifty.
-[00:07] Speaker B: Dropping the LCD screen saves three euros per unit right away.
-[00:11] Speaker C [OVERLAP]: Agreed, let's replace it with backlit tactile buttons instead.
-[00:16] Speaker B: I will send the updated bill of materials before Thursday's review.
-[00:22] Speaker D: What about speech recognition? Our chip supplier still has a six-week lead time.
-[00:28] Speaker A: Let's flag the speech chip lead time as a high risk and keep it optional.</textarea>
-        </div>
+        <span class="mono" style="font-size:0.71rem;color:var(--ink-muted);" id="wb-status">Select any AMI meeting and pipeline arm to inspect its audio, timeline, and recorded benchmark extraction.</span>
       </div>
 
       <!-- Visual Speaker Turn Timeline + Synchronized Real AMI Audio -->
@@ -349,9 +332,8 @@
             <div class="audio-deck-top">
               <div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;">
                 <span class="tag tag-amber">Spoken Executive Brief (Voice Output)</span>
-                <span class="mono" style="font-size:0.68rem;color:var(--ink-muted);" id="tts-status">AWS Polly Neural · Joanna</span>
+                <span class="mono" style="font-size:0.68rem;color:var(--ink-muted);" id="tts-status">Pre-synthesized AWS Polly Neural · Joanna</span>
               </div>
-              <button class="btn btn-secondary" id="speak-live-btn" type="button" style="padding:0.3rem 0.65rem;font-size:0.74rem;">Synthesize Live Recap</button>
             </div>
             <audio id="tts-audio-player" controls preload="none"></audio>
           </div>
