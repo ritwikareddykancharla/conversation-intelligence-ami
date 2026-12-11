@@ -1,0 +1,35 @@
+[project]
+name = "conversation-intelligence-ami"
+version = "1.0.0"
+description = "Conversation Intelligence & Voice AI on the AMI Meeting Corpus — Whisper STT, WavLM X-Vector Speaker Diarization, Overlap Alignment, and AWS Bedrock Structured Extraction with Calibrated Judge Evals."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+    "boto3>=1.35.0",
+    "fastapi>=0.115.0",
+    "pydantic>=2.9.0",
+    "uvicorn[standard]>=0.32.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "httpx>=0.27.0",
+    "pytest>=8.3.0",
+    "ruff>=0.7.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/conv_intel"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

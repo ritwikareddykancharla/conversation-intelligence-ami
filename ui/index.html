@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conversation Intelligence &amp; Voice AI — Real AMI Meeting Audio to Attributed Action Items</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#">
+        <span class="brand-badge">AMI-VOICE</span>
+        <span>Conversation Intelligence</span>
+      </a>
+      <div class="nav-links">
+        <a class="btn btn-accent" href="#workbench">Try Live Analyzer</a>
+        <a class="btn btn-secondary" href="https://github.com/ritwikareddykancharla/conversation-intelligence-ami" target="_blank" rel="noopener">GitHub Repo</a>
+        <button class="btn btn-secondary" id="theme-toggle" type="button">Dark Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="sticky-toc" aria-label="Section navigation">
+    <div class="container sticky-toc-inner">
+      <span class="toc-label">Jump to</span>
+      <a class="toc-chip" href="#problem">§01 Why Transcripts Fail</a>
+      <a class="toc-chip" href="#pipeline">§02 How It Works</a>
+      <a class="toc-chip" href="#workbench">§03 Live AMI Workbench</a>
+      <a class="toc-chip" href="#benchmark">§04 Real AMI Benchmarks</a>
+      <a class="toc-chip" href="#limits">§05 Where Voice AI Breaks</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-top-row">
+        <span class="eyebrow">Voice AI · AMI Meeting Corpus · Whisper + WavLM + AWS Bedrock</span>
+        <span class="runtime-pill" id="runtime-pill"><span class="pulse-dot"></span> Checking Live Bedrock API...</span>
+      </div>
+      <h1>Turning Messy Multi-Speaker Meetings Into Owned Action Items</h1>
+      <div class="hero-lead">
+        <p>Four engineers sit in a room debating a product design. People interrupt each other, finish each other's sentences, and volunteer for follow-up work mid-argument.</p>
+        <p>Run that audio through standard speech-to-text, and you get a clean wall of words with one fatal flaw. Nobody knows who actually agreed to do what.</p>
+        <p>This project pairs GPU speech recognition with neural speaker diarization and strict schema extraction, benchmarked end to end on real recordings from the AMI Meeting Corpus.</p>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-accent" href="#workbench">Analyze a Real AMI Meeting</a>
+        <a class="btn btn-slate" href="#benchmark">Inspect GPU &amp; Bedrock Results</a>
+        <a class="btn btn-secondary" href="#pipeline">Walk Through the Pipeline</a>
+      </div>
+
+      <div class="kpi-strip" id="hero-kpis">
+        <div class="card kpi-card">
+          <div class="kpi-val" id="kpi-owner">--</div>
+          <div class="kpi-label">Owner Attribution Accuracy</div>
+          <div class="kpi-sub" id="kpi-owner-sub">Loading AMI benchmark...</div>
+        </div>
+        <div class="card kpi-card">
+          <div class="kpi-val" id="kpi-wer">--</div>
+          <div class="kpi-label">Whisper Word Error Rate</div>
+          <div class="kpi-sub" id="kpi-wer-sub">Loading GPU STT results...</div>
+        </div>
+        <div class="card kpi-card">
+          <div class="kpi-val" id="kpi-der">--</div>
+          <div class="kpi-label">Speaker Diarization Error</div>
+          <div class="kpi-sub" id="kpi-der-sub">Loading WavLM-SV results...</div>
+        </div>
+        <div class="card kpi-card">
+          <div class="kpi-val" id="kpi-latency">--</div>
+          <div class="kpi-label">Streaming First-Word Latency</div>
+          <div class="kpi-sub" id="kpi-latency-sub">Loading A10G latency stats...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- §01 CONCRETE EXAMPLE FIRST -->
+    <section class="section" id="problem">
+      <div class="section-kicker">§01 · The Problem in One Real Example</div>
+      <h2>Why Raw Meeting Transcripts Lose Who Owns What</h2>
+      <p class="section-intro">Before looking at accuracy metrics, look at a six-turn exchange from real AMI meeting ES2004d. Notice what breaks when speaker boundaries disappear.</p>
+
+      <div class="grid-2">
+        <div class="card compare-card bad">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+            <span class="tag tag-fail">Before · Raw Unattributed STT</span>
+            <span class="mono" style="font-size:0.7rem;color:var(--ink-muted);" id="ex-meeting-id-bad">AMI Meeting</span>
+          </div>
+          <div class="transcript-box" id="example-raw-box">
+            Loading real AMI excerpt...
+          </div>
+          <div class="outcome-callout bad" id="example-raw-outcome">
+            <strong>What breaks downstream:</strong> Without speaker turns, the LLM either marks action items as <em>Unattributed</em> or guesses the wrong owner.
+          </div>
+        </div>
+
+        <div class="card compare-card good">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+            <span class="tag tag-pass">After · Diarized &amp; Overlap-Tagged</span>
+            <span class="mono" style="font-size:0.7rem;color:var(--ink-muted);" id="ex-meeting-id-good">AMI Meeting</span>
+          </div>
+          <div class="transcript-box" id="example-diar-box">
+            Loading speaker-attributed excerpt...
+          </div>
+          <div class="outcome-callout good" id="example-diar-outcome">
+            <strong>What unlocks downstream:</strong> Every decision and follow-up task binds directly to a verified speaker label, and overlapping speech carries an explicit risk flag.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- §02 INTERACTIVE PIPELINE + EXCALIDRAW ARCHITECTURE -->
+    <section class="section" id="pipeline">
+      <div class="section-kicker">§02 · System Design &amp; Under the Hood</div>
+      <h2>From Raw Audio to Attributed Action Items</h2>
+      <p class="section-intro">Every meeting flows through six stages: GPU audio segmentation, Whisper transcription, neural speaker clustering, overlap alignment, typed Bedrock extraction, and calibrated evaluation.</p>
+
+      <!-- Interactive Animated SVG Pipeline -->
+      <div class="pipe-anim-wrap">
+        <div class="pipe-controls">
+          <div style="display:flex;align-items:center;gap:0.55rem;flex-wrap:wrap;">
+            <span class="tag tag-accent">Interactive Pipeline</span>
+            <span class="mono" style="font-size:0.73rem;color:var(--ink-muted);">Click any stage to inspect its exact Python implementation</span>
+          </div>
+          <div style="display:flex;gap:0.45rem;">
+            <button class="btn btn-secondary" id="pipe-prev" type="button">Prev</button>
+            <button class="btn btn-accent" id="pipe-play" type="button">Pause Auto-Walk</button>
+            <button class="btn btn-secondary" id="pipe-next" type="button">Next</button>
+          </div>
+        </div>
+
+        <div class="pipe-svg-box">
+          <svg viewBox="0 0 1120 156" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Voice-to-action pipeline diagram">
+            <!-- Animated connectors -->
+            <line x1="168" y1="78" x2="196" y2="78" stroke="#6D28D9" stroke-width="3" class="flow-dash" />
+            <line x1="354" y1="78" x2="382" y2="78" stroke="#6D28D9" stroke-width="3" class="flow-dash" />
+            <line x1="540" y1="78" x2="568" y2="78" stroke="#6D28D9" stroke-width="3" class="flow-dash" />
+            <line x1="726" y1="78" x2="754" y2="78" stroke="#6D28D9" stroke-width="3" class="flow-dash" />
+            <line x1="912" y1="78" x2="940" y2="78" stroke="#6D28D9" stroke-width="3" class="flow-dash" />
+
+            <!-- Stage 0 -->
+            <g class="svg-node active" data-step="0" transform="translate(10, 22)">
+              <rect width="158" height="112" rx="4" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.2" />
+              <rect width="158" height="24" rx="2" fill="#F3E8FF" stroke="#0F172A" stroke-width="1.5" />
+              <text x="10" y="16" font-family="Martian Mono, monospace" font-size="10" font-weight="700" fill="#5B21B6">01 · AUDIO INGEST</text>
+              <text x="10" y="50" font-family="Schibsted Grotesk, sans-serif" font-size="13" font-weight="800" fill="#0F172A">16 kHz Chunks</text>
+              <text x="10" y="70" font-family="Schibsted Grotesk, sans-serif" font-size="11" fill="#475569">Real AMI meeting</text>
+              <text x="10" y="86" font-family="Schibsted Grotesk, sans-serif" font-size="11" fill="#475569">audio with natural</text>
+              <text x="10" y="102" font-family="Schibsted Grotesk, sans-serif" font-size="11" fill="#475569">multi-speaker mix</text>
+            </g>
+
+            <!-- Stage 1 -->
+            <g class="svg-node" data-step="1" transform="translate(196, 22)">
+              <rect width="158" height="112" rx="4" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.2" />
+              <rect width="158" height="24" rx="2" fill="#CCFBF1" stroke="#0F172A" stroke-width="1.5" />
+              <text x="10" y="16" font-family="Martian Mono, monospace" font-size="10" font-weight="700" fill="#0F766E">02 · VAD + STT</text>
+              <text x="10" y="50" font-family="Schibsted Grotesk, sans-serif" font-size="13" font-weight="800" fill="#0F172A">Silero + Whisper</text>
+              <text x="10" y="70" font-family="Schibsted Grotesk, sans-serif" font-size="11" fill="#475569">Neural speech gates</text>
+              <text x="10" y="86" font-family="Schibsted Grotesk, sans-serif" font-size="11" fill="#475569">+ large-v3-turbo</text>
+              <text x="10" y="102" font-family="Schibsted Grotesk, sans-serif" font-size="11" fill="#475569">on NVIDIA A10G</text>
+            </g>
+
+            <!-- Stage 2 -->
+            <g class="svg-node" data-step="2" transform="translate(382, 22)">
+              <rect width="158" height="112" rx="4" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.2" />
+              <rect width="158" height="24" rx="2" fill="#DBEAFE" stroke="#0F172A" stroke-width="1.5" />
+              <text x="10" y="16" font-family="Martian Mono, monospace" font-size="10" font-weight="700" fill="#1D4ED8">03 · DIARIZATION</text>
+              <text x="10" y="50" font-family="Schibsted Grotesk, sans-serif" font-size="13" font-weight="800" fill="#0F172A">WavLM X-Vectors</text>
+              <text x="10" y="70" font-family="Schibsted Grotesk, sans-serif" font-size="11" fill="#475569">512-d voice prints</text>
+              <text x="10" y="86" font-family="Schibsted Grotesk, sans-serif" font-size="11" fill="#475569">+ cosine clustering</text>
+              <text x="10" y="102" font-family="Schibsted Grotesk, sans-serif" font-size="11" fill="#475569">+ overlap detection</text>
+            </g>
+
+            <!-- Stage 3 -->
+            <g class="svg-node" data-step="3" transform="translate(568, 22)">
+              <rect width="158" height="112" rx="4" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.2" />
+              <rect width="158" height="24" rx="2" fill="#FEF3C7" stroke="#0F172A" stroke-width="1.5" />
+              <text x="10" y="16" font-family="Martian Mono, monospace" font-size="10" font-weight="700" fill="#B45309">04 · ALIGNMENT</text>
+              <text x="10" y="50" font-family="Schibsted Grotesk, sans-serif" font-size="13" font-weight="800" fill="#0F172A">Speaker Dialogue</text>
+              <text x="10" y="70" font-family="Schibsted Grotesk, sans-serif" font-size="11" fill="#475569">Binds words to</text>
+              <text x="10" y="86" font-family="Schibsted Grotesk, sans-serif" font-size="11" fill="#475569">speaker IDs and</text>
+              <text x="10" y="102" font-family="Schibsted Grotesk, sans-serif" font-size="11" fill="#475569">[OVERLAP] spans</text>
+            </g>
+
+            <!-- Stage 4 -->
+            <g class="svg-node" data-step="4" transform="translate(754, 22)">
+              <rect width="158" height="112" rx="4" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.2" />
+              <rect width="158" height="24" rx="2" fill="#D1FAE5" stroke="#0F172A" stroke-width="1.5" />
+              <text x="10" y="16" font-family="Martian Mono, monospace" font-size="10" font-weight="700" fill="#059669">05 · EXTRACTION</text>
+              <text x="10" y="50" font-family="Schibsted Grotesk, sans-serif" font-size="13" font-weight="800" fill="#0F172A">Bedrock + Pydantic</text>
+              <text x="10" y="70" font-family="Schibsted Grotesk, sans-serif" font-size="11" fill="#475569">Claude Haiku 4.5</text>
+              <text x="10" y="86" font-family="Schibsted Grotesk, sans-serif" font-size="11" fill="#475569">typed decisions,</text>
+              <text x="10" y="102" font-family="Schibsted Grotesk, sans-serif" font-size="11" fill="#475569">owners &amp; risks</text>
+            </g>
+
+            <!-- Stage 5 -->
+            <g class="svg-node" data-step="5" transform="translate(940, 22)">
+              <rect width="168" height="112" rx="4" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.2" />
+              <rect width="168" height="24" rx="2" fill="#FEE2E2" stroke="#0F172A" stroke-width="1.5" />
+              <text x="10" y="16" font-family="Martian Mono, monospace" font-size="10" font-weight="700" fill="#DC2626">06 · JUDGE + TTS</text>
+              <text x="10" y="50" font-family="Schibsted Grotesk, sans-serif" font-size="13" font-weight="800" fill="#0F172A">Eval &amp; Voice Brief</text>
+              <text x="10" y="70" font-family="Schibsted Grotesk, sans-serif" font-size="11" fill="#475569">Sonnet 4.6 judge</text>
+              <text x="10" y="86" font-family="Schibsted Grotesk, sans-serif" font-size="11" fill="#475569">rubric + MMS-TTS</text>
+              <text x="10" y="102" font-family="Schibsted Grotesk, sans-serif" font-size="11" fill="#475569">spoken recap</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="walkthrough-grid">
+          <div class="walk-explain">
+            <span class="tag tag-accent" id="walk-badge">Stage 01 of 06</span>
+            <h3 id="walk-title">Loading stage...</h3>
+            <p id="walk-desc"></p>
+            <ul id="walk-bullets"></ul>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.35rem;">
+              <span class="mono" style="font-size:0.68rem;font-weight:700;color:var(--ink-muted);" id="walk-file">bench/hf_ami_audio_bench.py</span>
+              <span class="tag tag-teal">Actual Project Code</span>
+            </div>
+            <pre class="code-panel" id="walk-code"></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Excalidraw Architecture Diagram -->
+      <div class="arch-toolbar">
+        <div style="display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap;">
+          <span class="tag tag-accent">Architecture Blueprint</span>
+          <span class="mono" style="font-size:0.72rem;color:var(--ink-muted);">End-to-end GPU speech + AWS Bedrock + live API topology</span>
+        </div>
+        <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+          <button class="btn btn-secondary" id="zoom-out" type="button">-</button>
+          <button class="btn btn-secondary" id="zoom-reset" type="button">100%</button>
+          <button class="btn btn-secondary" id="zoom-in" type="button">+</button>
+          <a class="btn btn-secondary" href="./architecture.excalidraw" download>Download .excalidraw</a>
+        </div>
+      </div>
+      <div class="arch-viewport">
+        <img src="./architecture.svg" alt="Conversation Intelligence & Voice AI System Architecture" class="arch-img" id="arch-img" />
+      </div>
+    </section>
+
+    <!-- §03 LIVE WORKBENCH -->
+    <section class="section" id="workbench">
+      <div class="section-kicker">§03 · Interactive Live Workbench</div>
+      <h2>Analyze a Real AMI Meeting Live</h2>
+      <p class="section-intro">Pick any of the 12 benchmarked AMI meetings below, or paste your own multi-speaker transcript. Inspect the speaker timeline, toggle raw vs. diarized text, and trigger live AWS Bedrock extraction.</p>
+
+      <div class="card" style="margin-bottom:1rem;">
+        <div class="workbench-bar">
+          <div>
+            <label class="field-label" for="meeting-select">Meeting Recording (AMI Test Corpus)</label>
+            <select id="meeting-select">
+              <option value="">Loading real AMI meetings...</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="mode-select">Extraction Pipeline Arm</label>
+            <select id="mode-select">
+              <option value="diarized_structured">After: Diarized + Claude Haiku 4.5 (Pydantic)</option>
+              <option value="raw_baseline">Before: Raw Unattributed + Nova Lite</option>
+            </select>
+          </div>
+          <div>
+            <button class="btn btn-accent" id="run-analyze-btn" type="button" style="height:40px;">
+              Extract Decisions &amp; Owners Live (Bedrock)
+            </button>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:0.65rem;flex-wrap:wrap;">
+          <div class="tab-group">
+            <button class="tab-btn active" id="src-ami-btn" type="button">AMI Corpus Recording</button>
+            <button class="tab-btn" id="src-custom-btn" type="button">Paste Custom Transcript</button>
+          </div>
+          <span class="mono" style="font-size:0.71rem;color:var(--ink-muted);" id="wb-status">Select a meeting and click Extract to call live AWS Bedrock.</span>
+        </div>
+
+        <div id="custom-input-wrap" style="display:none;margin-top:0.85rem;">
+          <label class="field-label" for="custom-transcript">Multi-Speaker Transcript (use Speaker A:, optional [00:12] timestamps &amp; [OVERLAP])</label>
+          <textarea id="custom-transcript">[00:02] Speaker A: We need to keep the remote unit cost under twelve euros fifty.
+[00:07] Speaker B: Dropping the LCD screen saves three euros per unit right away.
+[00:11] Speaker C [OVERLAP]: Agreed, let's replace it with backlit tactile buttons instead.
+[00:16] Speaker B: I will send the updated bill of materials before Thursday's review.
+[00:22] Speaker D: What about speech recognition? Our chip supplier still has a six-week lead time.
+[00:28] Speaker A: Let's flag the speech chip lead time as a high risk and keep it optional.</textarea>
+        </div>
+      </div>
+
+      <!-- Visual Speaker Turn Timeline -->
+      <div class="card timeline-card" id="timeline-card">
+        <div class="timeline-header">
+          <div>
+            <span class="tag tag-accent">Speaker Turn Timeline</span>
+            <span class="mono" style="font-size:0.73rem;margin-left:0.5rem;color:var(--ink-muted);" id="timeline-meta">Loading speaker turns...</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;font-family:'Martian Mono',monospace;font-size:0.67rem;" id="timeline-legend">
+            <span class="ov-pill">HATCHED = OVERLAP</span>
+          </div>
+        </div>
+        <div class="timeline-lanes" id="timeline-lanes"></div>
+      </div>
+
+      <!-- Side-by-side Transcript + Live Bedrock Output -->
+      <div class="wb-grid">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.7rem;">
+            <span class="tag tag-teal">Transcript Inspector</span>
+            <div class="tab-group">
+              <button class="tab-btn active" id="view-diar-btn" type="button">Diarized + Overlap</button>
+              <button class="tab-btn" id="view-raw-btn" type="button">Raw Unattributed</button>
+            </div>
+          </div>
+          <div class="transcript-scroll" id="wb-transcript">Loading transcript...</div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.6rem;">
+            <span class="tag tag-pass" id="wb-result-badge">Structured Extraction</span>
+            <span class="mono" style="font-size:0.69rem;color:var(--ink-muted);" id="wb-model-meta">Pre-loaded from AMI eval</span>
+          </div>
+
+          <div id="wb-summary" style="font-size:0.92rem;line-height:1.58;margin-bottom:0.65rem;"></div>
+
+          <div class="judge-strip" id="wb-judge-strip"></div>
+          <p id="wb-judge-rationale" style="font-size:0.81rem;color:var(--ink-muted);margin-top:0.5rem;font-style:italic;"></p>
+
+          <div class="intel-block">
+            <h4>Decisions</h4>
+            <div id="wb-decisions"></div>
+          </div>
+
+          <div class="intel-block">
+            <h4>Action Items &amp; Owners</h4>
+            <div id="wb-actions"></div>
+          </div>
+
+          <div class="intel-block">
+            <h4>Open Risks</h4>
+            <div id="wb-risks"></div>
+          </div>
+
+          <details>
+            <summary>Inspect Raw Pydantic JSON Response</summary>
+            <pre class="code-panel" id="wb-raw-json" style="margin-top:0.5rem;"></pre>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- §04 BENCHMARK RESULTS -->
+    <section class="section" id="benchmark">
+      <div class="section-kicker">§04 · Measured Across 12 Real AMI Meetings</div>
+      <h2>What Changed: Whisper Models, Diarization &amp; Judge Scores</h2>
+      <p class="section-intro">Every figure below comes directly from running real AMI recordings on an NVIDIA A10G GPU. Both extraction arms were then graded live by a calibrated AWS Bedrock judge.</p>
+
+      <!-- Plain-English 1-sentence Glossary -->
+      <div class="glossary-strip">
+        <div class="gloss-card">
+          <div class="gloss-term">WER · Word Error Rate</div>
+          <div class="gloss-def">Percentage of spoken words substituted, deleted, or inserted by speech-to-text. Lower is better.</div>
+        </div>
+        <div class="gloss-card">
+          <div class="gloss-term">DER · Diarization Error</div>
+          <div class="gloss-def">Share of speech time missed, falsely flagged, or blamed on the wrong speaker. Lower is better.</div>
+        </div>
+        <div class="gloss-card">
+          <div class="gloss-term">TTFO · First-Word Latency</div>
+          <div class="gloss-def">Milliseconds from receiving a 5-second audio chunk until the first transcribed words arrive.</div>
+        </div>
+        <div class="gloss-card">
+          <div class="gloss-term">TTFA · First-Audio Latency</div>
+          <div class="gloss-def">Milliseconds to synthesize the first playable spoken sentence of the meeting recap via TTS.</div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:1.1rem;">
+        <!-- STT WER & Speed Card -->
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.85rem;flex-wrap:wrap;gap:0.4rem;">
+            <span class="tag tag-accent">GPU Speech-to-Text (NVIDIA A10G)</span>
+            <span class="mono" style="font-size:0.69rem;color:var(--ink-muted);" id="stt-meta">446 real AMI turns</span>
+          </div>
+          <div id="stt-bars"></div>
+          <div class="grid-3" id="stt-ops-grid" style="margin-top:0.9rem;"></div>
+        </div>
+
+        <!-- Diarization & Overlap Card -->
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.85rem;flex-wrap:wrap;gap:0.4rem;">
+            <span class="tag tag-teal">Speaker Diarization &amp; Overlap (Collar 0.25s)</span>
+            <span class="mono" style="font-size:0.69rem;color:var(--ink-muted);">Silero VAD + WavLM-SV</span>
+          </div>
+          <div id="diar-bars"></div>
+          <div class="grid-3" id="diar-ops-grid" style="margin-top:0.9rem;"></div>
+        </div>
+      </div>
+
+      <!-- Bedrock Before vs After + Closing-the-Loop TTS -->
+      <div class="grid-2">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.85rem;flex-wrap:wrap;gap:0.4rem;">
+            <span class="tag tag-pass">Before vs. After Extraction (AWS Bedrock)</span>
+            <span class="mono" style="font-size:0.69rem;color:var(--ink-muted);" id="judge-cal-meta">Judge calibration</span>
+          </div>
+          <div id="bedrock-bars"></div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.85rem;flex-wrap:wrap;gap:0.4rem;">
+            <span class="tag tag-amber">Real-Time Voice Ops &amp; Closing-the-Loop TTS</span>
+            <span class="mono" style="font-size:0.69rem;color:var(--ink-muted);">facebook/mms-tts-eng</span>
+          </div>
+          <p style="font-size:0.88rem;color:var(--ink-muted);margin-bottom:0.9rem;">A voice assistant has to speak back as quickly as it listens. We benchmarked GPU synthesis of spoken executive briefs on the same A10G node.</p>
+          <div class="grid-2" id="tts-ops-grid"></div>
+          <div id="judge-cal-summary" style="margin-top:0.95rem;padding:0.75rem 0.85rem;background:var(--bg-subtle);border:1.5px solid var(--border);font-size:0.84rem;"></div>
+        </div>
+      </div>
+
+      <!-- Clickable 12-Meeting Table -->
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>AMI Meeting</th>
+              <th>Speakers</th>
+              <th>Overlaps</th>
+              <th>Small WER</th>
+              <th>Turbo WER</th>
+              <th>DER (0.25s)</th>
+              <th>Turn Acc</th>
+              <th>Before Owner</th>
+              <th>After Owner</th>
+              <th>Rubric (1-5)</th>
+            </tr>
+          </thead>
+          <tbody id="meetings-table-body"></tbody>
+        </table>
+      </div>
+      <p class="mono" style="font-size:0.69rem;color:var(--ink-muted);margin-top:0.45rem;">Click any meeting row to load its speaker timeline and transcripts into the Live Workbench above.</p>
+    </section>
+
+    <!-- §05 WHERE VOICE PIPELINES STILL BREAK -->
+    <section class="section" id="limits">
+      <div class="section-kicker">§05 · Practical Engineering Limits</div>
+      <h2>Where Voice Pipelines Still Break</h2>
+      <p class="section-intro">Better speech recognition and neural diarization solve owner attribution on most turns. Four hard edge cases still require explicit guardrails in production.</p>
+
+      <div class="grid-2">
+        <div class="card limit-card">
+          <span class="tag tag-fail">Edge Case 01</span>
+          <h3>Cross-Talk Doubles Speech Recognition Errors</h3>
+          <p>When two people talk over each other, even Whisper large-v3-turbo sees its Word Error Rate climb sharply compared to clean single-speaker turns.</p>
+          <p><strong>Mitigation:</strong> Tag overlapping intervals explicitly so downstream extraction flags tasks made during cross-talk for quick human confirmation.</p>
+        </div>
+
+        <div class="card limit-card">
+          <span class="tag tag-amber">Edge Case 02</span>
+          <h3>Rapid Backchannels Under One Second</h3>
+          <p>Short interjections like "yeah", "right", or "mm-hmm" give speaker embedding models too few voiced frames to lock onto a voice print reliably.</p>
+          <p><strong>Mitigation:</strong> Use a 0.25-second evaluation collar and anchor speaker centroids on longer utterances before scoring short turns.</p>
+        </div>
+
+        <div class="card limit-card">
+          <span class="tag tag-accent">Edge Case 03</span>
+          <h3>Fixed Energy Thresholds Miss Quiet Voices</h3>
+          <p>Simple loudness cutoffs struggle on quiet headset channels, pushing baseline fixed-energy DER to 86.75% across these AMI sessions.</p>
+          <p><strong>Mitigation:</strong> Switching to neural Silero VAD held Missed Speech to 8.92%, accepting a modest rise in false alarms (9.77%) to recover quiet speech.</p>
+        </div>
+
+        <div class="card limit-card">
+          <span class="tag tag-teal">Edge Case 04</span>
+          <h3>Anonymous Labels Still Need Directory Mapping</h3>
+          <p>Acoustic clustering produces consistent clusters like Speaker A and Speaker B, not corporate names or emails.</p>
+          <p><strong>Mitigation:</strong> Keep speaker labels strict during extraction so the LLM never fabricates names, then join Speaker IDs to calendar participants in a separate step.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-bar">
+      <span>Conversation Intelligence &amp; Voice AI · AMI Meeting Corpus (edinburghcstr/ami)</span>
+      <span><a href="https://github.com/ritwikareddykancharla/conversation-intelligence-ami" target="_blank" rel="noopener" style="color:var(--accent-dark);font-weight:700;">View Source &amp; Benchmarks on GitHub</a></span>
+    </footer>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>

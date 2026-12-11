@@ -1,0 +1,3382 @@
+{
+  "project": "Conversation Intelligence & Voice AI (AMI Meeting Corpus)",
+  "generated_utc": "2026-12-11T03:20:04.177459+00:00",
+  "hf_gpu_job_id": "6b1b698e1d2c2e31c0b43616",
+  "hf_results_dataset": "ritwika96/ami-conv-intel-results",
+  "audio_benchmark": {
+    "benchmark": "AMI Meeting Corpus Real GPU Audio Benchmark",
+    "dataset": "edinburghcstr/ami (ihm, test split)",
+    "hardware": "NVIDIA A10G",
+    "timestamp_utc": "2026-12-11T03:14:06.046026+00:00",
+    "total_wall_sec": 188.6,
+    "corpus_summary": {
+      "num_meetings": 12,
+      "meeting_ids": [
+        "EN2002a",
+        "EN2002b",
+        "EN2002c",
+        "EN2002d",
+        "ES2004a",
+        "ES2004b",
+        "ES2004c",
+        "ES2004d",
+        "IS1009a",
+        "IS1009b",
+        "IS1009c",
+        "IS1009d"
+      ],
+      "total_turns": 446,
+      "total_overlap_intervals": 232,
+      "total_window_audio_sec": 1563.7
+    },
+    "stt_comparison": {
+      "baseline_whisper_small_en": {
+        "model_id": "openai/whisper-small.en",
+        "load_sec": 3.48,
+        "wer_pct": 30.98,
+        "cer_pct": 23.36,
+        "overlap_wer_pct": 37.61,
+        "clean_wer_pct": 21.07,
+        "rtf": 0.0419,
+        "ttfo_p50_ms": 188.7,
+        "ttfo_p95_ms": 226.4,
+        "words_per_sec": 69.1,
+        "total_audio_sec": 1683.99,
+        "total_infer_sec": 70.63,
+        "total_words": 4883,
+        "per_meeting": [
+          {
+            "meeting_id": "EN2002a",
+            "wer_pct": 29.72,
+            "cer_pct": 21.81,
+            "rtf": 0.046,
+            "ttfo_ms": 158.0,
+            "words_per_sec": 62.7,
+            "audio_sec": 121.26,
+            "infer_sec": 5.58
+          },
+          {
+            "meeting_id": "EN2002b",
+            "wer_pct": 36.82,
+            "cer_pct": 27.62,
+            "rtf": 0.0477,
+            "ttfo_ms": 214.0,
+            "words_per_sec": 69.5,
+            "audio_sec": 128.33,
+            "infer_sec": 6.13
+          },
+          {
+            "meeting_id": "EN2002c",
+            "wer_pct": 44.49,
+            "cer_pct": 33.66,
+            "rtf": 0.0442,
+            "ttfo_ms": 205.9,
+            "words_per_sec": 67.2,
+            "audio_sec": 139.21,
+            "infer_sec": 6.15
+          },
+          {
+            "meeting_id": "EN2002d",
+            "wer_pct": 25.0,
+            "cer_pct": 19.2,
+            "rtf": 0.0471,
+            "ttfo_ms": 217.9,
+            "words_per_sec": 71.2,
+            "audio_sec": 141.12,
+            "infer_sec": 6.64
+          },
+          {
+            "meeting_id": "ES2004a",
+            "wer_pct": 29.34,
+            "cer_pct": 23.13,
+            "rtf": 0.0373,
+            "ttfo_ms": 181.8,
+            "words_per_sec": 67.8,
+            "audio_sec": 137.68,
+            "infer_sec": 5.13
+          },
+          {
+            "meeting_id": "ES2004b",
+            "wer_pct": 30.67,
+            "cer_pct": 25.83,
+            "rtf": 0.0398,
+            "ttfo_ms": 142.5,
+            "words_per_sec": 70.2,
+            "audio_sec": 151.55,
+            "infer_sec": 6.03
+          },
+          {
+            "meeting_id": "ES2004c",
+            "wer_pct": 31.64,
+            "cer_pct": 24.11,
+            "rtf": 0.0352,
+            "ttfo_ms": 79.9,
+            "words_per_sec": 71.4,
+            "audio_sec": 155.66,
+            "infer_sec": 5.49
+          },
+          {
+            "meeting_id": "ES2004d",
+            "wer_pct": 27.23,
+            "cer_pct": 19.13,
+            "rtf": 0.0417,
+            "ttfo_ms": 219.8,
+            "words_per_sec": 68.0,
+            "audio_sec": 126.13,
+            "infer_sec": 5.26
+          },
+          {
+            "meeting_id": "IS1009a",
+            "wer_pct": 27.99,
+            "cer_pct": 20.73,
+            "rtf": 0.0418,
+            "ttfo_ms": 195.5,
+            "words_per_sec": 69.9,
+            "audio_sec": 152.65,
+            "infer_sec": 6.39
+          },
+          {
+            "meeting_id": "IS1009b",
+            "wer_pct": 30.45,
+            "cer_pct": 22.33,
+            "rtf": 0.0423,
+            "ttfo_ms": 234.5,
+            "words_per_sec": 73.6,
+            "audio_sec": 161.99,
+            "infer_sec": 6.85
+          },
+          {
+            "meeting_id": "IS1009c",
+            "wer_pct": 28.16,
+            "cer_pct": 19.76,
+            "rtf": 0.0395,
+            "ttfo_ms": 63.7,
+            "words_per_sec": 64.7,
+            "audio_sec": 127.43,
+            "infer_sec": 5.04
+          },
+          {
+            "meeting_id": "IS1009d",
+            "wer_pct": 30.09,
+            "cer_pct": 22.4,
+            "rtf": 0.0422,
+            "ttfo_ms": 177.8,
+            "words_per_sec": 71.2,
+            "audio_sec": 140.98,
+            "infer_sec": 5.95
+          }
+        ]
+      },
+      "production_whisper_large_v3_turbo": {
+        "model_id": "openai/whisper-large-v3-turbo",
+        "load_sec": 3.16,
+        "wer_pct": 28.34,
+        "cer_pct": 21.11,
+        "overlap_wer_pct": 35.37,
+        "clean_wer_pct": 17.81,
+        "rtf": 0.0349,
+        "ttfo_p50_ms": 136.1,
+        "ttfo_p95_ms": 170.1,
+        "words_per_sec": 88.1,
+        "total_audio_sec": 1683.99,
+        "total_infer_sec": 58.82,
+        "total_words": 5183,
+        "per_meeting": [
+          {
+            "meeting_id": "EN2002a",
+            "wer_pct": 30.98,
+            "cer_pct": 21.76,
+            "rtf": 0.0385,
+            "ttfo_ms": 118.1,
+            "words_per_sec": 76.6,
+            "audio_sec": 121.26,
+            "infer_sec": 4.67
+          },
+          {
+            "meeting_id": "EN2002b",
+            "wer_pct": 32.01,
+            "cer_pct": 24.78,
+            "rtf": 0.04,
+            "ttfo_ms": 168.0,
+            "words_per_sec": 88.9,
+            "audio_sec": 128.33,
+            "infer_sec": 5.14
+          },
+          {
+            "meeting_id": "EN2002c",
+            "wer_pct": 42.98,
+            "cer_pct": 31.56,
+            "rtf": 0.0362,
+            "ttfo_ms": 146.1,
+            "words_per_sec": 87.5,
+            "audio_sec": 139.21,
+            "infer_sec": 5.04
+          },
+          {
+            "meeting_id": "EN2002d",
+            "wer_pct": 23.3,
+            "cer_pct": 17.4,
+            "rtf": 0.0374,
+            "ttfo_ms": 172.8,
+            "words_per_sec": 94.6,
+            "audio_sec": 141.12,
+            "infer_sec": 5.27
+          },
+          {
+            "meeting_id": "ES2004a",
+            "wer_pct": 19.07,
+            "cer_pct": 14.71,
+            "rtf": 0.0325,
+            "ttfo_ms": 129.9,
+            "words_per_sec": 87.2,
+            "audio_sec": 137.68,
+            "infer_sec": 4.47
+          },
+          {
+            "meeting_id": "ES2004b",
+            "wer_pct": 27.2,
+            "cer_pct": 22.5,
+            "rtf": 0.0336,
+            "ttfo_ms": 136.9,
+            "words_per_sec": 92.0,
+            "audio_sec": 151.55,
+            "infer_sec": 5.09
+          },
+          {
+            "meeting_id": "ES2004c",
+            "wer_pct": 25.96,
+            "cer_pct": 18.83,
+            "rtf": 0.0297,
+            "ttfo_ms": 110.7,
+            "words_per_sec": 97.3,
+            "audio_sec": 155.66,
+            "infer_sec": 4.63
+          },
+          {
+            "meeting_id": "ES2004d",
+            "wer_pct": 24.82,
+            "cer_pct": 17.47,
+            "rtf": 0.0359,
+            "ttfo_ms": 164.7,
+            "words_per_sec": 77.5,
+            "audio_sec": 126.13,
+            "infer_sec": 4.53
+          },
+          {
+            "meeting_id": "IS1009a",
+            "wer_pct": 27.22,
+            "cer_pct": 21.19,
+            "rtf": 0.0336,
+            "ttfo_ms": 135.3,
+            "words_per_sec": 91.0,
+            "audio_sec": 152.65,
+            "infer_sec": 5.12
+          },
+          {
+            "meeting_id": "IS1009b",
+            "wer_pct": 30.28,
+            "cer_pct": 22.29,
+            "rtf": 0.0332,
+            "ttfo_ms": 153.1,
+            "words_per_sec": 99.1,
+            "audio_sec": 161.99,
+            "infer_sec": 5.38
+          },
+          {
+            "meeting_id": "IS1009c",
+            "wer_pct": 26.84,
+            "cer_pct": 18.1,
+            "rtf": 0.0357,
+            "ttfo_ms": 110.5,
+            "words_per_sec": 74.7,
+            "audio_sec": 127.43,
+            "infer_sec": 4.55
+          },
+          {
+            "meeting_id": "IS1009d",
+            "wer_pct": 28.51,
+            "cer_pct": 21.63,
+            "rtf": 0.0349,
+            "ttfo_ms": 135.0,
+            "words_per_sec": 87.3,
+            "audio_sec": 140.98,
+            "infer_sec": 4.92
+          }
+        ]
+      },
+      "wer_delta_pp": 2.64,
+      "wer_relative_reduction_pct": 8.5,
+      "overlap_wer_delta_pp": 2.24
+    },
+    "diarization": {
+      "model_id": "microsoft/wavlm-base-plus-sv",
+      "vad_model": "silero-vad (neural PyTorch)",
+      "clustering": "Silero Neural VAD + WavLM-SV X-Vectors + Cosine Agglomerative Clustering + Dual-Speaker Overlap Detection",
+      "collar_sec": 0.25,
+      "baseline_energy_vad_der_pct": 86.75,
+      "der_pct": 33.67,
+      "missed_speech_pct": 8.92,
+      "false_alarm_pct": 9.77,
+      "speaker_confusion_pct": 14.98,
+      "overlap_der_pct": 41.66,
+      "clean_der_pct": 31.63,
+      "turn_attribution_acc_pct": 72.0,
+      "overlap_turn_attribution_acc_pct": 66.4,
+      "speaker_switch_acc_pct": 70.4,
+      "diar_rtf": 0.021,
+      "per_meeting": [
+        {
+          "meeting_id": "EN2002a",
+          "ref_speakers": 4,
+          "pred_speakers": 4,
+          "der_pct": 36.57,
+          "missed_speech_pct": 11.67,
+          "false_alarm_pct": 11.75,
+          "speaker_confusion_pct": 13.15,
+          "overlap_der_pct": 35.78,
+          "clean_der_pct": 36.69,
+          "turn_attribution_acc_pct": 68.4,
+          "speaker_switch_acc_pct": 80.0,
+          "diar_rtf": 0.0233
+        },
+        {
+          "meeting_id": "EN2002b",
+          "ref_speakers": 4,
+          "pred_speakers": 4,
+          "der_pct": 18.35,
+          "missed_speech_pct": 6.27,
+          "false_alarm_pct": 7.37,
+          "speaker_confusion_pct": 4.7,
+          "overlap_der_pct": 39.84,
+          "clean_der_pct": 11.61,
+          "turn_attribution_acc_pct": 92.1,
+          "speaker_switch_acc_pct": 94.7,
+          "diar_rtf": 0.0202
+        },
+        {
+          "meeting_id": "EN2002c",
+          "ref_speakers": 3,
+          "pred_speakers": 2,
+          "der_pct": 53.43,
+          "missed_speech_pct": 15.57,
+          "false_alarm_pct": 11.77,
+          "speaker_confusion_pct": 26.08,
+          "overlap_der_pct": 43.34,
+          "clean_der_pct": 56.56,
+          "turn_attribution_acc_pct": 63.2,
+          "speaker_switch_acc_pct": 60.9,
+          "diar_rtf": 0.0209
+        },
+        {
+          "meeting_id": "EN2002d",
+          "ref_speakers": 4,
+          "pred_speakers": 2,
+          "der_pct": 38.56,
+          "missed_speech_pct": 9.66,
+          "false_alarm_pct": 7.43,
+          "speaker_confusion_pct": 21.46,
+          "overlap_der_pct": 47.88,
+          "clean_der_pct": 36.72,
+          "turn_attribution_acc_pct": 71.1,
+          "speaker_switch_acc_pct": 33.3,
+          "diar_rtf": 0.0205
+        },
+        {
+          "meeting_id": "ES2004a",
+          "ref_speakers": 4,
+          "pred_speakers": 2,
+          "der_pct": 32.24,
+          "missed_speech_pct": 10.73,
+          "false_alarm_pct": 0.8,
+          "speaker_confusion_pct": 20.7,
+          "overlap_der_pct": 33.66,
+          "clean_der_pct": 31.96,
+          "turn_attribution_acc_pct": 67.6,
+          "speaker_switch_acc_pct": 33.3,
+          "diar_rtf": 0.02
+        },
+        {
+          "meeting_id": "ES2004b",
+          "ref_speakers": 4,
+          "pred_speakers": 4,
+          "der_pct": 28.15,
+          "missed_speech_pct": 10.17,
+          "false_alarm_pct": 15.72,
+          "speaker_confusion_pct": 2.26,
+          "overlap_der_pct": 52.12,
+          "clean_der_pct": 22.8,
+          "turn_attribution_acc_pct": 81.6,
+          "speaker_switch_acc_pct": 83.3,
+          "diar_rtf": 0.0206
+        },
+        {
+          "meeting_id": "ES2004c",
+          "ref_speakers": 4,
+          "pred_speakers": 3,
+          "der_pct": 26.64,
+          "missed_speech_pct": 11.02,
+          "false_alarm_pct": 5.81,
+          "speaker_confusion_pct": 9.81,
+          "overlap_der_pct": 43.0,
+          "clean_der_pct": 22.66,
+          "turn_attribution_acc_pct": 84.4,
+          "speaker_switch_acc_pct": 95.8,
+          "diar_rtf": 0.0213
+        },
+        {
+          "meeting_id": "ES2004d",
+          "ref_speakers": 4,
+          "pred_speakers": 2,
+          "der_pct": 18.38,
+          "missed_speech_pct": 9.95,
+          "false_alarm_pct": 2.37,
+          "speaker_confusion_pct": 6.06,
+          "overlap_der_pct": 29.58,
+          "clean_der_pct": 15.81,
+          "turn_attribution_acc_pct": 84.2,
+          "speaker_switch_acc_pct": 66.7,
+          "diar_rtf": 0.0199
+        },
+        {
+          "meeting_id": "IS1009a",
+          "ref_speakers": 4,
+          "pred_speakers": 4,
+          "der_pct": 43.7,
+          "missed_speech_pct": 4.4,
+          "false_alarm_pct": 30.67,
+          "speaker_confusion_pct": 8.63,
+          "overlap_der_pct": 51.66,
+          "clean_der_pct": 42.19,
+          "turn_attribution_acc_pct": 78.9,
+          "speaker_switch_acc_pct": 73.1,
+          "diar_rtf": 0.0216
+        },
+        {
+          "meeting_id": "IS1009b",
+          "ref_speakers": 4,
+          "pred_speakers": 3,
+          "der_pct": 19.83,
+          "missed_speech_pct": 4.44,
+          "false_alarm_pct": 8.64,
+          "speaker_confusion_pct": 6.75,
+          "overlap_der_pct": 26.65,
+          "clean_der_pct": 17.52,
+          "turn_attribution_acc_pct": 65.8,
+          "speaker_switch_acc_pct": 73.1,
+          "diar_rtf": 0.0226
+        },
+        {
+          "meeting_id": "IS1009c",
+          "ref_speakers": 4,
+          "pred_speakers": 4,
+          "der_pct": 60.29,
+          "missed_speech_pct": 7.01,
+          "false_alarm_pct": 8.04,
+          "speaker_confusion_pct": 45.24,
+          "overlap_der_pct": 51.76,
+          "clean_der_pct": 61.36,
+          "turn_attribution_acc_pct": 47.4,
+          "speaker_switch_acc_pct": 70.8,
+          "diar_rtf": 0.0194
+        },
+        {
+          "meeting_id": "IS1009d",
+          "ref_speakers": 4,
+          "pred_speakers": 4,
+          "der_pct": 27.88,
+          "missed_speech_pct": 6.12,
+          "false_alarm_pct": 6.85,
+          "speaker_confusion_pct": 14.91,
+          "overlap_der_pct": 44.66,
+          "clean_der_pct": 23.67,
+          "turn_attribution_acc_pct": 60.5,
+          "speaker_switch_acc_pct": 69.2,
+          "diar_rtf": 0.0223
+        }
+      ]
+    },
+    "tts_closing_the_loop": {
+      "model_id": "facebook/mms-tts-eng",
+      "sampling_rate_hz": 16000,
+      "ttfa_p50_ms": 45.4,
+      "ttfa_p95_ms": 69.2,
+      "tts_rtf": 0.0101,
+      "per_meeting": [
+        {
+          "meeting_id": "EN2002a",
+          "ttfa_ms": 96.1,
+          "full_brief_ms": 320.4,
+          "audio_sec": 11.84,
+          "tts_rtf": 0.0271
+        },
+        {
+          "meeting_id": "EN2002b",
+          "ttfa_ms": 45.9,
+          "full_brief_ms": 101.7,
+          "audio_sec": 11.62,
+          "tts_rtf": 0.0088
+        },
+        {
+          "meeting_id": "EN2002c",
+          "ttfa_ms": 43.4,
+          "full_brief_ms": 97.8,
+          "audio_sec": 11.47,
+          "tts_rtf": 0.0085
+        },
+        {
+          "meeting_id": "EN2002d",
+          "ttfa_ms": 45.3,
+          "full_brief_ms": 101.1,
+          "audio_sec": 11.71,
+          "tts_rtf": 0.0086
+        },
+        {
+          "meeting_id": "ES2004a",
+          "ttfa_ms": 46.3,
+          "full_brief_ms": 102.8,
+          "audio_sec": 12.02,
+          "tts_rtf": 0.0086
+        },
+        {
+          "meeting_id": "ES2004b",
+          "ttfa_ms": 44.0,
+          "full_brief_ms": 100.3,
+          "audio_sec": 11.79,
+          "tts_rtf": 0.0085
+        },
+        {
+          "meeting_id": "ES2004c",
+          "ttfa_ms": 45.1,
+          "full_brief_ms": 98.4,
+          "audio_sec": 11.31,
+          "tts_rtf": 0.0087
+        },
+        {
+          "meeting_id": "ES2004d",
+          "ttfa_ms": 43.7,
+          "full_brief_ms": 100.8,
+          "audio_sec": 11.81,
+          "tts_rtf": 0.0085
+        },
+        {
+          "meeting_id": "IS1009a",
+          "ttfa_ms": 45.9,
+          "full_brief_ms": 99.3,
+          "audio_sec": 11.33,
+          "tts_rtf": 0.0088
+        },
+        {
+          "meeting_id": "IS1009b",
+          "ttfa_ms": 45.4,
+          "full_brief_ms": 102.0,
+          "audio_sec": 11.9,
+          "tts_rtf": 0.0086
+        },
+        {
+          "meeting_id": "IS1009c",
+          "ttfa_ms": 47.2,
+          "full_brief_ms": 103.3,
+          "audio_sec": 12.1,
+          "tts_rtf": 0.0085
+        },
+        {
+          "meeting_id": "IS1009d",
+          "ttfa_ms": 42.6,
+          "full_brief_ms": 103.8,
+          "audio_sec": 12.75,
+          "tts_rtf": 0.0081
+        }
+      ]
+    }
+  },
+  "judge_calibration": {
+    "judge_model_id": "us.anthropic.claude-sonnet-4-6",
+    "calibration_source": "TanveerAman/AMI-Corpus-Text-Summarization (test split)",
+    "num_calibration_cases": 8,
+    "agreement_pct": 75.0,
+    "cases": [
+      {
+        "case_id": "AMI-CAL-1-GOLD",
+        "expected": "pass",
+        "predicted_pass": true,
+        "rubric_1_to_5": 3.5,
+        "owner_acc": 0.75,
+        "hallucinated_owners": 1
+      },
+      {
+        "case_id": "AMI-CAL-1-CORRUPT",
+        "expected": "fail",
+        "predicted_pass": false,
+        "rubric_1_to_5": 1.0,
+        "owner_acc": 0.0,
+        "hallucinated_owners": 2
+      },
+      {
+        "case_id": "AMI-CAL-2-GOLD",
+        "expected": "pass",
+        "predicted_pass": false,
+        "rubric_1_to_5": 2.5,
+        "owner_acc": 0.875,
+        "hallucinated_owners": 0
+      },
+      {
+        "case_id": "AMI-CAL-2-CORRUPT",
+        "expected": "fail",
+        "predicted_pass": false,
+        "rubric_1_to_5": 1.0,
+        "owner_acc": 0.0,
+        "hallucinated_owners": 2
+      },
+      {
+        "case_id": "AMI-CAL-3-GOLD",
+        "expected": "pass",
+        "predicted_pass": true,
+        "rubric_1_to_5": 3.5,
+        "owner_acc": 0.67,
+        "hallucinated_owners": 1
+      },
+      {
+        "case_id": "AMI-CAL-3-CORRUPT",
+        "expected": "fail",
+        "predicted_pass": false,
+        "rubric_1_to_5": 1.0,
+        "owner_acc": 0.0,
+        "hallucinated_owners": 2
+      },
+      {
+        "case_id": "AMI-CAL-4-GOLD",
+        "expected": "pass",
+        "predicted_pass": false,
+        "rubric_1_to_5": 2.5,
+        "owner_acc": 0.83,
+        "hallucinated_owners": 0
+      },
+      {
+        "case_id": "AMI-CAL-4-CORRUPT",
+        "expected": "fail",
+        "predicted_pass": false,
+        "rubric_1_to_5": 1.0,
+        "owner_acc": 0.0,
+        "hallucinated_owners": 2
+      }
+    ]
+  },
+  "bedrock_extraction_benchmark": {
+    "num_meetings": 12,
+    "judge_model_id": "us.anthropic.claude-sonnet-4-6",
+    "before_raw_nova_lite": {
+      "model_id": "us.amazon.nova-lite-v1:0",
+      "owner_attribution_acc_pct": 1.7,
+      "decision_recall_pct": 49.6,
+      "action_item_precision_pct": 36.9,
+      "evidence_grounding_pct": 46.7,
+      "rubric_quality_1_to_5": 1.88,
+      "total_hallucinated_owners": 23,
+      "latency_p50_ms": 2529.8
+    },
+    "after_diarized_haiku_4_5": {
+      "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "owner_attribution_acc_pct": 64.3,
+      "decision_recall_pct": 67.1,
+      "action_item_precision_pct": 58.1,
+      "evidence_grounding_pct": 71.5,
+      "rubric_quality_1_to_5": 3.08,
+      "total_hallucinated_owners": 14,
+      "latency_p50_ms": 4786.0
+    },
+    "deltas": {
+      "owner_attribution_pp": 62.6,
+      "decision_recall_pp": 17.5,
+      "action_item_precision_pp": 21.2,
+      "rubric_quality_delta": 1.2
+    },
+    "per_meeting": [
+      {
+        "meeting_id": "EN2002a",
+        "num_speakers": 4,
+        "num_turns": 38,
+        "num_overlap_intervals": 16,
+        "baseline": {
+          "model_id": "us.amazon.nova-lite-v1:0",
+          "latency_ms": 3590.0,
+          "extraction": {
+            "meeting_id": "EN2002a",
+            "mode": "raw_baseline",
+            "model_id": "us.amazon.nova-lite-v1:0",
+            "executive_summary": "The team discussed the use of a tutorial for inverted search and indexing, with a focus on reusing existing code. They acknowledged the need to convert XML files to a usable format and mentioned the potential difficulty of extracting data from XML files. The team also considered looking at browser code for extracting transcripts as a reference.",
+            "decisions": [
+              {
+                "decision": "Explore the tutorial for inverted search and indexing.",
+                "proposed_by": "Unknown",
+                "evidence_quote": "So we just found a tutorial but inverted search and indexing but I haven't read it yet. So you could probably just use that code.",
+                "timestamp_sec": null,
+                "confidence": "medium"
+              },
+              {
+                "decision": "Attempt to convert XML files to a usable format for indexing.",
+                "proposed_by": "Unknown",
+                "evidence_quote": "You'll have to convert it to some sort of format, I suppose.",
+                "timestamp_sec": null,
+                "confidence": "medium"
+              },
+              {
+                "decision": "Look at browser code for extracting transcripts as a reference.",
+                "proposed_by": "Unknown",
+                "evidence_quote": "I mean, you should look at, have a look at the browser code then because, you know, they already extract, for example, transcripts.",
+                "timestamp_sec": null,
+                "confidence": "high"
+              }
+            ],
+            "action_items": [
+              {
+                "task": "Read and review the tutorial on inverted search and indexing.",
+                "owner": "Unknown",
+                "due_hint": "As soon as possible",
+                "evidence_quote": "So we just found a tutorial but inverted search and indexing but I haven't read it yet.",
+                "timestamp_sec": null,
+                "overlap_risk": false
+              },
+              {
+                "task": "Attempt to convert XML files to a usable format for indexing.",
+                "owner": "Unknown",
+                "due_hint": "Within the next week",
+                "evidence_quote": "You'll have to convert it to some sort of format, I suppose.",
+                "timestamp_sec": null,
+                "overlap_risk": false
+              },
+              {
+                "task": "Look at browser code for extracting transcripts.",
+                "owner": "Unknown",
+                "due_hint": "Within the next week",
+                "evidence_quote": "I mean, you should look at, have a look at the browser code then because, you know, they already extract, for example, transcripts.",
+                "timestamp_sec": null,
+                "overlap_risk": false
+              }
+            ],
+            "open_risks": [
+              {
+                "risk": "Difficulty in converting XML files to a usable format for indexing.",
+                "raised_by": "Unknown",
+                "severity": "medium",
+                "evidence_quote": "I'm having trouble putting it into a vector or whatever in Java to play with it."
+              },
+              {
+                "risk": "Potential complexity in extracting data from XML files.",
+                "raised_by": "Unknown",
+                "severity": "medium",
+                "evidence_quote": "I mean, how much do we actually need to do? like extracting things from the XML files and stuff to be able to do the indexing."
+              }
+            ],
+            "speakers_detected": [],
+            "overlap_count": 0
+          },
+          "judge": {
+            "owner_attribution_accuracy": 0.0,
+            "decision_recall": 0.4,
+            "action_item_precision": 0.5,
+            "rubric_quality_1_to_5": 2.0,
+            "evidence_grounding": 0.6,
+            "hallucinated_owners": 0,
+            "rationale": "All action items and decisions are attributed to 'Unknown' despite clear speaker ownership in the transcript (Speaker A found the tutorial, Speaker D is working on XML parsing, Speaker C suggested looking at browser code), resulting in zero attribution accuracy. The extraction captures some real content but misses specificity and fails entirely on speaker attribution, making it minimally useful fo"
+          }
+        },
+        "production": {
+          "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+          "latency_ms": 4729.3,
+          "extraction": {
+            "meeting_id": "EN2002a",
+            "mode": "diarized_structured",
+            "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+            "executive_summary": "The team discussed implementing inverted search indexing and XML file processing for their project. Speaker A found a tutorial with usable code, while Speaker D is working on reading XML files and converting them to a usable format in Java. The group agreed the implementation should not be overly difficult and identified examining existing browser code as a potential reference.",
+            "decisions": [
+              {
+                "decision": "Use code from the inverted search indexing tutorial as a starting point for implementation",
+                "proposed_by": "Speaker B",
+                "evidence_quote": "So you could probably just use that code. Like that was behind the question she asked him earlier.",
+                "timestamp_sec": 5.7,
+                "confidence": "medium"
+              },
+              {
+                "decision": "Examine existing browser code for XML extraction patterns as reference for current implementation",
+                "proposed_by": "Speaker A",
+                "evidence_quote": "I mean, you should have a look at the browser code then, because, you know, they already extract, for example, transcripts.",
+                "timestamp_sec": 88.8,
+                "confidence": "high"
+              }
+            ],
+            "action_items": [
+              {
+                "task": "Review the inverted search indexing tutorial code for usability and applicability",
+                "owner": "Speaker A",
+                "due_hint": "Before next implementation phase",
+                "evidence_quote": "So we just found a tutorial but inverted search indexing but I haven't read it yet.",
+                "timestamp_sec": 0.0,
+                "overlap_risk": true
+              },
+              {
+                "task": "Continue work on reading XML files and converting data to Java vector format for indexing",
+                "owner": "Speaker D",
+                "due_hint": "Ongoing",
+                "evidence_quote": "I've been trying to write something to read the XML and get rid of it. And I can get rid of it, but I'm having trouble putting it anywhere else.",
+                "timestamp_sec": 65.5,
+                "overlap_risk": false
+              },
+              {
+                "task": "Review browser code implementation for XML extraction patterns",
+                "owner": "Speaker D",
+                "due_hint": "Next session",
+                "evidence_quote": "Oh yeah, I will.",
+                "timestamp_sec": 103.8,
+                "overlap_risk": false
+              }
+            ],
+            "open_risks": [
+              {
+                "risk": "Uncertainty about the usability and applicability of the found tutorial code for the project's specific needs",
+                "raised_by": "Speaker A",
+                "severity": "medium",
+                "evidence_quote": "Yeah, well, I don't know if it's usable. I haven't looked at it."
+              },
+              {
+                "risk": "Speaker D experiencing difficulty converting XML data into Java vector format, potentially blocking indexing implementation",
+                "raised_by": "Speaker D",
+                "severity": "medium",
+                "evidence_quote": "I can get rid of it, but I'm having trouble putting it anywhere else. So it'll come up on the screen. But at the moment, I haven't managed to put it into a vector or whatever in Java to play with it."
+              },
+              {
+                "risk": "Unclear scope of XML file extraction and conversion requirements for the indexing process",
+                "raised_by": "Speaker A",
+                "severity": "low",
+                "evidence_quote": "I mean, how much do we actually need to do? extracting things from the XML files and stuff to be able to do the indexing."
+              }
+            ],
+            "speakers_detected": [
+              "Speaker A",
+              "Speaker B",
+              "Speaker D",
+              "Speaker E"
+            ],
+            "overlap_count": 16
+          },
+          "judge": {
+            "owner_attribution_accuracy": 0.6,
+            "decision_recall": 0.5,
+            "action_item_precision": 0.85,
+            "rubric_quality_1_to_5": 3.2,
+            "evidence_grounding": 0.75,
+            "hallucinated_owners": 1,
+            "rationale": "The second decision misattributes Speaker C's suggestion to look at browser code to 'Speaker A', and the speakers_detected list includes a fabricated 'Speaker E' not present in the transcript. Action items are mostly well-grounded and specific, but the browser code decision attribution error and the hallucinated Speaker E reduce overall accuracy."
+          }
+        },
+        "raw_haiku_ablation": {
+          "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+          "latency_ms": 5579.7,
+          "extraction": {
+            "meeting_id": "EN2002a",
+            "mode": "raw_baseline",
+            "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+            "executive_summary": "Team discussed implementing search and indexing functionality for their project. They identified a tutorial on inverted search and indexing as a potential resource. Main technical challenge involves extracting data from XML files and converting it to a usable format (vector in Java) for indexing. Team suggested reviewing existing browser code that already handles transcript extraction to avoid duplicating work.",
+            "decisions": [
+              {
+                "decision": "Use tutorial code on inverted search and indexing as starting point for implementation",
+                "proposed_by": "Unknown",
+                "evidence_quote": "So you could probably just use that code. Like that was behind the question she asked him earlier. just you know the reusing code and stuff.",
+                "timestamp_sec": null,
+                "confidence": "medium"
+              },
+              {
+                "decision": "Review existing browser code for XML extraction and transcript handling patterns",
+                "proposed_by": "Unknown",
+                "evidence_quote": "I mean, you should have a look at the browser code then because, you know, they already extract, for example, transcripts.",
+                "timestamp_sec": null,
+                "confidence": "medium"
+              }
+            ],
+            "action_items": [
+              {
+                "task": "Read and evaluate tutorial on inverted search and indexing for code reusability",
+                "owner": "Unknown",
+                "due_hint": "Not specified",
+                "evidence_quote": "So just found a tutorial but inverted search and indexing but I haven't read it yet.",
+                "timestamp_sec": null,
+                "overlap_risk": false
+              },
+              {
+                "task": "Resolve XML to Java vector conversion issue for indexing data",
+                "owner": "Unknown",
+                "due_hint": "Not specified",
+                "evidence_quote": "I've been trying to write something to read DXML and get rid of it. and I can get rid of it but I'm having trouble putting it anywhere else... I haven't managed to put it into a vector or whatever in Java to play with it.",
+                "timestamp_sec": null,
+                "overlap_risk": false
+              },
+              {
+                "task": "Examine browser code implementation for transcript extraction patterns",
+                "owner": "Unknown",
+                "due_hint": "Not specified",
+                "evidence_quote": "Oh yeah, I will. I'm sure it's not very difficult.",
+                "timestamp_sec": null,
+                "overlap_risk": false
+              }
+            ],
+            "open_risks": [
+              {
+                "risk": "Uncertainty about usability and completeness of tutorial code for indexing implementation",
+                "raised_by": "Unknown",
+                "severity": "medium",
+                "evidence_quote": "Yeah, well, I don't know if it's usable. Yeah, well, I don't know. I haven't looked at it."
+              },
+              {
+                "risk": "Technical difficulty with XML file extraction and data format conversion for indexing",
+                "raised_by": "Unknown",
+                "severity": "medium",
+                "evidence_quote": "I was a bit worried about when he talked about this with the file, messing around with files. I mean, how much do we actually need to do? like extracting things from the XML files and stuff to be able to do the indexing."
+              },
+              {
+                "risk": "Potential scope creep or overcomplication of XML parsing task",
+                "raised_by": "Unknown",
+                "severity": "low",
+                "evidence_quote": "I'm sure I'm making a meal of it."
+              }
+            ],
+            "speakers_detected": [],
+            "overlap_count": 0
+          },
+          "judge": {
+            "owner_attribution_accuracy": 0.0,
+            "decision_recall": 0.6,
+            "action_item_precision": 0.8,
+            "rubric_quality_1_to_5": 2.5,
+            "evidence_grounding": 0.7,
+            "hallucinated_owners": 0,
+            "rationale": "All action items and decisions are attributed as 'Unknown' despite clear speaker ownership in the transcript (Speaker A found the tutorial and should read it, Speaker D is working on XML-to-Java conversion and will review browser code, Speaker C suggested reviewing browser code). The content extraction is reasonably accurate and grounded, but the complete failure to attribute any speaker labels\u2014ev"
+          }
+        }
+      },
+      {
+        "meeting_id": "EN2002b",
+        "num_speakers": 4,
+        "num_turns": 38,
+        "num_overlap_intervals": 17,
+        "baseline": {
+          "model_id": "us.amazon.nova-lite-v1:0",
+          "latency_ms": 2557.9,
+          "extraction": {
+            "meeting_id": "EN2002b",
+            "mode": "raw_baseline",
+            "model_id": "us.amazon.nova-lite-v1:0",
+            "executive_summary": "The meeting discussed the design of search result panes for topics, transcripts, and summaries. The team decided to have all results in one pane with icons or different colors to indicate the type of result. The team also discussed the functionality of loading results into separate tabs or within the same window, ultimately deciding to keep the current design.",
+            "decisions": [
+              {
+                "decision": "All search results will be displayed in one pane with icons or different colors to indicate the type of result.",
+                "proposed_by": "Not specified",
+                "evidence_quote": "So it's just like you click those and it just loads up. you know, splits that thing into like two or three or whatever it is, one, two or three, depending on which ones you check and then And so it's just when we click. No. So it's just when we click topics and summaries for what we want to search.",
+                "timestamp_sec": null,
+                "confidence": "high"
+              },
+              {
+                "decision": "The current design of having all results in one pane will be maintained.",
+                "proposed_by": "Not specified",
+                "evidence_quote": "Well, it's no, but the thing is, if you're looking, if you check them both, you want to see all the results. You want to see all the results? especially if you get results for the same meeting.",
+                "timestamp_sec": null,
+                "confidence": "high"
+              }
+            ],
+            "action_items": [
+              {
+                "task": "Implement the design of having all search results in one pane with icons or different colors.",
+                "owner": "Development Team",
+                "due_hint": "Next sprint",
+                "evidence_quote": "So it's just like you click those and it just loads up. you know, splits that thing into like two or three or whatever it is, one, two or three, depending on which ones you check and then And so it's just when we click topics and summaries for what we want to search.",
+                "timestamp_sec": null,
+                "overlap_risk": false
+              }
+            ],
+            "open_risks": [
+              {
+                "risk": "Potential confusion for users when viewing multiple types of results simultaneously.",
+                "raised_by": "Not specified",
+                "severity": "medium",
+                "evidence_quote": "But then you can't see all of them at the same time. all of them at the same time. but you wouldn't want to compare the one topic result with one summary result."
+              }
+            ],
+            "speakers_detected": [],
+            "overlap_count": 0
+          },
+          "judge": {
+            "owner_attribution_accuracy": 0.0,
+            "decision_recall": 0.3,
+            "action_item_precision": 0.3,
+            "rubric_quality_1_to_5": 1.5,
+            "evidence_grounding": 0.4,
+            "hallucinated_owners": 1,
+            "rationale": "No speaker attributions are made for any decisions or action items (all 'Not specified' or 'Development Team'), earning zero attribution accuracy; the extraction also mischaracterizes the outcome\u2014no firm decision was reached, the group was still debating tabs vs. split panes\u2014and the fabricated 'Development Team' owner and vague task further reduce precision and grounding."
+          }
+        },
+        "production": {
+          "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+          "latency_ms": 5111.5,
+          "extraction": {
+            "meeting_id": "EN2002b",
+            "mode": "diarized_structured",
+            "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+            "executive_summary": "The team debated the UI layout for search results when users select multiple result types (topics, summaries, transcripts). Speaker A proposed displaying multiple result panes in the bottom half of the search window that split dynamically based on selections, while Speaker B and C explored alternatives like tabs or separate windows. The group converged on a multi-pane approach to allow simultaneous comparison of results from the same meeting.",
+            "decisions": [
+              {
+                "decision": "Search results for multiple types (topics, summaries, transcripts) will display as multiple result panes in the bottom half of the search window, splitting dynamically based on user selections",
+                "proposed_by": "Speaker A",
+                "evidence_quote": "So it'll be on the search window, bottom half of the search window... you know, splits that thing into like two or three or whatever it is, one, two, or three, depending on which ones you check.",
+                "timestamp_sec": 45.7,
+                "confidence": "high"
+              },
+              {
+                "decision": "Results will not use a tab-based interface, as users need to see and compare all results simultaneously from the same meeting",
+                "proposed_by": "Speaker B",
+                "evidence_quote": "But then you can't see all of them at the same time. But you wouldn't want to compare the one topic result with one summary result... Especially if you get results for the same meeting.",
+                "timestamp_sec": 92.4,
+                "confidence": "high"
+              }
+            ],
+            "action_items": [
+              {
+                "task": "Implement multi-pane result display in bottom half of search window with dynamic splitting based on selected result types",
+                "owner": "Speaker A",
+                "due_hint": "Ongoing implementation",
+                "evidence_quote": "that's what I was gonna be working with... you click those and it just loads up... splits that thing into like two or three or whatever it is",
+                "timestamp_sec": 48.8,
+                "overlap_risk": false
+              },
+              {
+                "task": "Clarify and validate the final UI layout approach with team to ensure no downstream issues",
+                "owner": "Speaker A",
+                "due_hint": "Before implementation completion",
+                "evidence_quote": "just trying to think if there's going to be any other issues down the road, depending on...",
+                "timestamp_sec": 67.0,
+                "overlap_risk": false
+              }
+            ],
+            "open_risks": [
+              {
+                "risk": "Potential usability or performance issues with dynamic pane splitting when users select multiple result types simultaneously",
+                "raised_by": "Speaker A",
+                "severity": "medium",
+                "evidence_quote": "just trying to think if there's going to be any other issues down the road, depending on..."
+              },
+              {
+                "risk": "Unclear whether the final UI approach (multi-pane vs. tabs vs. separate windows) fully addresses user needs for comparing results from the same meeting",
+                "raised_by": "Speaker B",
+                "severity": "medium",
+                "evidence_quote": "But you wouldn't want to compare the one topic result with one summary result... Especially if you get results for the same meeting."
+              }
+            ],
+            "speakers_detected": [
+              "Speaker A",
+              "Speaker B",
+              "Speaker C",
+              "Speaker E"
+            ],
+            "overlap_count": 17
+          },
+          "judge": {
+            "owner_attribution_accuracy": 0.75,
+            "decision_recall": 0.7,
+            "action_item_precision": 0.6,
+            "rubric_quality_1_to_5": 3.5,
+            "evidence_grounding": 0.75,
+            "hallucinated_owners": 1,
+            "rationale": "The extraction correctly attributes Speaker A's multi-pane proposal and implementation task, but the second decision ('no tabs') is misattributed to Speaker B when it was actually Speaker A who argued against tabs (B suggested tabs, A rejected them). Additionally, 'Speaker E' appears in speakers_detected when the ground truth only has Speakers A, B, C, D \u2014 a hallucinated speaker. The executive sum"
+          }
+        },
+        "raw_haiku_ablation": {
+          "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+          "latency_ms": 3853.7,
+          "extraction": {
+            "meeting_id": "EN2002b",
+            "mode": "raw_baseline",
+            "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+            "executive_summary": "The team discussed the UI design for search results display, specifically how to present multiple result types (topics, transcripts, and summaries) to users. The conversation centered on whether to use separate result panes, tabs, or a unified display with visual differentiation. The team appears to be leaning toward a multi-pane approach within the search window that allows users to view results from different categories simultaneously, particularly when searching across the same meeting.",
+            "decisions": [
+              {
+                "decision": "Use multiple result panes within the search window (bottom half) rather than separate windows or tabs",
+                "proposed_by": "Unknown",
+                "evidence_quote": "What I thought what we sort of discussed last week was to have it sort on the same window... it'll be on the search window, bottom half of the search window... it just loads up, you know, splits that thing into like two or three or whatever it is, one, two or three, depending on which ones you check",
+                "timestamp_sec": null,
+                "confidence": "medium"
+              },
+              {
+                "decision": "Display all result types (topics, summaries, transcripts) simultaneously when multiple search filters are selected",
+                "proposed_by": "Unknown",
+                "evidence_quote": "if you check them both, you want to see all the results. You want to see all the results? especially if you get results for the same meeting.",
+                "timestamp_sec": null,
+                "confidence": "medium"
+              }
+            ],
+            "action_items": [
+              {
+                "task": "Implement multi-pane result display in search window bottom half with dynamic pane splitting based on selected result types",
+                "owner": "Unknown",
+                "due_hint": "Ongoing implementation",
+                "evidence_quote": "that's what I was going to be working with",
+                "timestamp_sec": null,
+                "overlap_risk": false
+              }
+            ],
+            "open_risks": [
+              {
+                "risk": "Potential UI/UX issues with displaying multiple result panes simultaneously, particularly regarding layout and usability as complexity increases",
+                "raised_by": "Unknown",
+                "severity": "medium",
+                "evidence_quote": "just trying to think if there's going to be any other issues down the road, depending on where you're at"
+              },
+              {
+                "risk": "Unclear whether tabs vs. panes approach is optimal for comparing results across different result types",
+                "raised_by": "Unknown",
+                "severity": "low",
+                "evidence_quote": "I don't know if we still want to keep it that way... tabs but then you can't see all of them at the same time"
+              }
+            ],
+            "speakers_detected": [],
+            "overlap_count": 0
+          },
+          "judge": {
+            "owner_attribution_accuracy": 0.0,
+            "decision_recall": 0.6,
+            "action_item_precision": 0.5,
+            "rubric_quality_1_to_5": 2.5,
+            "evidence_grounding": 0.6,
+            "hallucinated_owners": 0,
+            "rationale": "The extraction captures the general substance of the UI discussion reasonably well, but all speakers are labeled 'Unknown' despite clear ground-truth attribution (Speaker A drove the multi-pane proposal and was working on implementation, Speaker B suggested tabs, etc.), resulting in zero owner attribution accuracy. The action item is genuine but unattributed, and the evidence quotes are mostly acc"
+          }
+        }
+      },
+      {
+        "meeting_id": "EN2002c",
+        "num_speakers": 3,
+        "num_turns": 38,
+        "num_overlap_intervals": 21,
+        "baseline": {
+          "model_id": "us.amazon.nova-lite-v1:0",
+          "latency_ms": 2923.4,
+          "extraction": {
+            "meeting_id": "EN2002c",
+            "mode": "raw_baseline",
+            "model_id": "us.amazon.nova-lite-v1:0",
+            "executive_summary": "The meeting discussed the possibility of implementing an inverted file search without using TFIDF. The team explored the concept of term frequency and document frequency, and how they contribute to the informativeness of a word. They also considered using a list of keywords as a simpler alternative to TFIDF. The team acknowledged the potential of a Java class for this purpose but expressed uncertainty about its compatibility. The team concluded that keywords could serve as a viable alternative to topics in search queries.",
+            "decisions": [
+              {
+                "decision": "Explore the use of a list of keywords as an alternative to TFIDF for search queries.",
+                "proposed_by": "Team",
+                "evidence_quote": "That's probably the easiest. Just a list of like, keywords or something.",
+                "timestamp_sec": null,
+                "confidence": "medium"
+              }
+            ],
+            "action_items": [
+              {
+                "task": "Investigate the compatibility of the existing Java class for inverted file search with the current project requirements.",
+                "owner": "Team",
+                "due_hint": "Next meeting",
+                "evidence_quote": "I do have a Java class that does it for something. I don't know whether it will work for this.",
+                "timestamp_sec": null,
+                "overlap_risk": false
+              },
+              {
+                "task": "Develop a prototype to test the inverted file search using keywords as topics.",
+                "owner": "Team",
+                "due_hint": "Two weeks",
+                "evidence_quote": "If you just have the segmentation, that's great. but we can't compare it to the hand-segmented tool.",
+                "timestamp_sec": null,
+                "overlap_risk": false
+              }
+            ],
+            "open_risks": [
+              {
+                "risk": "The existing Java class may not be compatible with the current project requirements.",
+                "raised_by": "Team",
+                "severity": "medium",
+                "evidence_quote": "I do have a Java class that does it for something. I don't know whether it will work for this."
+              }
+            ],
+            "speakers_detected": [],
+            "overlap_count": 0
+          },
+          "judge": {
+            "owner_attribution_accuracy": 0.0,
+            "decision_recall": 0.4,
+            "action_item_precision": 0.5,
+            "rubric_quality_1_to_5": 2.0,
+            "evidence_grounding": 0.5,
+            "hallucinated_owners": 3,
+            "rationale": "All action items and decisions are attributed to 'Team' rather than the actual speakers (Speaker A mentioned the Java class, Speaker A proposed keywords); the Java class action item is grounded but the 'prototype development' task is fabricated with a made-up 'Two weeks' deadline not supported by the dialogue. Speaker detection is empty despite clear multi-speaker content, and the evidence quotes "
+          }
+        },
+        "production": {
+          "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+          "latency_ms": 3475.7,
+          "extraction": {
+            "meeting_id": "EN2002c",
+            "mode": "diarized_structured",
+            "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+            "executive_summary": "Speaker A and Speaker B discussed TF-IDF (Term Frequency-Inverse Document Frequency) concepts for inverted file search, clarifying that TF measures word occurrence in documents while IDF measures general frequency across a corpus. They explored using a Java class implementation to test keyword-based topic search against hand-annotated segmentation data.",
+            "decisions": [
+              {
+                "decision": "Use keyword-based approach for topic search implementation, treating keyword search and topic search as equivalent functionality",
+                "proposed_by": "Speaker A",
+                "evidence_quote": "Instead, it would just search for keywords. When you tell them they're searching for topics, they're searching for keywords.",
+                "timestamp_sec": 103.8,
+                "confidence": "high"
+              },
+              {
+                "decision": "Leverage existing Java class implementation of TF-IDF for testing purposes",
+                "proposed_by": "Speaker A",
+                "evidence_quote": "I did do it once. I do have a Java class that does it for something.",
+                "timestamp_sec": 73.6,
+                "confidence": "medium"
+              }
+            ],
+            "action_items": [
+              {
+                "task": "Verify whether existing Java TF-IDF class will work for current implementation needs",
+                "owner": "Speaker A",
+                "due_hint": "Before next testing phase",
+                "evidence_quote": "I do have a Java class that does it for something. I don't know whether it will work for this.",
+                "timestamp_sec": 73.6,
+                "overlap_risk": false
+              },
+              {
+                "task": "Test keyword search implementation against hand-annotated segmentation data",
+                "owner": "Speaker A",
+                "due_hint": "Next phase",
+                "evidence_quote": "because that would be really handy then we can actually test it on the user as opposed to just doing it and not using it",
+                "timestamp_sec": 78.2,
+                "overlap_risk": false
+              }
+            ],
+            "open_risks": [
+              {
+                "risk": "Uncertainty about whether existing Java TF-IDF implementation is compatible with current project requirements",
+                "raised_by": "Speaker A",
+                "severity": "medium",
+                "evidence_quote": "I do have a Java class that does it for something. I don't know whether it will work for this."
+              },
+              {
+                "risk": "Computational complexity of calculating TF-IDF scores may be prohibitively time-consuming",
+                "raised_by": "Speaker A",
+                "severity": "medium",
+                "evidence_quote": "I suppose even calculating the what's-its-faces themselves would be too much, too long."
+              }
+            ],
+            "speakers_detected": [
+              "Speaker A",
+              "Speaker B"
+            ],
+            "overlap_count": 21
+          },
+          "judge": {
+            "owner_attribution_accuracy": 0.75,
+            "decision_recall": 0.6,
+            "action_item_precision": 0.75,
+            "rubric_quality_1_to_5": 3.0,
+            "evidence_grounding": 0.8,
+            "hallucinated_owners": 1,
+            "rationale": "The extraction correctly attributes most items to Speaker A, but the second action item about testing against hand-annotated data was actually proposed by Speaker C (not Speaker A), and Speaker C is missing from speakers_detected entirely. The decisions and risks are reasonably grounded in the dialogue, but the omission of Speaker C as a key participant (who raised the testing idea and asked clari"
+          }
+        },
+        "raw_haiku_ablation": {
+          "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+          "latency_ms": 4049.2,
+          "extraction": {
+            "meeting_id": "EN2002c",
+            "mode": "raw_baseline",
+            "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+            "executive_summary": "The team discussed implementing TFIDF (Term Frequency-Inverse Document Frequency) search functionality and topic extraction. They explored whether to use actual TFIDF calculations or a simpler keyword-based approach as an alternative. The conversation centered on technical implementation options, including leveraging existing Java classes and comparing results against hand-segmented tools.",
+            "decisions": [
+              {
+                "decision": "Consider using keyword search as a potential alternative to full TFIDF implementation, where users search for 'topics' but the system actually searches for keywords",
+                "proposed_by": "Unknown",
+                "evidence_quote": "you could do keywords, so that could be topics, couldn't it? It could be the same thing. Instead of, it would just search for keywords when they, you'd tell them that they're searching for topics but actually get it searched for keywords.",
+                "timestamp_sec": null,
+                "confidence": "medium"
+              },
+              {
+                "decision": "Explore using an existing Java class for TFIDF implementation rather than building from scratch",
+                "proposed_by": "Unknown",
+                "evidence_quote": "I do have a Java class that does it for something. I don't know whether it will work for this. because that would be really handy then we can actually test it",
+                "timestamp_sec": null,
+                "confidence": "medium"
+              }
+            ],
+            "action_items": [
+              {
+                "task": "Investigate whether existing Java TFIDF class can be adapted for current project needs",
+                "owner": "Unknown",
+                "due_hint": "Not specified",
+                "evidence_quote": "I do have a Java class that does it for something. I don't know whether it will work for this.",
+                "timestamp_sec": null,
+                "overlap_risk": false
+              },
+              {
+                "task": "Test implementation against hand-segmented tool for comparison and validation",
+                "owner": "Unknown",
+                "due_hint": "Not specified",
+                "evidence_quote": "we can't compare it to the hand-segmented tool",
+                "timestamp_sec": null,
+                "overlap_risk": false
+              },
+              {
+                "task": "Calculate TFIDF scores/faces for the implementation",
+                "owner": "Unknown",
+                "due_hint": "Not specified",
+                "evidence_quote": "even calculating the what's-its faces themselves wouldn't be too much, too long",
+                "timestamp_sec": null,
+                "overlap_risk": false
+              }
+            ],
+            "open_risks": [
+              {
+                "risk": "Existing Java TFIDF class may not be compatible with current project requirements",
+                "raised_by": "Unknown",
+                "severity": "medium",
+                "evidence_quote": "I do have a Java class that does it for something. I don't know whether it will work for this."
+              },
+              {
+                "risk": "Keyword-based approach may not provide sufficient accuracy compared to full TFIDF implementation",
+                "raised_by": "Unknown",
+                "severity": "medium",
+                "evidence_quote": "you could do keywords, so that could be topics, couldn't it? It could be the same thing."
+              },
+              {
+                "risk": "Lack of clarity on whether stop lists and general frequency calculations are properly understood and will be implemented correctly",
+                "raised_by": "Unknown",
+                "severity": "low",
+                "evidence_quote": "Plus a stop list so you remove stuff that doesn't like that and then which is going to have a pro basically equal score."
+              }
+            ],
+            "speakers_detected": [],
+            "overlap_count": 0
+          },
+          "judge": {
+            "owner_attribution_accuracy": 0.0,
+            "decision_recall": 0.6,
+            "action_item_precision": 0.5,
+            "rubric_quality_1_to_5": 2.0,
+            "evidence_grounding": 0.55,
+            "hallucinated_owners": 0,
+            "rationale": "All action items and decisions are attributed to 'Unknown' despite clear speaker attribution being available in the transcript (Speaker A proposed the Java class and keyword search ideas, Speaker C raised the testing need), resulting in zero owner attribution accuracy. The extraction captures some real decisions and risks but misattributes the TFIDF calculation action item as a genuine task when S"
+          }
+        }
+      },
+      {
+        "meeting_id": "EN2002d",
+        "num_speakers": 4,
+        "num_turns": 38,
+        "num_overlap_intervals": 15,
+        "baseline": {
+          "model_id": "us.amazon.nova-lite-v1:0",
+          "latency_ms": 2401.5,
+          "extraction": {
+            "meeting_id": "EN2002d",
+            "mode": "raw_baseline",
+            "model_id": "us.amazon.nova-lite-v1:0",
+            "executive_summary": "The meeting discussed the display of dialogue acts in the speaker characterization window. The team considered showing the global top five dialogue acts and the top five dialogue acts specific to each meeting. They decided to include both the global top five and the meeting-specific top five dialogue acts in the speaker characterization window.",
+            "decisions": [
+              {
+                "decision": "Include both global top five and meeting-specific top five dialogue acts in the speaker characterization window.",
+                "proposed_by": "Team",
+                "evidence_quote": "Well you can definitely not need that. Because it's a speaker window, the speaker characterization window comes up. So you've got the global one there. And then here you can just have the top five in this meeting.",
+                "timestamp_sec": null,
+                "confidence": "high"
+              }
+            ],
+            "action_items": [
+              {
+                "task": "Implement the display of both global top five and meeting-specific top five dialogue acts in the speaker characterization window.",
+                "owner": "Development Team",
+                "due_hint": "Next sprint",
+                "evidence_quote": "We'll talk about this meeting and then the rest is obvious, isn't it?",
+                "timestamp_sec": null,
+                "overlap_risk": false
+              }
+            ],
+            "open_risks": [
+              {
+                "risk": "Potential difficulty in displaying a large number of dialogue acts without cluttering the interface.",
+                "raised_by": "Team",
+                "severity": "medium",
+                "evidence_quote": "But it would be difficult. But it would be difficult if in the speaker characterization window we had a heading, top five dialogue acts."
+              }
+            ],
+            "speakers_detected": [],
+            "overlap_count": 0
+          },
+          "judge": {
+            "owner_attribution_accuracy": 0.0,
+            "decision_recall": 0.6,
+            "action_item_precision": 0.3,
+            "rubric_quality_1_to_5": 2.0,
+            "evidence_grounding": 0.4,
+            "hallucinated_owners": 2,
+            "rationale": "The extraction captures the core decision about global top-five and meeting-specific top-five dialogue acts, but attributes everything to 'Team' or 'Development Team' rather than Speaker A who drove the discussion and proposed the solution; the action item is vague and fabricated ('Next sprint' has no basis in dialogue), and evidence quotes are paraphrased inaccurately rather than grounded in actu"
+          }
+        },
+        "production": {
+          "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+          "latency_ms": 4541.1,
+          "extraction": {
+            "meeting_id": "EN2002d",
+            "mode": "diarized_structured",
+            "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+            "executive_summary": "Speaker A and Speaker D discussed how to display dialogue acts in a speaker characterization window, debating whether to show top five globally, per-speaker, or per-meeting. They converged on a design showing global top five for the speaker and meeting-specific top five, with filtering options to exclude common/boring dialogue acts.",
+            "decisions": [
+              {
+                "decision": "Display speaker dialogue acts using a two-tier approach: global top five for the speaker and top five specific to the current meeting",
+                "proposed_by": "Speaker A",
+                "evidence_quote": "So you've got the global one there and then here you can just have the top five in this meeting.",
+                "timestamp_sec": 119.0,
+                "confidence": "high"
+              },
+              {
+                "decision": "Implement filtering capability to allow users to show all dialogue acts or only interesting ones, excluding the most common/boring ones",
+                "proposed_by": "Speaker D",
+                "evidence_quote": "if we have a choice so they can filter those out, the top most common and just say, okay, show all or show only the interesting ones.",
+                "timestamp_sec": 57.2,
+                "confidence": "high"
+              }
+            ],
+            "action_items": [
+              {
+                "task": "Implement UI for speaker characterization window displaying global top five dialogue acts and meeting-specific top five dialogue acts",
+                "owner": "Speaker D",
+                "due_hint": "Next design iteration",
+                "evidence_quote": "So you've got the global one there and then here you can just have the top five in this meeting. And then the top five in that meeting, in global, top five of this meeting, and then the rest is obvious, isn't it?",
+                "timestamp_sec": 119.0,
+                "overlap_risk": true
+              },
+              {
+                "task": "Modify dialogue act search functionality to support filtering options rather than requiring manual search on codes (Bs and Ks)",
+                "owner": "Speaker D",
+                "due_hint": "Next design iteration",
+                "evidence_quote": "but I could change that.",
+                "timestamp_sec": 51.7,
+                "overlap_risk": false
+              }
+            ],
+            "open_risks": [
+              {
+                "risk": "Unclear whether automatically filtering out most common dialogue acts will confuse users by showing 'top five' that are not actually the top five",
+                "raised_by": "Speaker A",
+                "severity": "medium",
+                "evidence_quote": "But it would be difficult if in the speaker characterisation window we had a heading, top five dialogue acts. and then the little brackets but they're not actually the top five but top five minus the most common ones"
+              },
+              {
+                "risk": "Space constraints in UI if displaying both global top five and per-speaker top dialogue acts for each meeting participant",
+                "raised_by": "Speaker A",
+                "severity": "low",
+                "evidence_quote": "but it would start to take up a lot of space if you have it."
+              }
+            ],
+            "speakers_detected": [
+              "Speaker A",
+              "Speaker D"
+            ],
+            "overlap_count": 15
+          },
+          "judge": {
+            "owner_attribution_accuracy": 0.25,
+            "decision_recall": 0.5,
+            "action_item_precision": 0.3,
+            "rubric_quality_1_to_5": 2.0,
+            "evidence_grounding": 0.5,
+            "hallucinated_owners": 2,
+            "rationale": "The extraction misattributes key action items to Speaker D when Speaker A clearly owns the technical changes ('I can change that', 'I don't know what we want to display'), and the UI implementation task has no clear owner assigned to Speaker D in the dialogue. The 'filtering capability' decision is attributed to Speaker D as a suggestion but was more exploratory than decided, and the concern about"
+          }
+        },
+        "raw_haiku_ablation": {
+          "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+          "latency_ms": 3880.1,
+          "extraction": {
+            "meeting_id": "EN2002d",
+            "mode": "raw_baseline",
+            "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+            "executive_summary": "The team discussed how to display dialogue act statistics in a speaker characterization interface. The conversation focused on whether to show top dialogue acts globally, per-speaker, per-meeting, or with filtering options. The main tension was balancing information completeness against interface space constraints and usability.",
+            "decisions": [
+              {
+                "decision": "Display global top five dialogue acts in the speaker characterization window",
+                "proposed_by": "Unknown",
+                "evidence_quote": "I think we should have the global top five, because each speaker's got a top whatever. And so just say one of the boxes just explains this is my top five dialogue eggs for the speaker",
+                "timestamp_sec": null,
+                "confidence": "medium"
+              },
+              {
+                "decision": "Show top five dialogue acts per speaker per meeting in addition to global metrics",
+                "proposed_by": "Unknown",
+                "evidence_quote": "And then in the meeting, you could either have the most commonly occurring ones, or you could have a list of each speaker's top dialogues. either of those would do.",
+                "timestamp_sec": null,
+                "confidence": "medium"
+              }
+            ],
+            "action_items": [
+              {
+                "task": "Determine final UI layout for dialogue act display (global top five, per-speaker top five, per-meeting top five)",
+                "owner": "Unknown",
+                "due_hint": "Not specified",
+                "evidence_quote": "So I don't know what we want to display. That's what I'm asking you.",
+                "timestamp_sec": null,
+                "overlap_risk": false
+              },
+              {
+                "task": "Consider filtering options for dialogue acts (show all vs. filtered common ones)",
+                "owner": "Unknown",
+                "due_hint": "Not specified",
+                "evidence_quote": "Or, I don't know, if we have a choice so they can filter those out, the top most common just say okay show all or show only.",
+                "timestamp_sec": null,
+                "overlap_risk": false
+              },
+              {
+                "task": "Evaluate whether to allow search by real words instead of just abbreviations (Bs and Ks)",
+                "owner": "Unknown",
+                "due_hint": "Not specified",
+                "evidence_quote": "You have to search on in Bs and Ks rather than real words at the moment. I could change that.",
+                "timestamp_sec": null,
+                "overlap_risk": false
+              }
+            ],
+            "open_risks": [
+              {
+                "risk": "Interface space constraints may be exceeded if displaying too many dialogue act categories",
+                "raised_by": "Unknown",
+                "severity": "medium",
+                "evidence_quote": "but they would start to think about a lot of space if you have it."
+              },
+              {
+                "risk": "Unclear requirements for which dialogue acts to prioritize in display (global vs. per-speaker vs. per-meeting)",
+                "raised_by": "Unknown",
+                "severity": "medium",
+                "evidence_quote": "So I don't know what we want to display. That's what I'm asking you."
+              }
+            ],
+            "speakers_detected": [],
+            "overlap_count": 0
+          },
+          "judge": {
+            "owner_attribution_accuracy": 0.0,
+            "decision_recall": 0.5,
+            "action_item_precision": 0.6,
+            "rubric_quality_1_to_5": 2.0,
+            "evidence_grounding": 0.6,
+            "hallucinated_owners": 0,
+            "rationale": "All decisions and action items are attributed to 'Unknown' despite Speaker A clearly proposing the global top-five approach and mentioning the ability to change search terms, resulting in zero attribution accuracy. The extraction captures some real content but misses that the final structure (global top five + per-meeting top five in speaker window) was actually converged upon by Speaker A, and th"
+          }
+        }
+      },
+      {
+        "meeting_id": "ES2004a",
+        "num_speakers": 4,
+        "num_turns": 34,
+        "num_overlap_intervals": 15,
+        "baseline": {
+          "model_id": "us.amazon.nova-lite-v1:0",
+          "latency_ms": 2501.7,
+          "extraction": {
+            "meeting_id": "ES2004a",
+            "mode": "raw_baseline",
+            "model_id": "us.amazon.nova-lite-v1:0",
+            "executive_summary": "The meeting discussed the cost and market strategy for a new product, focusing on its accessibility and usability across different age groups and international markets. The team considered the production costs, pricing strategy, and the need for a user-friendly design. They also shared experiences with remote controls and the importance of integrating functionalities into a single device.",
+            "decisions": [
+              {
+                "decision": "To make notes on the product's cost and market strategy.",
+                "proposed_by": "Unspecified",
+                "evidence_quote": "I think so. I think that I'd be able to pull it up or I could put it in the shared folder.",
+                "timestamp_sec": null,
+                "confidence": "high"
+              },
+              {
+                "decision": "To aim for a profit of 15 million euros in the first year.",
+                "proposed_by": "Unspecified",
+                "evidence_quote": "profit aim is 15 million euros which is a in her first year.",
+                "timestamp_sec": null,
+                "confidence": "high"
+              },
+              {
+                "decision": "To ensure the product is accessible and usable by all age groups.",
+                "proposed_by": "Unspecified",
+                "evidence_quote": "We're not focusing on business market. any particular thing, it's everyone, user-friendly to everyone.",
+                "timestamp_sec": null,
+                "confidence": "high"
+              }
+            ],
+            "action_items": [
+              {
+                "task": "Document the product's cost and market strategy.",
+                "owner": "Unspecified",
+                "due_hint": "Immediately after the meeting",
+                "evidence_quote": "Should we be making notes of this? I think so.",
+                "timestamp_sec": null,
+                "overlap_risk": false
+              },
+              {
+                "task": "Research and integrate functionalities into a single device.",
+                "owner": "Unspecified",
+                "due_hint": "Within the next two weeks",
+                "evidence_quote": "You want to integrate everything into one like Yeah.",
+                "timestamp_sec": null,
+                "overlap_risk": false
+              }
+            ],
+            "open_risks": [
+              {
+                "risk": "The product may be perceived as cheap if priced too low.",
+                "raised_by": "Unspecified",
+                "severity": "medium",
+                "evidence_quote": "I suppose later it depends if we want to undercut the price or is it going to make our product look a cheapy cheapy option?"
+              },
+              {
+                "risk": "Difficulty in maintaining signal strength with integrated remote controls.",
+                "raised_by": "Unspecified",
+                "severity": "low",
+                "evidence_quote": "kept losing the signals so we'd have to reprogram every now and again"
+              }
+            ],
+            "speakers_detected": [],
+            "overlap_count": 0
+          },
+          "judge": {
+            "owner_attribution_accuracy": 0.0,
+            "decision_recall": 0.4,
+            "action_item_precision": 0.3,
+            "rubric_quality_1_to_5": 1.5,
+            "evidence_grounding": 0.3,
+            "hallucinated_owners": 1,
+            "rationale": "All decisions and action items are attributed as 'Unspecified' despite clear speaker labels being available, and the profit figure is hallucinated as '15 million euros' when the transcript clearly states '50 million euros,' severely undermining evidence grounding. The extraction misses key speaker attributions, fabricates a profit figure, and the action items lack specificity or are not genuinely "
+          }
+        },
+        "production": {
+          "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+          "latency_ms": 5310.3,
+          "extraction": {
+            "meeting_id": "ES2004a",
+            "mode": "diarized_structured",
+            "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+            "executive_summary": "The team discussed pricing strategy for a product with production costs at \u00a312.50, market price around \u00a320, and a target profit of 50 million euros in the first year. They debated whether to undercut competitor pricing or maintain premium positioning, and explored user experience requirements for an international market targeting all age groups with universal remote control integration.",
+            "decisions": [
+              {
+                "decision": "Product will target international market (Australia, America, etc.) with user-friendly design accessible to all age groups, not focusing on business market segment",
+                "proposed_by": "Speaker B",
+                "evidence_quote": "You've got market range international and you did say earlier it's got to be accessible and usable by all age groups, we're not focusing on business market... making that key point, just that it's going to be in the international market like Australia, America, things like that.",
+                "timestamp_sec": 57.2,
+                "confidence": "high"
+              },
+              {
+                "decision": "Product will integrate multiple device controls into a single universal remote control interface",
+                "proposed_by": "Speaker B",
+                "evidence_quote": "You want to integrate everything into one like... You didn't have six remote controls sitting in front of you.",
+                "timestamp_sec": 127.8,
+                "confidence": "high"
+              }
+            ],
+            "action_items": [
+              {
+                "task": "Determine pricing strategy: decide whether to undercut market price (\u00a320) or maintain premium positioning to avoid appearing as cheap option",
+                "owner": "Unattributed",
+                "due_hint": "Before next design phase",
+                "evidence_quote": "So I suppose later it depends if we want to undercut the price or is it going to make our product look a cheapy, cheapy option?",
+                "timestamp_sec": 27.2,
+                "overlap_risk": true
+              },
+              {
+                "task": "Document production cost analysis and margin calculations (production costs at \u00a312.50, profit target 50 million euros first year)",
+                "owner": "Speaker B",
+                "due_hint": "For reference and shared folder",
+                "evidence_quote": "Yeah, production costs at 12.50... and profit aim is 50 million euros, which is a... in her first year.",
+                "timestamp_sec": 32.7,
+                "overlap_risk": true
+              }
+            ],
+            "open_risks": [
+              {
+                "risk": "Universal remote control reliability concern: previous experience with universal remotes losing signal and requiring frequent reprogramming, potentially impacting product quality perception",
+                "raised_by": "Speaker B",
+                "severity": "medium",
+                "evidence_quote": "we got one of the universal remote controls that you program each of your things into, but that kept losing the signals, so we'd have to reprogram it every now and again."
+              },
+              {
+                "risk": "Pricing strategy unclear: tension between achieving 50 million euro profit target and market competitiveness at \u00a320 price point with \u00a312.50 production costs",
+                "raised_by": "Speaker B",
+                "severity": "high",
+                "evidence_quote": "So I suppose later it depends if we want to undercut the price or is it going to make our product look a cheapy, cheapy option?"
+              }
+            ],
+            "speakers_detected": [
+              "Speaker A",
+              "Speaker B"
+            ],
+            "overlap_count": 15
+          },
+          "judge": {
+            "owner_attribution_accuracy": 0.67,
+            "decision_recall": 0.7,
+            "action_item_precision": 0.6,
+            "rubric_quality_1_to_5": 3.2,
+            "evidence_grounding": 0.75,
+            "hallucinated_owners": 1,
+            "rationale": "The extraction correctly attributes the international market decision to Speaker B and the documentation task to Speaker B, but the second 'decision' about universal remote integration is more of a discussion point than a confirmed decision, and the pricing risk quote is misattributed to Speaker B when it was actually Speaker C who raised the undercut pricing question. The speakers_detected list o"
+          }
+        },
+        "raw_haiku_ablation": {
+          "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+          "latency_ms": 4256.2,
+          "extraction": {
+            "meeting_id": "ES2004a",
+            "mode": "raw_baseline",
+            "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+            "executive_summary": "Team discussed product pricing strategy and market positioning for a universal remote control device. Current production cost is \u00a312.50 with market price around \u00a320, creating a significant margin. Key decision needed on whether to undercut market price or maintain premium positioning. Target market is international (Australia, America, etc.) with focus on user-friendly design for all age groups rather than business segment. Team shared concerns about signal reliability based on past universal remote experiences.",
+            "decisions": [
+              {
+                "decision": "Product will target international consumer market (Australia, America, etc.) with focus on accessibility for all age groups rather than business market",
+                "proposed_by": "Unknown",
+                "evidence_quote": "Market Range International, and you did say earlier it's got to be accessible and usable by all age groups. We're not focusing on business market. any particular thing, it's everyone, user-friendly to everyone.",
+                "timestamp_sec": null,
+                "confidence": "high"
+              },
+              {
+                "decision": "Product will integrate multiple device controls into single universal remote to reduce clutter",
+                "proposed_by": "Unknown",
+                "evidence_quote": "You want to integrate everything into one like Yeah.",
+                "timestamp_sec": null,
+                "confidence": "medium"
+              }
+            ],
+            "action_items": [
+              {
+                "task": "Document and store meeting notes in shared folder",
+                "owner": "Unknown",
+                "due_hint": "Immediate",
+                "evidence_quote": "Should we be making notes of this? I think so. I think so. I think that I'd be able to pull it up or I could put it in the shared folder.",
+                "timestamp_sec": null,
+                "overlap_risk": false
+              },
+              {
+                "task": "Determine pricing strategy: whether to undercut \u00a320 market price or position as premium product",
+                "owner": "Unknown",
+                "due_hint": "Before production launch",
+                "evidence_quote": "if you want to get one of those, the ones on the market at the moment, they're about \u00a320 anyway. So yeah, we have to buy one. So I suppose later it depends if we want to undercut the price or is it going to make our product look a cheapy cheapy option?",
+                "timestamp_sec": null,
+                "overlap_risk": false
+              }
+            ],
+            "open_risks": [
+              {
+                "risk": "Signal reliability and connectivity issues - universal remotes may lose signal and require frequent reprogramming",
+                "raised_by": "Unknown",
+                "severity": "high",
+                "evidence_quote": "we got one of the universal remote controls. and the program each of your things into that kept losing the signals so we'd have to reprogram every now and again"
+              },
+              {
+                "risk": "Pricing strategy unclear - risk of product appearing cheap if price undercut too aggressively despite healthy 50% margin",
+                "raised_by": "Unknown",
+                "severity": "medium",
+                "evidence_quote": "if you want to undercut the price or is it going to make our product look a cheapy cheapy option?"
+              },
+              {
+                "risk": "Ambitious first-year profit target of 15 million euros may be difficult to achieve with large target demographic requiring significant marketing",
+                "raised_by": "Unknown",
+                "severity": "medium",
+                "evidence_quote": "profit aim is 15 million euros which is a in her first year. yes"
+              }
+            ],
+            "speakers_detected": [],
+            "overlap_count": 0
+          },
+          "judge": {
+            "owner_attribution_accuracy": 0.0,
+            "decision_recall": 0.5,
+            "action_item_precision": 0.5,
+            "rubric_quality_1_to_5": 2.0,
+            "evidence_grounding": 0.4,
+            "hallucinated_owners": 0,
+            "rationale": "All owners are marked 'Unknown' despite clear speaker attribution in the transcript (Speaker B offered to put notes in shared folder, Speaker C raised pricing strategy question, Speaker B discussed international market), resulting in zero attribution accuracy. Additionally, the profit target is hallucinated as '15 million euros' when the transcript clearly states '50 million euros', and the open_r"
+          }
+        }
+      },
+      {
+        "meeting_id": "ES2004b",
+        "num_speakers": 4,
+        "num_turns": 38,
+        "num_overlap_intervals": 21,
+        "baseline": {
+          "model_id": "us.amazon.nova-lite-v1:0",
+          "latency_ms": 2446.7,
+          "extraction": {
+            "meeting_id": "ES2004b",
+            "mode": "raw_baseline",
+            "model_id": "us.amazon.nova-lite-v1:0",
+            "executive_summary": "The meeting discussed the importance of making instruction manuals user-friendly and the potential benefits of using rechargeable batteries with a docking station to reduce costs and inconvenience for customers.",
+            "decisions": [
+              {
+                "decision": "Focus on making instruction manuals user-friendly",
+                "proposed_by": "Anonymous",
+                "evidence_quote": "We should focus on making the manual as user friendly as possible because a lot of them are just tiny little writing and lots and lots of pages. It puts people off reading them.",
+                "timestamp_sec": null,
+                "confidence": "high"
+              },
+              {
+                "decision": "Consider using rechargeable batteries with a docking station",
+                "proposed_by": "Anonymous",
+                "evidence_quote": "Yeah, some sort of docking station. Rechargeable with a docking station. rechargeable with a documentation.",
+                "timestamp_sec": null,
+                "confidence": "medium"
+              }
+            ],
+            "action_items": [
+              {
+                "task": "Review and improve the design of instruction manuals",
+                "owner": "Product Design Team",
+                "due_hint": "Next meeting",
+                "evidence_quote": "We should focus on making the manual as user friendly as possible because a lot of them are just tiny little writing and lots and lots of pages.",
+                "timestamp_sec": null,
+                "overlap_risk": false
+              },
+              {
+                "task": "Investigate the feasibility of using rechargeable batteries with a docking station",
+                "owner": "R&D Team",
+                "due_hint": "Within two weeks",
+                "evidence_quote": "Yeah, some sort of docking station. Rechargeable with a docking station. rechargeable with a documentation.",
+                "timestamp_sec": null,
+                "overlap_risk": false
+              }
+            ],
+            "open_risks": [
+              {
+                "risk": "Customers may still find the instruction manuals difficult to read",
+                "raised_by": "Anonymous",
+                "severity": "medium",
+                "evidence_quote": "It puts people off reading them."
+              },
+              {
+                "risk": "The feasibility and cost of implementing rechargeable batteries with a docking station are uncertain",
+                "raised_by": "Anonymous",
+                "severity": "medium",
+                "evidence_quote": "Yeah, some sort of docking station. Rechargeable with a docking station. rechargeable with a documentation."
+              }
+            ],
+            "speakers_detected": [],
+            "overlap_count": 0
+          },
+          "judge": {
+            "owner_attribution_accuracy": 0.0,
+            "decision_recall": 0.6,
+            "action_item_precision": 0.5,
+            "rubric_quality_1_to_5": 2.0,
+            "evidence_grounding": 0.5,
+            "hallucinated_owners": 2,
+            "rationale": "The extraction captures two real decisions (user-friendly manuals proposed by Speaker B, rechargeable docking station discussed by Speakers B/C/D) but attributes all items to 'Anonymous', 'Product Design Team', or 'R&D Team' \u2014 none of which match actual speakers, resulting in zero attribution accuracy and two hallucinated owners. Evidence quotes contain a fabricated phrase ('rechargeable with a do"
+          }
+        },
+        "production": {
+          "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+          "latency_ms": 5356.5,
+          "extraction": {
+            "meeting_id": "ES2004b",
+            "mode": "diarized_structured",
+            "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+            "executive_summary": "The team discussed customer support strategy, manual usability improvements, and battery/charging solutions for their product. Key decisions include implementing a customer service phone line to avoid call-out charges, prioritizing user-friendly manual design, and adopting a rechargeable battery system with a docking station to reduce ongoing battery purchases.",
+            "decisions": [
+              {
+                "decision": "Implement customer service phone line support to avoid call-out charges for customers",
+                "proposed_by": "Speaker B",
+                "evidence_quote": "there will be a customer service number thing that you can phone up and speak to. And that way there's no call out charges.",
+                "timestamp_sec": 9.8,
+                "confidence": "high"
+              },
+              {
+                "decision": "Prioritize making the manual user-friendly with larger text and fewer pages to increase readability",
+                "proposed_by": "Speaker B",
+                "evidence_quote": "We should focus on making the manual as user-friendly as possible because a lot of them are just tiny little writing and lots and lots of pages. It puts people off reading them.",
+                "timestamp_sec": 31.5,
+                "confidence": "high"
+              },
+              {
+                "decision": "Adopt rechargeable battery system with docking station instead of disposable batteries",
+                "proposed_by": "Speaker C",
+                "evidence_quote": "Yeah, some sort of docking station. Rechargeable with a docking station. Yeah.",
+                "timestamp_sec": 112.3,
+                "confidence": "high"
+              }
+            ],
+            "action_items": [
+              {
+                "task": "Evaluate and finalize design decisions regarding battery type and charging mechanism",
+                "owner": "Speaker B",
+                "due_hint": "Before next design phase",
+                "evidence_quote": "I'm not sure if we need a design decision now, But we should think about, because you've got the dilemma between batteries",
+                "timestamp_sec": 50.2,
+                "overlap_risk": true
+              },
+              {
+                "task": "Develop user-friendly manual design specifications addressing text size and page reduction",
+                "owner": "Unattributed",
+                "due_hint": "Next meeting",
+                "evidence_quote": "That should be something we think about.",
+                "timestamp_sec": 44.9,
+                "overlap_risk": true
+              }
+            ],
+            "open_risks": [
+              {
+                "risk": "Customer adoption risk if manual remains difficult to read; users may not reference it and attempt troubleshooting without proper guidance",
+                "raised_by": "Speaker B",
+                "severity": "medium",
+                "evidence_quote": "It puts people off reading them, so they just do the obvious. It does. So they just do the obvious. You just put it in the drawer until something goes wrong and then you try and search through it."
+              },
+              {
+                "risk": "Uncertainty around whether docking station design will adequately reduce product size and meet aesthetic requirements",
+                "raised_by": "Speaker D",
+                "severity": "medium",
+                "evidence_quote": "So are we talking of a concept of rechargeable something?"
+              }
+            ],
+            "speakers_detected": [
+              "Speaker B",
+              "Speaker C",
+              "Speaker D",
+              "Speaker E"
+            ],
+            "overlap_count": 21
+          },
+          "judge": {
+            "owner_attribution_accuracy": 0.7,
+            "decision_recall": 0.85,
+            "action_item_precision": 0.5,
+            "rubric_quality_1_to_5": 3.5,
+            "evidence_grounding": 0.75,
+            "hallucinated_owners": 1,
+            "rationale": "Decisions are mostly well-attributed (Speaker B for customer service and manual, Speaker C for docking station concept are reasonable), but the rechargeable/docking decision was a joint B+C+D discussion rather than solely Speaker C's proposal. The action items are vague and one is 'Unattributed' when Speaker B explicitly said 'that should be something we think about,' and the speakers_detected lis"
+          }
+        },
+        "raw_haiku_ablation": {
+          "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+          "latency_ms": 3819.3,
+          "extraction": {
+            "meeting_id": "ES2004b",
+            "mode": "raw_baseline",
+            "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+            "executive_summary": "The team discussed product design considerations for a remote control device, focusing on user experience improvements. Key topics included simplifying instruction manuals, battery technology options, and implementing a rechargeable battery system with a docking station to reduce customer friction and long-term costs.",
+            "decisions": [
+              {
+                "decision": "Implement rechargeable battery system with docking station instead of disposable batteries",
+                "proposed_by": "Unknown",
+                "evidence_quote": "So are we talking of a concept of rechargeable? Yeah. Yeah, some sort of docking station. Rechargeable with a docking station.",
+                "timestamp_sec": null,
+                "confidence": "high"
+              },
+              {
+                "decision": "Prioritize user-friendly manual design with improved readability",
+                "proposed_by": "Unknown",
+                "evidence_quote": "We should focus on making the manual as user friendly as possible because a lot of them are just tiny little writing and lots and lots of pages. It puts people off reading them.",
+                "timestamp_sec": null,
+                "confidence": "high"
+              },
+              {
+                "decision": "Provide customer service phone support as primary support channel instead of requiring in-store visits",
+                "proposed_by": "Unknown",
+                "evidence_quote": "there's customer service. there will be a customer service number thing that you can phone up and speak to and that way there's no call out charge.",
+                "timestamp_sec": null,
+                "confidence": "medium"
+              }
+            ],
+            "action_items": [
+              {
+                "task": "Design and develop user-friendly instruction manual with larger text and reduced page count",
+                "owner": "Unknown",
+                "due_hint": "Not specified",
+                "evidence_quote": "We should focus on making the manual as user friendly as possible because a lot of them are just tiny little writing and lots and lots of pages.",
+                "timestamp_sec": null,
+                "overlap_risk": false
+              },
+              {
+                "task": "Evaluate and specify rechargeable battery type and docking station design",
+                "owner": "Unknown",
+                "due_hint": "Not specified",
+                "evidence_quote": "Rechargeable with a docking station. rechargeable with a documentation.",
+                "timestamp_sec": null,
+                "overlap_risk": false
+              },
+              {
+                "task": "Establish customer service phone support infrastructure",
+                "owner": "Unknown",
+                "due_hint": "Not specified",
+                "evidence_quote": "there will be a customer service number thing that you can phone up and speak to",
+                "timestamp_sec": null,
+                "overlap_risk": false
+              }
+            ],
+            "open_risks": [
+              {
+                "risk": "Unclear battery technology choice between standard rechargeable and specialized mobile phone batteries",
+                "raised_by": "Unknown",
+                "severity": "medium",
+                "evidence_quote": "What about film batteries? What kind of battery is that? especially made for the mobile phones but they come with a charger."
+              },
+              {
+                "risk": "Docking station design and implementation details not finalized",
+                "raised_by": "Unknown",
+                "severity": "medium",
+                "evidence_quote": "So are we talking of a concept of rechargeable? Yeah. Yeah, some sort of docking station."
+              }
+            ],
+            "speakers_detected": [],
+            "overlap_count": 0
+          },
+          "judge": {
+            "owner_attribution_accuracy": 0.0,
+            "decision_recall": 0.75,
+            "action_item_precision": 0.67,
+            "rubric_quality_1_to_5": 2.5,
+            "evidence_grounding": 0.6,
+            "hallucinated_owners": 0,
+            "rationale": "The extraction captures the main decisions reasonably well (rechargeable battery, user-friendly manual, customer service) but assigns 'Unknown' to all owners despite clear speaker attribution in the transcript (Speaker B proposed the user-friendly manual and customer service, Speaker D raised the rechargeable concept, Speaker C confirmed docking station). The evidence quotes contain fabricated tex"
+          }
+        }
+      },
+      {
+        "meeting_id": "ES2004c",
+        "num_speakers": 4,
+        "num_turns": 32,
+        "num_overlap_intervals": 21,
+        "baseline": {
+          "model_id": "us.amazon.nova-lite-v1:0",
+          "latency_ms": 3200.4,
+          "extraction": {
+            "meeting_id": "ES2004c",
+            "mode": "raw_baseline",
+            "model_id": "us.amazon.nova-lite-v1:0",
+            "executive_summary": "The meeting discussed the feasibility of solar charging for a device, comparing it to standard batteries. The team concluded that while solar charging is an option, it would be expensive and not resistant to physical damage. Standard batteries were considered cheaper and more practical.",
+            "decisions": [
+              {
+                "decision": "Solar charging is not compatible with standard batteries.",
+                "proposed_by": "Anonymous",
+                "evidence_quote": "The two things are not compatible.",
+                "timestamp_sec": null,
+                "confidence": "high"
+              },
+              {
+                "decision": "Standard batteries are cheaper and more practical.",
+                "proposed_by": "Anonymous",
+                "evidence_quote": "I presume that normal, yeah the normal batteries would be the cheapest I presume then it would actually be the solar charging ones but I think they're not very resistant to dropping.",
+                "timestamp_sec": null,
+                "confidence": "high"
+              }
+            ],
+            "action_items": [
+              {
+                "task": "Evaluate the cost and practicality of dual power options.",
+                "owner": "Engineering Team",
+                "due_hint": "Next meeting",
+                "evidence_quote": "You could have a dual power thing but the thing with the solar cells is you would need to put them on the case.",
+                "timestamp_sec": null,
+                "overlap_risk": false
+              },
+              {
+                "task": "Assess the durability of solar cells against physical damage.",
+                "owner": "Quality Assurance Team",
+                "due_hint": "Next quarter",
+                "evidence_quote": "I mean, if you drop stuff, yeah, if you have the size you'd need to charge a remote, it wouldn't be that big. But I mean, if remotes always get thrown around and stuff.",
+                "timestamp_sec": null,
+                "overlap_risk": false
+              }
+            ],
+            "open_risks": [
+              {
+                "risk": "High cost of solar charging implementation.",
+                "raised_by": "Anonymous",
+                "severity": "medium",
+                "evidence_quote": "They They're expensive. expensive."
+              },
+              {
+                "risk": "Physical damage to solar cells.",
+                "raised_by": "Anonymous",
+                "severity": "high",
+                "evidence_quote": "I think they do, they've got dual things but the batteries are smaller I think."
+              }
+            ],
+            "speakers_detected": [],
+            "overlap_count": 0
+          },
+          "judge": {
+            "owner_attribution_accuracy": 0.0,
+            "decision_recall": 0.3,
+            "action_item_precision": 0.2,
+            "rubric_quality_1_to_5": 1.5,
+            "evidence_grounding": 0.3,
+            "hallucinated_owners": 3,
+            "rationale": "All speaker attributions use 'Anonymous', 'Engineering Team', or 'Quality Assurance Team' \u2014 none of which match the actual speakers (A, B, C, D); the first decision incorrectly states solar and standard batteries are incompatible when Speaker C asked if they could coexist and Speaker A suggested a dual option; action items are fabricated organizational tasks not grounded in actual commitments made"
+          }
+        },
+        "production": {
+          "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+          "latency_ms": 4729.5,
+          "extraction": {
+            "meeting_id": "ES2004c",
+            "mode": "diarized_structured",
+            "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+            "executive_summary": "The team discussed power solutions for a remote control device, comparing standard batteries versus solar charging options. Key concerns emerged around solar cell durability, exterior design impact, cost implications, and practical usability given that remotes are frequently dropped and moved.",
+            "decisions": [
+              {
+                "decision": "Solar charging cells would need to be placed on the device case, which affects exterior design",
+                "proposed_by": "Speaker A",
+                "evidence_quote": "the thing with the solar cells is you would need to put them on the case, and they... Because... If you, like, on a calculator, they're quite big and they all look identical.",
+                "timestamp_sec": 67.1,
+                "confidence": "high"
+              },
+              {
+                "decision": "Standard batteries are the cheapest power option, with solar charging variants being more expensive",
+                "proposed_by": "Speaker A",
+                "evidence_quote": "yeah the normal batteries would be the cheapest I presume then it would actually be the the solar charging ones",
+                "timestamp_sec": 94.2,
+                "confidence": "high"
+              }
+            ],
+            "action_items": [
+              {
+                "task": "Evaluate durability and drop-resistance of solar cells for remote control application",
+                "owner": "Unattributed",
+                "due_hint": "Before design finalization",
+                "evidence_quote": "I think they're not very resistant to dropping... if you drop stuff, yeah, if you have the size you'd need to charge a remote, it wouldn't be that big. But, I mean, remotes always get thrown around and stuff.",
+                "timestamp_sec": 103.7,
+                "overlap_risk": true
+              },
+              {
+                "task": "Investigate compatibility of solar charging with standard battery form factors",
+                "owner": "Unattributed",
+                "due_hint": "Next meeting",
+                "evidence_quote": "Could I just ask, referring back to solar charging, is that compatible with standard batteries? could people put standard batteries in but they could leave it in the sunlight for solar charging or the two things not compatible?",
+                "timestamp_sec": 56.3,
+                "overlap_risk": true
+              }
+            ],
+            "open_risks": [
+              {
+                "risk": "Solar cells are not resistant to dropping, which is problematic for remotes that are frequently thrown and moved around",
+                "raised_by": "Speaker A",
+                "severity": "high",
+                "evidence_quote": "I think they're not very resistant to dropping... remotes always get thrown around and stuff."
+              },
+              {
+                "risk": "Solar charging implementation would significantly impact exterior design aesthetics and may increase manufacturing complexity",
+                "raised_by": "Speaker B",
+                "severity": "medium",
+                "evidence_quote": "So that affects the exterior design. expensive as well."
+              }
+            ],
+            "speakers_detected": [
+              "Speaker A",
+              "Speaker B",
+              "Speaker E"
+            ],
+            "overlap_count": 21
+          },
+          "judge": {
+            "owner_attribution_accuracy": 0.6,
+            "decision_recall": 0.5,
+            "action_item_precision": 0.5,
+            "rubric_quality_1_to_5": 2.5,
+            "evidence_grounding": 0.7,
+            "hallucinated_owners": 2,
+            "rationale": "The extraction misattributes the exterior design risk to Speaker B (it was Speaker C who raised it at 85.8s), lists 'Speaker E' instead of Speaker C/D in speakers_detected (hallucinated speaker), and the action items are unattributed despite Speaker C raising the compatibility question and Speaker A discussing durability. The two decisions are reasonably grounded but the extraction misses key disc"
+          }
+        },
+        "raw_haiku_ablation": {
+          "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+          "latency_ms": 3035.1,
+          "extraction": {
+            "meeting_id": "ES2004c",
+            "mode": "raw_baseline",
+            "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+            "executive_summary": "Discussion comparing power solutions for a remote control device, evaluating battery types (standard vs. solar charging) in terms of longevity, compatibility, design impact, cost, and durability. The team explored whether solar charging could be integrated with standard batteries and assessed practical constraints of each approach.",
+            "decisions": [
+              {
+                "decision": "Solar charging and standard batteries are not compatible as integrated solutions",
+                "proposed_by": "Unknown",
+                "evidence_quote": "The two things are not compatible. You could have a dual power thing but the thing with the solar cells is you would need to put them on the case.",
+                "timestamp_sec": null,
+                "confidence": "high"
+              },
+              {
+                "decision": "Standard batteries are the most cost-effective option",
+                "proposed_by": "Unknown",
+                "evidence_quote": "I presume that normal... yeah the normal batteries would be the cheapest I presume then it would actually be the solar charging ones",
+                "timestamp_sec": null,
+                "confidence": "medium"
+              },
+              {
+                "decision": "Solar charging is not practical for remote controls due to durability concerns",
+                "proposed_by": "Unknown",
+                "evidence_quote": "I think they're not very resistant to dropping. Because if you drop stuff... remotes always get thrown around and stuff... Whereas remotes you do.",
+                "timestamp_sec": null,
+                "confidence": "medium"
+              }
+            ],
+            "action_items": [],
+            "open_risks": [
+              {
+                "risk": "Solar cell integration would significantly impact exterior design and increase costs",
+                "raised_by": "Unknown",
+                "severity": "high",
+                "evidence_quote": "If you like on a calculator they they're quite they're quite big and they all they all look identical. that affect the exterior design. So that would be expensive. They They're expensive."
+              },
+              {
+                "risk": "Solar charging cells lack durability for remote control use cases where devices are frequently dropped",
+                "raised_by": "Unknown",
+                "severity": "high",
+                "evidence_quote": "I think they're not very resistant to dropping. Because if you drop stuff, yeah, if you have the size you'd need to charge a remote, it wouldn't be that big. But I mean, if remotes always get thrown around and stuff."
+              }
+            ],
+            "speakers_detected": [],
+            "overlap_count": 0
+          },
+          "judge": {
+            "owner_attribution_accuracy": 0.0,
+            "decision_recall": 0.5,
+            "action_item_precision": 1.0,
+            "rubric_quality_1_to_5": 2.0,
+            "evidence_grounding": 0.6,
+            "hallucinated_owners": 0,
+            "rationale": "All decisions and risks are attributed to 'Unknown' despite clear speaker labels in the transcript (Speaker A drove most conclusions, Speaker C raised the solar compatibility question, Speaker D noted cost), resulting in zero attribution accuracy. The first 'decision' misrepresents the dialogue\u2014Speaker A actually suggested a dual power solution was possible, not that they were incompatible\u2014reducin"
+          }
+        }
+      },
+      {
+        "meeting_id": "ES2004d",
+        "num_speakers": 4,
+        "num_turns": 38,
+        "num_overlap_intervals": 16,
+        "baseline": {
+          "model_id": "us.amazon.nova-lite-v1:0",
+          "latency_ms": 1937.5,
+          "extraction": {
+            "meeting_id": "ES2004d",
+            "mode": "raw_baseline",
+            "model_id": "us.amazon.nova-lite-v1:0",
+            "executive_summary": "The meeting discussed the voice recognition feature of a product, confirming its feasibility and cost-effectiveness. The team agreed to proceed with producing a prototype based on the high ratings for meeting specifications and current fashion trends, despite a neutral rating for minimizing repetitive strain injury.",
+            "decisions": [
+              {
+                "decision": "Proceed with producing a prototype based on current technology and capabilities.",
+                "proposed_by": "Team consensus",
+                "evidence_quote": "I think for most of those ratings it's high enough at the upper end of the scale for us to go ahead with that.",
+                "timestamp_sec": null,
+                "confidence": "high"
+              }
+            ],
+            "action_items": [
+              {
+                "task": "Produce a prototype of the product.",
+                "owner": "Product Development Team",
+                "due_hint": "Based on current technology and capabilities",
+                "evidence_quote": "We could actually do much more to the... Thank you so much, and apart from having a huge big I know.",
+                "timestamp_sec": null,
+                "overlap_risk": false
+              }
+            ],
+            "open_risks": [
+              {
+                "risk": "Potential for repetitive strain injury due to product use.",
+                "raised_by": "Team discussion",
+                "severity": "medium",
+                "evidence_quote": "The lowest rating we've got which is really not terribly low it's close around neutral is for minimization of repetitive strain injury."
+              }
+            ],
+            "speakers_detected": [],
+            "overlap_count": 0
+          },
+          "judge": {
+            "owner_attribution_accuracy": 0.2,
+            "decision_recall": 0.6,
+            "action_item_precision": 0.3,
+            "rubric_quality_1_to_5": 2.0,
+            "evidence_grounding": 0.4,
+            "hallucinated_owners": 2,
+            "rationale": "The extraction misattributes both the decision and action item to 'Team consensus' and 'Product Development Team' rather than Speaker A who drove the conclusions; the action item evidence quote is garbled/fabricated, and key decisions (voice recognition confirmed, cost feasibility confirmed) are missed or underspecified."
+          }
+        },
+        "production": {
+          "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+          "latency_ms": 3596.9,
+          "extraction": {
+            "meeting_id": "ES2004d",
+            "mode": "diarized_structured",
+            "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+            "executive_summary": "The team evaluated a voice recognition-based product design and determined it meets specifications sufficiently to proceed with prototype development and market launch. Key design features include adjustable volume control and multi-room audio capability, with cost feasibility confirmed.",
+            "decisions": [
+              {
+                "decision": "Proceed with prototype production and marketing based on evaluation ratings",
+                "proposed_by": "Speaker A",
+                "evidence_quote": "I think for most of those ratings it's high enough at the upper end of the scale for us to go ahead with that",
+                "timestamp_sec": 97.4,
+                "confidence": "high"
+              },
+              {
+                "decision": "Implement adjustable volume control feature similar to TV volume adjustment",
+                "proposed_by": "Speaker A",
+                "evidence_quote": "I'd go for, we can adjust the volume on that just as we could volume on TV.",
+                "timestamp_sec": 16.9,
+                "confidence": "high"
+              },
+              {
+                "decision": "Voice recognition technology is cost-feasible for the design",
+                "proposed_by": "Speaker A",
+                "evidence_quote": "And we're happy with the costs on that.",
+                "timestamp_sec": 10.9,
+                "confidence": "high"
+              }
+            ],
+            "action_items": [
+              {
+                "task": "Communicate evaluation findings and prototype approval decision to the team",
+                "owner": "Speaker A",
+                "due_hint": "Immediate",
+                "evidence_quote": "Well, I hope that's clear to the team",
+                "timestamp_sec": 113.3,
+                "overlap_risk": false
+              }
+            ],
+            "open_risks": [
+              {
+                "risk": "Minimization of repetitive strain injury rated lowest (near neutral), may require future modifications",
+                "raised_by": "Speaker A",
+                "severity": "medium",
+                "evidence_quote": "The lowest rating we've got, which is really not terribly low, it's close around neutral, is for the minimization of repetitive strain injury."
+              },
+              {
+                "risk": "Potential evaluator bias due to familiarity with the product",
+                "raised_by": "Speaker B",
+                "severity": "low",
+                "evidence_quote": "I do realise that we might be being fairly biased because it is a product of it."
+              }
+            ],
+            "speakers_detected": [
+              "Speaker A",
+              "Speaker B"
+            ],
+            "overlap_count": 16
+          },
+          "judge": {
+            "owner_attribution_accuracy": 0.9,
+            "decision_recall": 0.75,
+            "action_item_precision": 0.6,
+            "rubric_quality_1_to_5": 3.5,
+            "evidence_grounding": 0.85,
+            "hallucinated_owners": 0,
+            "rationale": "Speaker attributions are largely correct (Speaker A drove most decisions, Speaker B confirmed cost feasibility which is slightly misattributed to A), and key decisions like prototype approval and voice recognition cost-feasibility are captured well. However, the action item about 'communicating findings to the team' is vague and borderline fabricated as a task, the volume control 'decision' is mor"
+          }
+        },
+        "raw_haiku_ablation": {
+          "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+          "latency_ms": 3201.0,
+          "extraction": {
+            "meeting_id": "ES2004d",
+            "mode": "raw_baseline",
+            "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+            "executive_summary": "The team evaluated a voice recognition product against six specification criteria. The product received high ratings on most criteria, particularly for incorporating current fashion trends and ease of location. The lowest rating was for minimization of repetitive strain injury, though it was noted as close to neutral rather than critically low. The team discussed volume adjustment capabilities and user experience across multiple rooms. The meeting concluded with a decision to proceed with prototype production and marketing based on the evaluation findings.",
+            "decisions": [
+              {
+                "decision": "Proceed with prototype production and marketing of the voice recognition product",
+                "proposed_by": "Unknown",
+                "evidence_quote": "do we feel on the basis of these evaluation findings that we can go ahead and now produce this as a prototype and market it? I think yeah. Yeah, I like it. I think we, yeah. I think for most of those ratings it's high enough at the upper end of the scale for us to go ahead with that.",
+                "timestamp_sec": null,
+                "confidence": "high"
+              },
+              {
+                "decision": "Implement volume adjustment feature similar to TV controls",
+                "proposed_by": "Unknown",
+                "evidence_quote": "I'd go for, we can adjust the volume on that just as we could volume on TV.",
+                "timestamp_sec": null,
+                "confidence": "medium"
+              }
+            ],
+            "action_items": [
+              {
+                "task": "Communicate evaluation findings and decision to the team",
+                "owner": "Unknown",
+                "due_hint": "Immediate",
+                "evidence_quote": "Well, I hope that's clear to the team.",
+                "timestamp_sec": null,
+                "overlap_risk": false
+              },
+              {
+                "task": "Develop prototype based on voice recognition specifications",
+                "owner": "Design/Development team",
+                "due_hint": "Not specified",
+                "evidence_quote": "we can go ahead and now produce this as a prototype and market it",
+                "timestamp_sec": null,
+                "overlap_risk": false
+              }
+            ],
+            "open_risks": [
+              {
+                "risk": "Repetitive strain injury minimization rated lowest among criteria, though near neutral",
+                "raised_by": "Evaluation team",
+                "severity": "medium",
+                "evidence_quote": "the lowest rating we've got which is really not terribly low it's close around neutral is for minimization of repetitive strain injury"
+              },
+              {
+                "risk": "Potential bias in evaluation as team members are invested in the product",
+                "raised_by": "Unknown",
+                "severity": "medium",
+                "evidence_quote": "I do realize that we might be being fairly biased because it is our product."
+              }
+            ],
+            "speakers_detected": [],
+            "overlap_count": 0
+          },
+          "judge": {
+            "owner_attribution_accuracy": 0.0,
+            "decision_recall": 0.75,
+            "action_item_precision": 0.4,
+            "rubric_quality_1_to_5": 2.5,
+            "evidence_grounding": 0.65,
+            "hallucinated_owners": 3,
+            "rationale": "All decisions and action items are attributed to 'Unknown' or fabricated entities ('Design/Development team', 'Evaluation team') despite Speaker A clearly driving both the proceed-to-prototype decision and the volume adjustment suggestion, and Speaker B raising the bias concern; the action item about 'communicating findings to the team' is vague/not a real follow-up task, and speakers_detected is "
+          }
+        }
+      },
+      {
+        "meeting_id": "IS1009a",
+        "num_speakers": 4,
+        "num_turns": 38,
+        "num_overlap_intervals": 20,
+        "baseline": {
+          "model_id": "us.amazon.nova-lite-v1:0",
+          "latency_ms": 1751.7,
+          "extraction": {
+            "meeting_id": "IS1009a",
+            "mode": "raw_baseline",
+            "model_id": "us.amazon.nova-lite-v1:0",
+            "executive_summary": "The meeting discussed the idea of implementing a feature in the remote control that helps users locate it when it is hidden or in a dark spot. Suggestions included using light sensors to activate a signal, such as a beep or a blinking light, when the remote is covered or in a dark area. The team also considered using voice or clapping commands but found them to be less reliable.",
+            "decisions": [
+              {
+                "decision": "Implement a light sensor feature in the remote control to activate a signal when the remote is in a dark spot.",
+                "proposed_by": "Anonymous",
+                "evidence_quote": "I think voice or clapping, that's not specific enough. I know there are the lamps and stuff, you know, you can clap on and off, but I think they only work to a certain degree.",
+                "timestamp_sec": null,
+                "confidence": "high"
+              }
+            ],
+            "action_items": [
+              {
+                "task": "Develop a prototype for the light sensor feature.",
+                "owner": "Engineering Team",
+                "due_hint": "2 weeks",
+                "evidence_quote": "So the light sensor would activate the signal. That's right. You have to have some kind of sensor.",
+                "timestamp_sec": null,
+                "overlap_risk": false
+              }
+            ],
+            "open_risks": [
+              {
+                "risk": "The light sensor feature may not be effective in all hiding scenarios.",
+                "raised_by": "Anonymous",
+                "severity": "medium",
+                "evidence_quote": "But it could be someplace really obvious and you still wouldn't be able to find it."
+              }
+            ],
+            "speakers_detected": [],
+            "overlap_count": 0
+          },
+          "judge": {
+            "owner_attribution_accuracy": 0.0,
+            "decision_recall": 0.4,
+            "action_item_precision": 0.2,
+            "rubric_quality_1_to_5": 2.0,
+            "evidence_grounding": 0.5,
+            "hallucinated_owners": 2,
+            "rationale": "The extraction fails to attribute any decisions or action items to actual speakers (using 'Anonymous' and 'Engineering Team' instead of Speaker B who proposed the light sensor idea), and fabricates a concrete action item ('develop a prototype in 2 weeks') that has no basis in the dialogue. The decision recall is partial as the light sensor concept is captured but the broader discussion about beep "
+          }
+        },
+        "production": {
+          "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+          "latency_ms": 4799.7,
+          "extraction": {
+            "meeting_id": "IS1009a",
+            "mode": "diarized_structured",
+            "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+            "executive_summary": "The team discussed adding a lost-remote detection feature to help users locate misplaced remotes. The primary decision was to implement a light sensor that triggers an audio or visual signal when the remote is hidden in darkness, rather than relying on voice or clap activation. The team agreed this approach is more reliable than sound-activated alternatives.",
+            "decisions": [
+              {
+                "decision": "Implement a light sensor-based activation mechanism for the lost-remote signal feature, triggered when the remote is in darkness (e.g., under newspapers, behind plants, or in dark spots).",
+                "proposed_by": "Speaker B",
+                "evidence_quote": "You know, that would be, right, you have to have some kind of sensor. And I think voice or clapping that's not specific enough",
+                "timestamp_sec": 99.9,
+                "confidence": "high"
+              },
+              {
+                "decision": "The signal output can be either a beep or a light blink; the specific modality will be determined later.",
+                "proposed_by": "Speaker B",
+                "evidence_quote": "It has a sensor and it gives out a signal, whether that be a light signal or a beep. or a beep, I mean, that we can discuss that later, you know.",
+                "timestamp_sec": 87.7,
+                "confidence": "high"
+              },
+              {
+                "decision": "Reject voice or clap activation as the primary trigger mechanism due to insufficient specificity.",
+                "proposed_by": "Speaker B",
+                "evidence_quote": "I know there are the lamps and stuff, you know, you can clap on and off, but I think they only work to a certain degree.",
+                "timestamp_sec": 108.5,
+                "confidence": "high"
+              }
+            ],
+            "action_items": [
+              {
+                "task": "Determine the specific signal output modality (beep vs. light blink) for the lost-remote detection feature.",
+                "owner": "Unattributed",
+                "due_hint": "Future discussion",
+                "evidence_quote": "whether that be a light signal or a beep. or a beep, I mean, that we can discuss that later, you know.",
+                "timestamp_sec": 87.7,
+                "overlap_risk": true
+              },
+              {
+                "task": "Evaluate and validate light sensor sensitivity thresholds to ensure reliable activation in genuinely hidden scenarios.",
+                "owner": "Unattributed",
+                "due_hint": "Design phase",
+                "evidence_quote": "in that moment it has a sensor. It gets a certain darkness. It has a sensor and it gives out a signal",
+                "timestamp_sec": 83.4,
+                "overlap_risk": false
+              }
+            ],
+            "open_risks": [
+              {
+                "risk": "Light sensor may not reliably distinguish between intentionally hidden remotes and remotes in naturally dark locations, potentially causing false activations or missed detections.",
+                "raised_by": "Speaker A",
+                "severity": "medium",
+                "evidence_quote": "But it could be someplace really obvious and you still wouldn't be able to find it."
+              },
+              {
+                "risk": "The team acknowledged that some user behaviors (e.g., placing remote in unexpected locations) may be difficult to address with any automated solution.",
+                "raised_by": "Speaker B",
+                "severity": "low",
+                "evidence_quote": "Oh yeah, well, but then those people, we can't help everybody."
+              }
+            ],
+            "speakers_detected": [
+              "Speaker A",
+              "Speaker B",
+              "Speaker C",
+              "Speaker D"
+            ],
+            "overlap_count": 20
+          },
+          "judge": {
+            "owner_attribution_accuracy": 0.9,
+            "decision_recall": 0.85,
+            "action_item_precision": 0.7,
+            "rubric_quality_1_to_5": 4.0,
+            "evidence_grounding": 0.85,
+            "hallucinated_owners": 0,
+            "rationale": "The extraction accurately attributes key decisions to Speaker B (light sensor concept, deferring signal modality, rejecting clap activation) and correctly identifies all four speakers. The action items are reasonable but the second one (evaluating sensor sensitivity thresholds) is somewhat inferred/fabricated beyond what was explicitly discussed. Evidence quotes are slightly paraphrased but ground"
+          }
+        },
+        "raw_haiku_ablation": {
+          "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+          "latency_ms": 4398.8,
+          "extraction": {
+            "meeting_id": "IS1009a",
+            "mode": "raw_baseline",
+            "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+            "executive_summary": "The team discussed adding a lost-remote detection feature to their remote control product. The primary concern is that users frequently misplace remotes in hidden locations (behind plants, under newspapers, etc.) and cannot locate them when needed. The proposed solution involves implementing a light sensor that automatically triggers an audio or visual alert (beep or light blink) when the remote is in darkness, indicating it's been covered or hidden. The team debated alternative activation methods like voice commands or clapping but concluded that a light sensor would be more reliable and specific.",
+            "decisions": [
+              {
+                "decision": "Implement a light sensor-based detection system for lost remotes rather than voice or clap activation",
+                "proposed_by": "Unknown",
+                "evidence_quote": "I think voice or clapping, that's not specific enough... I think they only work to a certain degree. But it could be someplace really obvious and you still wouldn't be able to find it... You have to have some kind of sensor.",
+                "timestamp_sec": null,
+                "confidence": "high"
+              },
+              {
+                "decision": "The alert signal will be either a beep or light blink (specific type to be determined later)",
+                "proposed_by": "Unknown",
+                "evidence_quote": "It's like what you call it the light sensors... It has a sensor and it gives out a signal, whether that be a light signal or a beep. I mean that we can discuss that later.",
+                "timestamp_sec": null,
+                "confidence": "medium"
+              }
+            ],
+            "action_items": [
+              {
+                "task": "Determine whether the alert signal should be a beep or light blink",
+                "owner": "Unknown",
+                "due_hint": "Future discussion",
+                "evidence_quote": "whether that be a light signal or a beep. I mean that we can discuss that later, you know.",
+                "timestamp_sec": null,
+                "overlap_risk": false
+              },
+              {
+                "task": "Design and test light sensor implementation for remote control",
+                "owner": "Unknown",
+                "due_hint": "Not specified",
+                "evidence_quote": "It has a sensor and it gives out a signal, whether that be a light signal or a beep.",
+                "timestamp_sec": null,
+                "overlap_risk": false
+              }
+            ],
+            "open_risks": [
+              {
+                "risk": "Light sensor may not work reliably if remote is in an obvious location but still difficult to find",
+                "raised_by": "Unknown",
+                "severity": "medium",
+                "evidence_quote": "But it could be someplace really obvious and you still wouldn't be able to find it."
+              },
+              {
+                "risk": "Solution may not help users who are inherently disorganized or forgetful about remote placement",
+                "raised_by": "Unknown",
+                "severity": "low",
+                "evidence_quote": "Well, because you're silly... those people we can't help everybody."
+              }
+            ],
+            "speakers_detected": [],
+            "overlap_count": 0
+          },
+          "judge": {
+            "owner_attribution_accuracy": 0.5,
+            "decision_recall": 0.7,
+            "action_item_precision": 0.6,
+            "rubric_quality_1_to_5": 2.5,
+            "evidence_grounding": 0.75,
+            "hallucinated_owners": 0,
+            "rationale": "The extraction captures the core technical discussion accurately (light sensor vs. clap/voice, beep vs. light signal) but consistently uses 'Unknown' for all speaker attributions despite clear ground-truth labels \u2014 Speaker B proposed the light sensor idea and drove most decisions, Speaker A raised the clap/voice alternative. No owners are fabricated, but the systematic failure to attribute any spe"
+          }
+        }
+      },
+      {
+        "meeting_id": "IS1009b",
+        "num_speakers": 4,
+        "num_turns": 38,
+        "num_overlap_intervals": 31,
+        "baseline": {
+          "model_id": "us.amazon.nova-lite-v1:0",
+          "latency_ms": 1911.1,
+          "extraction": {
+            "meeting_id": "IS1009b",
+            "mode": "raw_baseline",
+            "model_id": "us.amazon.nova-lite-v1:0",
+            "executive_summary": "The meeting discussed the feasibility of creating a remote control with multiple shapes and the number of buttons. It was decided that having different shapes is possible and could be beneficial for marketing. The team also debated the number of buttons, considering both simplicity and functionality. A decision to consult with the user interface team was made to balance user experience and design.",
+            "decisions": [
+              {
+                "decision": "Different shapes for the remote control are feasible and beneficial for marketing.",
+                "proposed_by": "Anonymous",
+                "evidence_quote": "And different shapes that we can do like we can have you know all animal shapes or you know comfortable which can fit into your hands and so that's good for Now that's good from a marketing point of view, the fun shape.",
+                "timestamp_sec": null,
+                "confidence": "high"
+              },
+              {
+                "decision": "Consult with the user interface team to determine the optimal number of buttons.",
+                "proposed_by": "Anonymous",
+                "evidence_quote": "I think we'll have to discuss with the user interface person because I think there's a lot of arguments we made for one button, for one feature.",
+                "timestamp_sec": null,
+                "confidence": "medium"
+              }
+            ],
+            "action_items": [
+              {
+                "task": "Consult with the user interface team to determine the optimal number of buttons.",
+                "owner": "User Interface Team",
+                "due_hint": "Next meeting",
+                "evidence_quote": "I think we'll have to discuss with the user interface person because I think there's a lot of arguments we made for one button, for one feature.",
+                "timestamp_sec": null,
+                "overlap_risk": false
+              }
+            ],
+            "open_risks": [
+              {
+                "risk": "Complicating the user experience if the number of buttons is not optimized.",
+                "raised_by": "Anonymous",
+                "severity": "medium",
+                "evidence_quote": "I think it will complicate the matter more, I think so."
+              }
+            ],
+            "speakers_detected": [],
+            "overlap_count": 0
+          },
+          "judge": {
+            "owner_attribution_accuracy": 0.0,
+            "decision_recall": 0.5,
+            "action_item_precision": 0.6,
+            "rubric_quality_1_to_5": 2.0,
+            "evidence_grounding": 0.5,
+            "hallucinated_owners": 2,
+            "rationale": "All decisions and action items are attributed to 'Anonymous' or 'User Interface Team' rather than the actual speakers (Speaker A proposed shapes/buttons, Speaker C proposed consulting the UI person), resulting in zero attribution accuracy and two hallucinated/fabricated owners. The extraction captures some real decisions but misses specifics like the multi-shape marketing angle and conflates evide"
+          }
+        },
+        "production": {
+          "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+          "latency_ms": 7231.1,
+          "extraction": {
+            "meeting_id": "IS1009b",
+            "mode": "diarized_structured",
+            "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+            "executive_summary": "The team discussed multi-device usability, product shape and color options for marketing differentiation, and button/feature complexity trade-offs for the remote controller. Key decisions include pursuing multiple device shapes and deferring button functionality strategy to the UI designer.",
+            "decisions": [
+              {
+                "decision": "Multiple device shapes will be pursued as a marketing feature, with separate molds for different form factors (animal shapes, etc.) without significant budget impact.",
+                "proposed_by": "Speaker A",
+                "evidence_quote": "the shape is I don't think it will be like you can have you know for if you want you just build a mold basically",
+                "timestamp_sec": 28.3,
+                "confidence": "high"
+              },
+              {
+                "decision": "Different shapes and colors will be offered to appeal to both adult and children markets (e.g., 'sexy for adults' vs. 'silly for children' with animal shapes).",
+                "proposed_by": "Speaker C",
+                "evidence_quote": "Because we had something sort of sexy for adults and we could have something sort of silly for children or a little animal shape or a little elephant so they can remember where it is.",
+                "timestamp_sec": 59.6,
+                "confidence": "high"
+              },
+              {
+                "decision": "Button functionality strategy and multi-mode button design will be escalated to the user interface designer for detailed discussion.",
+                "proposed_by": "Speaker C",
+                "evidence_quote": "I think that that's something that we'll have to discuss with the user interface person. Because I think there's a lot of arguments we made for one button for one feature.",
+                "timestamp_sec": 107.2,
+                "confidence": "high"
+              }
+            ],
+            "action_items": [
+              {
+                "task": "Review budget impact of offering multiple device shapes with different molds and confirm feasibility.",
+                "owner": "Speaker A",
+                "due_hint": "Before next design phase",
+                "evidence_quote": "I think we'll have to look at the budget on that, but I think in principle that that would be kind of fun.",
+                "timestamp_sec": 53.5,
+                "overlap_risk": true
+              },
+              {
+                "task": "Coordinate with user interface designer to discuss button functionality strategy, including multi-mode button options vs. one-button-one-feature approach.",
+                "owner": "Speaker C",
+                "due_hint": "Next meeting",
+                "evidence_quote": "I think that that's something that we'll have to discuss with the user interface person. Because I think there's a lot of arguments we made for one button for one feature.",
+                "timestamp_sec": 107.2,
+                "overlap_risk": true
+              },
+              {
+                "task": "Research user learning curve concerns related to mode-switching complexity on remote controllers.",
+                "owner": "Speaker C",
+                "due_hint": "Before UI design finalization",
+                "evidence_quote": "one of the things people were complaining about when I found out in my research is when they complained about how hard it is to learn a new one. the changing modes was something.",
+                "timestamp_sec": 117.5,
+                "overlap_risk": false
+              }
+            ],
+            "open_risks": [
+              {
+                "risk": "Multi-device usability requirement was eliminated earlier in the project, creating potential scope creep if revisited.",
+                "raised_by": "Speaker A",
+                "severity": "medium",
+                "evidence_quote": "make it usable for more than one device. It's hard, but I think it's possible. Yeah, well, that has been eliminated. So that's unfortunate."
+              },
+              {
+                "risk": "Button complexity trade-off unresolved: adding more features requires more buttons, but excessive buttons reduce usability and complicate learning for end users.",
+                "raised_by": "Speaker A",
+                "severity": "high",
+                "evidence_quote": "If there are more buttons, then it will be more complicated. If you have less features, then your remote controller won't be attractive."
+              },
+              {
+                "risk": "User interface design approach (multi-mode buttons vs. single-function buttons) not yet decided; requires coordination with UI specialist.",
+                "raised_by": "Speaker C",
+                "severity": "medium",
+                "evidence_quote": "I think there's a lot of arguments we made for one button for one feature."
+              }
+            ],
+            "speakers_detected": [
+              "Speaker A",
+              "Speaker B",
+              "Speaker C"
+            ],
+            "overlap_count": 31
+          },
+          "judge": {
+            "owner_attribution_accuracy": 0.8,
+            "decision_recall": 0.75,
+            "action_item_precision": 0.67,
+            "rubric_quality_1_to_5": 3.5,
+            "evidence_grounding": 0.78,
+            "hallucinated_owners": 1,
+            "rationale": "Speaker attributions are mostly correct (C for marketing shapes, C for UI escalation), but the first action item assigns budget review to Speaker A when Speaker B actually said 'we'll have to look at the budget on that'; the third action item about researching user learning curve is fabricated as a future task since Speaker C already completed this research. Evidence quotes are paraphrased but gen"
+          }
+        },
+        "raw_haiku_ablation": {
+          "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+          "latency_ms": 5508.2,
+          "extraction": {
+            "meeting_id": "IS1009b",
+            "mode": "raw_baseline",
+            "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+            "executive_summary": "The team discussed product design options for a multi-device remote controller, focusing on form factor customization, button functionality, and user interface complexity. Key topics included whether to offer multiple shapes/colors without significant budget impact, how to balance feature richness with button simplicity, and concerns about user learning curve for mode-based controls.",
+            "decisions": [
+              {
+                "decision": "Multiple shape options will be pursued for the remote controller (e.g., animal shapes for children, sleek designs for adults)",
+                "proposed_by": "Unknown",
+                "evidence_quote": "Do you think there's any chance of having basically the same machine with the same buttons, but maybe several different shapes? Yeah, that is also possible.",
+                "timestamp_sec": null,
+                "confidence": "high"
+              },
+              {
+                "decision": "Different shapes will not significantly impact budget as they only require different molds",
+                "proposed_by": "Unknown",
+                "evidence_quote": "As a budget we're looking at if you build one mold, I don't think that's going to make a big difference whether it's going to be square or.",
+                "timestamp_sec": null,
+                "confidence": "medium"
+              },
+              {
+                "decision": "Multi-function buttons (mode-based operations) will be considered as an option to reduce button count",
+                "proposed_by": "Unknown",
+                "evidence_quote": "if you press one button in one mode then it will change the channel. If you press the other button in another mode it will change the color.",
+                "timestamp_sec": null,
+                "confidence": "medium"
+              }
+            ],
+            "action_items": [
+              {
+                "task": "Review budget implications for multiple shape/mold options",
+                "owner": "Unknown",
+                "due_hint": "Before final design approval",
+                "evidence_quote": "I think we'll have to look at the budget on that, but I think in principle that that will be kind of fun.",
+                "timestamp_sec": null,
+                "overlap_risk": false
+              },
+              {
+                "task": "Discuss button functionality and mode-based controls with user interface designer",
+                "owner": "User Interface Designer",
+                "due_hint": "Before finalizing button layout",
+                "evidence_quote": "I think that's something that we'll have to discuss with the user interface person because I think there's a lot of arguments we made for one button, for one feature.",
+                "timestamp_sec": null,
+                "overlap_risk": false
+              }
+            ],
+            "open_risks": [
+              {
+                "risk": "Mode-based multi-function buttons may increase user learning curve and complexity, potentially frustrating users unfamiliar with mode-switching",
+                "raised_by": "Unknown",
+                "severity": "medium",
+                "evidence_quote": "one of the things people were complaining about when I found out in my research is when they complained about how hard it is to learn a new one. the changing modes with something."
+              },
+              {
+                "risk": "Balancing feature richness with button simplicity may result in either an unattractive product or overly complex user interface",
+                "raised_by": "Unknown",
+                "severity": "medium",
+                "evidence_quote": "If you have less features, then your remote controller won't be attractive. So I think we need to make some buttons which are like intended for two or three operations."
+              }
+            ],
+            "speakers_detected": [],
+            "overlap_count": 0
+          },
+          "judge": {
+            "owner_attribution_accuracy": 0.1,
+            "decision_recall": 0.6,
+            "action_item_precision": 0.5,
+            "rubric_quality_1_to_5": 2.5,
+            "evidence_grounding": 0.65,
+            "hallucinated_owners": 1,
+            "rationale": "The extraction captures the main topics reasonably well but fails almost entirely on speaker attribution\u2014all decisions and action items are marked 'Unknown' despite clear speaker labels in the transcript (Speaker B made the budget mold comment, Speaker C proposed multiple shapes and the UI discussion, Speaker A discussed multi-function buttons). The action item assigning ownership to 'User Interfa"
+          }
+        }
+      },
+      {
+        "meeting_id": "IS1009c",
+        "num_speakers": 4,
+        "num_turns": 38,
+        "num_overlap_intervals": 15,
+        "baseline": {
+          "model_id": "us.amazon.nova-lite-v1:0",
+          "latency_ms": 3321.0,
+          "extraction": {
+            "meeting_id": "IS1009c",
+            "mode": "raw_baseline",
+            "model_id": "us.amazon.nova-lite-v1:0",
+            "executive_summary": "The meeting discussed the inclusion of a voice recognition feature as a potential star feature for the product. The team agreed on using battery as the most cost-effective energy source and decided on a bright, colorful, and strong design for the case. The user interface was suggested to include buttons for interaction.",
+            "decisions": [
+              {
+                "decision": "Inclusion of voice recognition feature",
+                "proposed_by": "Unspecified",
+                "evidence_quote": "This could be one feature which could be celebrated. Yeah, that could be our star feature.",
+                "timestamp_sec": null,
+                "confidence": "high"
+              },
+              {
+                "decision": "Use of battery as the energy source",
+                "proposed_by": "Unspecified",
+                "evidence_quote": "I think we all agreed on that. That's going to be most cost effective and the best thing.",
+                "timestamp_sec": null,
+                "confidence": "high"
+              },
+              {
+                "decision": "Design of the case to be bright, colorful, and strong",
+                "proposed_by": "Unspecified",
+                "evidence_quote": "We want to have something maybe bright, colorful. Bright, colorful, trendy, trendy design and strong.",
+                "timestamp_sec": null,
+                "confidence": "high"
+              },
+              {
+                "decision": "User interface to include buttons",
+                "proposed_by": "Unspecified",
+                "evidence_quote": "like the switches, like we use buttons for user interface.",
+                "timestamp_sec": null,
+                "confidence": "high"
+              }
+            ],
+            "action_items": [
+              {
+                "task": "Develop a voice recognition system that can accurately recognize different users' voices.",
+                "owner": "Unspecified",
+                "due_hint": "Next meeting",
+                "evidence_quote": "Well, you teach, you have to teach. to get a good recognizing system.",
+                "timestamp_sec": null,
+                "overlap_risk": false
+              },
+              {
+                "task": "Finalize the design specifications for the case.",
+                "owner": "Unspecified",
+                "due_hint": "Next meeting",
+                "evidence_quote": "We want to have something maybe bright, colorful. Bright, colorful, trendy, trendy design and strong.",
+                "timestamp_sec": null,
+                "overlap_risk": false
+              },
+              {
+                "task": "Design the user interface with buttons for interaction.",
+                "owner": "Unspecified",
+                "due_hint": "Next meeting",
+                "evidence_quote": "like the switches, like we use buttons for user interface.",
+                "timestamp_sec": null,
+                "overlap_risk": false
+              }
+            ],
+            "open_risks": [
+              {
+                "risk": "Voice recognition may not accurately recognize different users' voices.",
+                "raised_by": "Unspecified",
+                "severity": "medium",
+                "evidence_quote": "I'm very much doubtful how far it will work. because speech recognizes it has its own... Distance problems? distance problem. Yeah, it's not a distance problem, it's recognizing a person's voice. like maybe different people will be having different voices."
+              }
+            ],
+            "speakers_detected": [],
+            "overlap_count": 0
+          },
+          "judge": {
+            "owner_attribution_accuracy": 0.0,
+            "decision_recall": 0.75,
+            "action_item_precision": 0.33,
+            "rubric_quality_1_to_5": 2.0,
+            "evidence_grounding": 0.6,
+            "hallucinated_owners": 0,
+            "rationale": "All decisions and action items are attributed as 'Unspecified' despite clear speaker ownership in the transcript (e.g., Speaker B proposed battery, Speaker A led case design discussion, Speaker D was assigned user interface), resulting in zero attribution accuracy. The extraction captures most key decisions but the action items are vague/not genuinely committed to, and the 'due_hint: Next meeting'"
+          }
+        },
+        "production": {
+          "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+          "latency_ms": 4772.3,
+          "extraction": {
+            "meeting_id": "IS1009c",
+            "mode": "diarized_structured",
+            "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+            "executive_summary": "The team discussed incorporating voice recognition as a key sellable feature for a remote control device, acknowledging both its market potential and technical challenges around voice variability and training requirements. They reached consensus on using battery power and agreed on a case design that is bright, colorful, trendy, compact, and strong.",
+            "decisions": [
+              {
+                "decision": "Voice recognition will be included as a feature in the product",
+                "proposed_by": "Speaker C",
+                "evidence_quote": "Yes, I would like to include this feature which is called as voice recognizer.",
+                "timestamp_sec": 6.5,
+                "confidence": "high"
+              },
+              {
+                "decision": "Battery will be used as the power source for the device",
+                "proposed_by": "Speaker B",
+                "evidence_quote": "I think battery, and I think we all agreed on that. That's going to be most cost effective and the best thing.",
+                "timestamp_sec": 89.2,
+                "confidence": "high"
+              },
+              {
+                "decision": "Case design will be bright, colorful, trendy, compact, and strong",
+                "proposed_by": "Speaker C",
+                "evidence_quote": "Drain design, compact and strong.",
+                "timestamp_sec": 113.7,
+                "confidence": "medium"
+              }
+            ],
+            "action_items": [
+              {
+                "task": "Develop user interface concept using buttons for the remote control",
+                "owner": "Speaker C",
+                "due_hint": "Next design phase",
+                "evidence_quote": "like the switches, like we use buttons for user interface.",
+                "timestamp_sec": 133.2,
+                "overlap_risk": false
+              },
+              {
+                "task": "Address voice recognition training and variability challenges for different users",
+                "owner": "Unattributed",
+                "due_hint": "Before implementation",
+                "evidence_quote": "So to get a good recognizing system it's a constant thing like that.",
+                "timestamp_sec": 47.6,
+                "overlap_risk": true
+              }
+            ],
+            "open_risks": [
+              {
+                "risk": "Voice recognition system effectiveness is uncertain due to variability in different people's voices and the need for continuous training",
+                "raised_by": "Speaker C",
+                "severity": "high",
+                "evidence_quote": "I'm very much doubtful how far it will work. Because speech recognizes like it has its own. Distance problems... like maybe different people will be having different voices so like everything well you you... So to get a good recognizing system it's a constant thing like that."
+              },
+              {
+                "risk": "Voice recognition may have distance-related performance issues",
+                "raised_by": "Speaker C",
+                "severity": "medium",
+                "evidence_quote": "Because speech recognizes like it has its own. Distance problems."
+              }
+            ],
+            "speakers_detected": [
+              "Speaker A",
+              "Speaker B",
+              "Speaker C",
+              "Speaker E"
+            ],
+            "overlap_count": 15
+          },
+          "judge": {
+            "owner_attribution_accuracy": 0.4,
+            "decision_recall": 0.6,
+            "action_item_precision": 0.4,
+            "rubric_quality_1_to_5": 2.5,
+            "evidence_grounding": 0.45,
+            "hallucinated_owners": 2,
+            "rationale": "Multiple attribution errors: the case design decision was proposed by Speaker A (not Speaker C), the voice recognition risk was raised by Speaker D (not Speaker C), and the user interface action item is assigned to Speaker C when it was Speaker D (Jana) who mentioned buttons; additionally 'Speaker E' appears in speakers_detected (hallucinated) and evidence quotes contain fabricated/garbled text no"
+          }
+        },
+        "raw_haiku_ablation": {
+          "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+          "latency_ms": 3570.3,
+          "extraction": {
+            "meeting_id": "IS1009c",
+            "mode": "raw_baseline",
+            "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+            "executive_summary": "Meeting discussion focused on developing a remote control device with voice recognition as a key feature. The team explored technical feasibility of speech recognition across different users and voices, and discussed component specifications including power source, chip, case design, and user interface. Battery power was agreed upon as the energy source, and a bright, colorful, trendy, and compact design was preferred for the case.",
+            "decisions": [
+              {
+                "decision": "Voice recognition will be implemented as a star feature of the remote",
+                "proposed_by": "Unknown",
+                "evidence_quote": "So speech recognition is most important as far as you're concerned. This could be one feature which could be celebrated. Yeah, that could be our star feature.",
+                "timestamp_sec": null,
+                "confidence": "high"
+              },
+              {
+                "decision": "Battery will be used as the power source",
+                "proposed_by": "Unknown",
+                "evidence_quote": "I think battery and I think we all agreed on that. That's going to be most cost effective and the best thing.",
+                "timestamp_sec": null,
+                "confidence": "high"
+              },
+              {
+                "decision": "Case design should be bright, colorful, trendy, compact and strong",
+                "proposed_by": "Unknown",
+                "evidence_quote": "We want to have something maybe bright, colorful. Bright, colorful, trendy, trendy design and strong. and gone back to trending design and strong. any design compact and strong.",
+                "timestamp_sec": null,
+                "confidence": "high"
+              }
+            ],
+            "action_items": [
+              {
+                "task": "Develop user interface concept using buttons/switches for the remote",
+                "owner": "Unknown (noted as 'your area')",
+                "due_hint": "Not specified",
+                "evidence_quote": "User interface concept, interface type supplements. That will be your area, I think. like the switches, like we use buttons for user interface.",
+                "timestamp_sec": null,
+                "overlap_risk": false
+              },
+              {
+                "task": "Address voice recognition technical challenges across different users and voice patterns",
+                "owner": "Unknown",
+                "due_hint": "Not specified",
+                "evidence_quote": "But I'm very much doubtful how far it will work. because speech recognizes it has its own... different people will be having different voices.",
+                "timestamp_sec": null,
+                "overlap_risk": false
+              }
+            ],
+            "open_risks": [
+              {
+                "risk": "Voice recognition system may have difficulty recognizing different people's voices and voice patterns",
+                "raised_by": "Unknown",
+                "severity": "high",
+                "evidence_quote": "But I'm very much doubtful how far it will work. because speech recognizes it has its own... different people will be having different voices. Well, you teach, you have to teach. to get a good recognizing system."
+              },
+              {
+                "risk": "Voice recognition training and accuracy requirements may increase complexity and cost",
+                "raised_by": "Unknown",
+                "severity": "medium",
+                "evidence_quote": "you have to teach. to get a good recognizing system. No, it's like you're recording a question already."
+              }
+            ],
+            "speakers_detected": [],
+            "overlap_count": 0
+          },
+          "judge": {
+            "owner_attribution_accuracy": 0.0,
+            "decision_recall": 0.85,
+            "action_item_precision": 0.5,
+            "rubric_quality_1_to_5": 2.0,
+            "evidence_grounding": 0.6,
+            "hallucinated_owners": 0,
+            "rationale": "All decisions and action items are attributed as 'Unknown' despite clear speaker labels in the transcript (e.g., Speaker B proposed battery, Speaker A led case design discussion, Speaker D raised voice recognition concerns, and 'Jana'/Speaker D was explicitly assigned the UI area), resulting in zero attribution accuracy. The three main decisions are captured well (good recall), but the action item"
+          }
+        }
+      },
+      {
+        "meeting_id": "IS1009d",
+        "num_speakers": 4,
+        "num_turns": 38,
+        "num_overlap_intervals": 24,
+        "baseline": {
+          "model_id": "us.amazon.nova-lite-v1:0",
+          "latency_ms": 2949.2,
+          "extraction": {
+            "meeting_id": "IS1009d",
+            "mode": "raw_baseline",
+            "model_id": "us.amazon.nova-lite-v1:0",
+            "executive_summary": "The meeting discussed the design and marketing features of a new remote control. The team agreed on using symbols on the buttons to accommodate an international market. They also decided to incorporate a holder in the shape of a snail shell and considered adding a humorous marketing angle around the snail's speed. Voice recognition and the unique shape of the remote were identified as key selling points.",
+            "decisions": [
+              {
+                "decision": "Use symbols on the buttons to avoid language dependency.",
+                "proposed_by": "Team Member",
+                "evidence_quote": "It has to have some kind of symbols, text or something. It has to have some symbols.",
+                "timestamp_sec": null,
+                "confidence": "high"
+              },
+              {
+                "decision": "Incorporate a holder in the shape of a snail shell.",
+                "proposed_by": "Team Member",
+                "evidence_quote": "We have the snail shell. He goes right back into his shell.",
+                "timestamp_sec": null,
+                "confidence": "high"
+              },
+              {
+                "decision": "Emphasize voice recognition and the snail image in marketing.",
+                "proposed_by": "Team Member",
+                "evidence_quote": "That's really the voice recognition. That's really unusual. I think voice recognition is our big selling point... So I think we have to play with the image, play with the snail image, play with the visual, and then the voice recognition.",
+                "timestamp_sec": null,
+                "confidence": "high"
+              }
+            ],
+            "action_items": [
+              {
+                "task": "Finalize the design of the buttons with symbols.",
+                "owner": "Design Team",
+                "due_hint": "By next meeting",
+                "evidence_quote": "It has to have some kind of symbols, text or something.",
+                "timestamp_sec": null,
+                "overlap_risk": false
+              },
+              {
+                "task": "Develop a marketing strategy highlighting voice recognition and the snail image.",
+                "owner": "Marketing Team",
+                "due_hint": "Within two weeks",
+                "evidence_quote": "That's really the voice recognition... So I think we have to play with the image, play with the snail image, play with the visual, and then the voice recognition.",
+                "timestamp_sec": null,
+                "overlap_risk": false
+              }
+            ],
+            "open_risks": [
+              {
+                "risk": "Potential confusion among users if symbols are not intuitive.",
+                "raised_by": "Team Member",
+                "severity": "medium",
+                "evidence_quote": "It has to have some kind of symbols, text or something."
+              },
+              {
+                "risk": "The humorous marketing angle might not resonate with all target audiences.",
+                "raised_by": "Team Member",
+                "severity": "low",
+                "evidence_quote": "Well, you know, I think we could do something really funny with this too..."
+              }
+            ],
+            "speakers_detected": [],
+            "overlap_count": 0
+          },
+          "judge": {
+            "owner_attribution_accuracy": 0.0,
+            "decision_recall": 0.7,
+            "action_item_precision": 0.4,
+            "rubric_quality_1_to_5": 2.0,
+            "evidence_grounding": 0.6,
+            "hallucinated_owners": 5,
+            "rationale": "All decisions and action items are attributed to vague labels ('Team Member', 'Design Team', 'Marketing Team') rather than the actual speakers (Speaker B drove the marketing/voice recognition points, Speaker A introduced the snail shell holder, Speaker D confirmed symbols on the case), resulting in zero attribution accuracy and multiple hallucinated owners. The content recall is partial but action"
+          }
+        },
+        "production": {
+          "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+          "latency_ms": 5689.0,
+          "extraction": {
+            "meeting_id": "IS1009d",
+            "mode": "diarized_structured",
+            "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+            "executive_summary": "The team finalized button labeling strategy (numbers and symbols printed on case for international market clarity), confirmed a snail-shell-shaped remote holder as a key design feature, and identified voice recognition and distinctive appearance as the primary marketing differentiators for this remote control product.",
+            "decisions": [
+              {
+                "decision": "Buttons will be labeled with numbers and symbols (not text) printed directly on the case to support international market expansion without language dependency.",
+                "proposed_by": "Speaker C",
+                "evidence_quote": "Yes, it will have these buttons will have the numbers and all the rest of the buttons will have symbols.",
+                "timestamp_sec": 19.8,
+                "confidence": "high"
+              },
+              {
+                "decision": "Remote will include a snail-shell-shaped holder as a distinctive design feature.",
+                "proposed_by": "Speaker C",
+                "evidence_quote": "And one more feature is we have a holder for this remote, which is an oyster shape.",
+                "timestamp_sec": 47.2,
+                "confidence": "high"
+              },
+              {
+                "decision": "Primary marketing strategy will emphasize voice recognition capability and distinctive snail-themed visual appearance rather than generic practicality claims.",
+                "proposed_by": "Speaker B",
+                "evidence_quote": "I think we have to play with the image, play with the snail image, play with the visual, and then the voice recognition. And I think those are the two things to push.",
+                "timestamp_sec": 113.0,
+                "confidence": "high"
+              }
+            ],
+            "action_items": [
+              {
+                "task": "Develop marketing campaign concept leveraging 'rapid snail' or similar comic effect to differentiate the remote's speed/responsiveness against the snail's known slowness.",
+                "owner": "Speaker B",
+                "due_hint": "Before marketing launch",
+                "evidence_quote": "I think we could do something really funny with this too because the snail is known to be slow and we could have some sort of little comic effect on our marketing about how this is a rapid snail or something like that.",
+                "timestamp_sec": 59.5,
+                "overlap_risk": true
+              },
+              {
+                "task": "Confirm final button symbol specifications and ensure case printing design accommodates all labeled buttons clearly.",
+                "owner": "Speaker C",
+                "due_hint": "Before production",
+                "evidence_quote": "So that we can have on the case itself. It will be printed on the case. Okay. I just want to make sure...",
+                "timestamp_sec": 41.3,
+                "overlap_risk": true
+              }
+            ],
+            "open_risks": [
+              {
+                "risk": "International market expansion requires language-independent labeling; failure to properly implement symbol-only or symbol+number approach could create user confusion and support burden.",
+                "raised_by": "Speaker B",
+                "severity": "high",
+                "evidence_quote": "That's a good point because we need the symbols because we're going into an international market. We can't have anything that's language dependent."
+              },
+              {
+                "risk": "Marketing differentiation relies heavily on voice recognition being genuinely unique in the price range; if competitors launch similar features, primary selling point is compromised.",
+                "raised_by": "Speaker B",
+                "severity": "medium",
+                "evidence_quote": "I think voice recognition is our big selling point because nobody else seems to have that in this price range."
+              }
+            ],
+            "speakers_detected": [
+              "Speaker A",
+              "Speaker B",
+              "Speaker C",
+              "Speaker E"
+            ],
+            "overlap_count": 24
+          },
+          "judge": {
+            "owner_attribution_accuracy": 0.4,
+            "decision_recall": 0.75,
+            "action_item_precision": 0.5,
+            "rubric_quality_1_to_5": 2.5,
+            "evidence_grounding": 0.65,
+            "hallucinated_owners": 2,
+            "rationale": "Two key attribution errors: the button/symbols decision was proposed by Speaker A (not Speaker C), and the snail-shell holder was introduced by Speaker A (not Speaker C), resulting in wrong speaker assignments; additionally 'Speaker E' appears in speakers_detected despite not existing in the transcript. The marketing strategy decision (Speaker B) and the rapid-snail action item (Speaker B) are cor"
+          }
+        },
+        "raw_haiku_ablation": {
+          "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+          "latency_ms": 3992.9,
+          "extraction": {
+            "meeting_id": "IS1009d",
+            "mode": "raw_baseline",
+            "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+            "executive_summary": "Product team discussed design and marketing strategy for a snail-shaped remote control with voice recognition capability. Key decisions made regarding button labeling with international symbols, a snail shell-shaped holder, and marketing positioning focused on voice recognition and distinctive appearance. The team identified voice recognition and unique visual design as primary selling points for the international market.",
+            "decisions": [
+              {
+                "decision": "Button labeling will use numbers and symbols (no language-dependent text) to support international market expansion",
+                "proposed_by": "Unknown",
+                "evidence_quote": "Good point because we need the symbols because we're going into an international market. We can't have anything that's language dependent... It will be printed on the case.",
+                "timestamp_sec": null,
+                "confidence": "high"
+              },
+              {
+                "decision": "Include snail shell-shaped holder as product feature",
+                "proposed_by": "Unknown",
+                "evidence_quote": "We have a holder for this remote which is an oyster shape... We have the snail shell... He goes right back into his shell.",
+                "timestamp_sec": null,
+                "confidence": "high"
+              },
+              {
+                "decision": "Primary marketing focus will be voice recognition and distinctive snail appearance/visual design",
+                "proposed_by": "Unknown",
+                "evidence_quote": "That's really the voice recognition. That's really unusual... I think we have to play with the image, play with the snail image, play with the visual, and then the voice recognition. And I think those are the two things to push.",
+                "timestamp_sec": null,
+                "confidence": "high"
+              }
+            ],
+            "action_items": [
+              {
+                "task": "Design and print symbols on remote control case buttons",
+                "owner": "Unknown",
+                "due_hint": "Before production",
+                "evidence_quote": "It will have these buttons will have the numbers and all the rest of the buttons will have symbols... It will be printed on the case.",
+                "timestamp_sec": null,
+                "overlap_risk": false
+              },
+              {
+                "task": "Develop marketing campaign leveraging snail imagery and voice recognition as key selling points",
+                "owner": "Unknown",
+                "due_hint": "Before launch",
+                "evidence_quote": "We could have some sort of little comic effect on our marketing about how this is a rapid snail... play with the image, play with the snail image, play with the visual, and then the voice recognition.",
+                "timestamp_sec": null,
+                "overlap_risk": false
+              }
+            ],
+            "open_risks": [
+              {
+                "risk": "Symbol design may not be universally understood across all international markets without proper user testing",
+                "raised_by": "Unknown",
+                "severity": "medium",
+                "evidence_quote": "Will there be anything written on the buttons? like that people know or they have to learn that from a piece of paper, which button does what?"
+              },
+              {
+                "risk": "Marketing differentiation may be insufficient if competitors adopt similar voice recognition features",
+                "raised_by": "Unknown",
+                "severity": "medium",
+                "evidence_quote": "That's really the voice recognition. That's really unusual. I think voice recognition is our big selling point because nobody else seems to have that in this press range."
+              }
+            ],
+            "speakers_detected": [],
+            "overlap_count": 0
+          },
+          "judge": {
+            "owner_attribution_accuracy": 0.4,
+            "decision_recall": 0.85,
+            "action_item_precision": 0.7,
+            "rubric_quality_1_to_5": 2.5,
+            "evidence_grounding": 0.75,
+            "hallucinated_owners": 0,
+            "rationale": "The extraction captures the key decisions and action items reasonably well with accurate evidence quotes, but consistently labels all owners as 'Unknown' despite clear speaker attribution being available in the transcript (e.g., Speaker B proposed the international symbols rationale and marketing focus, Speaker A introduced the snail shell holder, Speaker C raised the button labeling question). Th"
+          }
+        }
+      }
+    ],
+    "before_raw_haiku_4_5": {
+      "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "owner_attribution_acc_pct": 8.3,
+      "decision_recall_pct": 65.0,
+      "action_item_precision_pct": 60.6,
+      "evidence_grounding_pct": 62.1,
+      "rubric_quality_1_to_5": 2.29,
+      "total_hallucinated_owners": 4,
+      "latency_p50_ms": 3936.5
+    },
+    "same_model_diarization_deltas": {
+      "owner_attribution_pp": 56.0,
+      "decision_recall_pp": 2.1,
+      "action_item_precision_pp": -2.5,
+      "evidence_grounding_pp": 9.4,
+      "rubric_quality_delta": 0.79
+    }
+  }
+}

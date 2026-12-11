@@ -1,0 +1,586 @@
+{
+  "benchmark": "AMI Meeting Corpus Real GPU Audio Benchmark",
+  "dataset": "edinburghcstr/ami (ihm, test split)",
+  "hardware": "NVIDIA A10G",
+  "timestamp_utc": "2026-12-11T03:14:06.046026+00:00",
+  "total_wall_sec": 188.6,
+  "corpus_summary": {
+    "num_meetings": 12,
+    "meeting_ids": [
+      "EN2002a",
+      "EN2002b",
+      "EN2002c",
+      "EN2002d",
+      "ES2004a",
+      "ES2004b",
+      "ES2004c",
+      "ES2004d",
+      "IS1009a",
+      "IS1009b",
+      "IS1009c",
+      "IS1009d"
+    ],
+    "total_turns": 446,
+    "total_overlap_intervals": 232,
+    "total_window_audio_sec": 1563.7
+  },
+  "stt_comparison": {
+    "baseline_whisper_small_en": {
+      "model_id": "openai/whisper-small.en",
+      "load_sec": 3.48,
+      "wer_pct": 30.98,
+      "cer_pct": 23.36,
+      "overlap_wer_pct": 37.61,
+      "clean_wer_pct": 21.07,
+      "rtf": 0.0419,
+      "ttfo_p50_ms": 188.7,
+      "ttfo_p95_ms": 226.4,
+      "words_per_sec": 69.1,
+      "total_audio_sec": 1683.99,
+      "total_infer_sec": 70.63,
+      "total_words": 4883,
+      "per_meeting": [
+        {
+          "meeting_id": "EN2002a",
+          "wer_pct": 29.72,
+          "cer_pct": 21.81,
+          "rtf": 0.046,
+          "ttfo_ms": 158.0,
+          "words_per_sec": 62.7,
+          "audio_sec": 121.26,
+          "infer_sec": 5.58
+        },
+        {
+          "meeting_id": "EN2002b",
+          "wer_pct": 36.82,
+          "cer_pct": 27.62,
+          "rtf": 0.0477,
+          "ttfo_ms": 214.0,
+          "words_per_sec": 69.5,
+          "audio_sec": 128.33,
+          "infer_sec": 6.13
+        },
+        {
+          "meeting_id": "EN2002c",
+          "wer_pct": 44.49,
+          "cer_pct": 33.66,
+          "rtf": 0.0442,
+          "ttfo_ms": 205.9,
+          "words_per_sec": 67.2,
+          "audio_sec": 139.21,
+          "infer_sec": 6.15
+        },
+        {
+          "meeting_id": "EN2002d",
+          "wer_pct": 25.0,
+          "cer_pct": 19.2,
+          "rtf": 0.0471,
+          "ttfo_ms": 217.9,
+          "words_per_sec": 71.2,
+          "audio_sec": 141.12,
+          "infer_sec": 6.64
+        },
+        {
+          "meeting_id": "ES2004a",
+          "wer_pct": 29.34,
+          "cer_pct": 23.13,
+          "rtf": 0.0373,
+          "ttfo_ms": 181.8,
+          "words_per_sec": 67.8,
+          "audio_sec": 137.68,
+          "infer_sec": 5.13
+        },
+        {
+          "meeting_id": "ES2004b",
+          "wer_pct": 30.67,
+          "cer_pct": 25.83,
+          "rtf": 0.0398,
+          "ttfo_ms": 142.5,
+          "words_per_sec": 70.2,
+          "audio_sec": 151.55,
+          "infer_sec": 6.03
+        },
+        {
+          "meeting_id": "ES2004c",
+          "wer_pct": 31.64,
+          "cer_pct": 24.11,
+          "rtf": 0.0352,
+          "ttfo_ms": 79.9,
+          "words_per_sec": 71.4,
+          "audio_sec": 155.66,
+          "infer_sec": 5.49
+        },
+        {
+          "meeting_id": "ES2004d",
+          "wer_pct": 27.23,
+          "cer_pct": 19.13,
+          "rtf": 0.0417,
+          "ttfo_ms": 219.8,
+          "words_per_sec": 68.0,
+          "audio_sec": 126.13,
+          "infer_sec": 5.26
+        },
+        {
+          "meeting_id": "IS1009a",
+          "wer_pct": 27.99,
+          "cer_pct": 20.73,
+          "rtf": 0.0418,
+          "ttfo_ms": 195.5,
+          "words_per_sec": 69.9,
+          "audio_sec": 152.65,
+          "infer_sec": 6.39
+        },
+        {
+          "meeting_id": "IS1009b",
+          "wer_pct": 30.45,
+          "cer_pct": 22.33,
+          "rtf": 0.0423,
+          "ttfo_ms": 234.5,
+          "words_per_sec": 73.6,
+          "audio_sec": 161.99,
+          "infer_sec": 6.85
+        },
+        {
+          "meeting_id": "IS1009c",
+          "wer_pct": 28.16,
+          "cer_pct": 19.76,
+          "rtf": 0.0395,
+          "ttfo_ms": 63.7,
+          "words_per_sec": 64.7,
+          "audio_sec": 127.43,
+          "infer_sec": 5.04
+        },
+        {
+          "meeting_id": "IS1009d",
+          "wer_pct": 30.09,
+          "cer_pct": 22.4,
+          "rtf": 0.0422,
+          "ttfo_ms": 177.8,
+          "words_per_sec": 71.2,
+          "audio_sec": 140.98,
+          "infer_sec": 5.95
+        }
+      ]
+    },
+    "production_whisper_large_v3_turbo": {
+      "model_id": "openai/whisper-large-v3-turbo",
+      "load_sec": 3.16,
+      "wer_pct": 28.34,
+      "cer_pct": 21.11,
+      "overlap_wer_pct": 35.37,
+      "clean_wer_pct": 17.81,
+      "rtf": 0.0349,
+      "ttfo_p50_ms": 136.1,
+      "ttfo_p95_ms": 170.1,
+      "words_per_sec": 88.1,
+      "total_audio_sec": 1683.99,
+      "total_infer_sec": 58.82,
+      "total_words": 5183,
+      "per_meeting": [
+        {
+          "meeting_id": "EN2002a",
+          "wer_pct": 30.98,
+          "cer_pct": 21.76,
+          "rtf": 0.0385,
+          "ttfo_ms": 118.1,
+          "words_per_sec": 76.6,
+          "audio_sec": 121.26,
+          "infer_sec": 4.67
+        },
+        {
+          "meeting_id": "EN2002b",
+          "wer_pct": 32.01,
+          "cer_pct": 24.78,
+          "rtf": 0.04,
+          "ttfo_ms": 168.0,
+          "words_per_sec": 88.9,
+          "audio_sec": 128.33,
+          "infer_sec": 5.14
+        },
+        {
+          "meeting_id": "EN2002c",
+          "wer_pct": 42.98,
+          "cer_pct": 31.56,
+          "rtf": 0.0362,
+          "ttfo_ms": 146.1,
+          "words_per_sec": 87.5,
+          "audio_sec": 139.21,
+          "infer_sec": 5.04
+        },
+        {
+          "meeting_id": "EN2002d",
+          "wer_pct": 23.3,
+          "cer_pct": 17.4,
+          "rtf": 0.0374,
+          "ttfo_ms": 172.8,
+          "words_per_sec": 94.6,
+          "audio_sec": 141.12,
+          "infer_sec": 5.27
+        },
+        {
+          "meeting_id": "ES2004a",
+          "wer_pct": 19.07,
+          "cer_pct": 14.71,
+          "rtf": 0.0325,
+          "ttfo_ms": 129.9,
+          "words_per_sec": 87.2,
+          "audio_sec": 137.68,
+          "infer_sec": 4.47
+        },
+        {
+          "meeting_id": "ES2004b",
+          "wer_pct": 27.2,
+          "cer_pct": 22.5,
+          "rtf": 0.0336,
+          "ttfo_ms": 136.9,
+          "words_per_sec": 92.0,
+          "audio_sec": 151.55,
+          "infer_sec": 5.09
+        },
+        {
+          "meeting_id": "ES2004c",
+          "wer_pct": 25.96,
+          "cer_pct": 18.83,
+          "rtf": 0.0297,
+          "ttfo_ms": 110.7,
+          "words_per_sec": 97.3,
+          "audio_sec": 155.66,
+          "infer_sec": 4.63
+        },
+        {
+          "meeting_id": "ES2004d",
+          "wer_pct": 24.82,
+          "cer_pct": 17.47,
+          "rtf": 0.0359,
+          "ttfo_ms": 164.7,
+          "words_per_sec": 77.5,
+          "audio_sec": 126.13,
+          "infer_sec": 4.53
+        },
+        {
+          "meeting_id": "IS1009a",
+          "wer_pct": 27.22,
+          "cer_pct": 21.19,
+          "rtf": 0.0336,
+          "ttfo_ms": 135.3,
+          "words_per_sec": 91.0,
+          "audio_sec": 152.65,
+          "infer_sec": 5.12
+        },
+        {
+          "meeting_id": "IS1009b",
+          "wer_pct": 30.28,
+          "cer_pct": 22.29,
+          "rtf": 0.0332,
+          "ttfo_ms": 153.1,
+          "words_per_sec": 99.1,
+          "audio_sec": 161.99,
+          "infer_sec": 5.38
+        },
+        {
+          "meeting_id": "IS1009c",
+          "wer_pct": 26.84,
+          "cer_pct": 18.1,
+          "rtf": 0.0357,
+          "ttfo_ms": 110.5,
+          "words_per_sec": 74.7,
+          "audio_sec": 127.43,
+          "infer_sec": 4.55
+        },
+        {
+          "meeting_id": "IS1009d",
+          "wer_pct": 28.51,
+          "cer_pct": 21.63,
+          "rtf": 0.0349,
+          "ttfo_ms": 135.0,
+          "words_per_sec": 87.3,
+          "audio_sec": 140.98,
+          "infer_sec": 4.92
+        }
+      ]
+    },
+    "wer_delta_pp": 2.64,
+    "wer_relative_reduction_pct": 8.5,
+    "overlap_wer_delta_pp": 2.24
+  },
+  "diarization": {
+    "model_id": "microsoft/wavlm-base-plus-sv",
+    "vad_model": "silero-vad (neural PyTorch)",
+    "clustering": "Silero Neural VAD + WavLM-SV X-Vectors + Cosine Agglomerative Clustering + Dual-Speaker Overlap Detection",
+    "collar_sec": 0.25,
+    "baseline_energy_vad_der_pct": 86.75,
+    "der_pct": 33.67,
+    "missed_speech_pct": 8.92,
+    "false_alarm_pct": 9.77,
+    "speaker_confusion_pct": 14.98,
+    "overlap_der_pct": 41.66,
+    "clean_der_pct": 31.63,
+    "turn_attribution_acc_pct": 72.0,
+    "overlap_turn_attribution_acc_pct": 66.4,
+    "speaker_switch_acc_pct": 70.4,
+    "diar_rtf": 0.021,
+    "per_meeting": [
+      {
+        "meeting_id": "EN2002a",
+        "ref_speakers": 4,
+        "pred_speakers": 4,
+        "der_pct": 36.57,
+        "missed_speech_pct": 11.67,
+        "false_alarm_pct": 11.75,
+        "speaker_confusion_pct": 13.15,
+        "overlap_der_pct": 35.78,
+        "clean_der_pct": 36.69,
+        "turn_attribution_acc_pct": 68.4,
+        "speaker_switch_acc_pct": 80.0,
+        "diar_rtf": 0.0233
+      },
+      {
+        "meeting_id": "EN2002b",
+        "ref_speakers": 4,
+        "pred_speakers": 4,
+        "der_pct": 18.35,
+        "missed_speech_pct": 6.27,
+        "false_alarm_pct": 7.37,
+        "speaker_confusion_pct": 4.7,
+        "overlap_der_pct": 39.84,
+        "clean_der_pct": 11.61,
+        "turn_attribution_acc_pct": 92.1,
+        "speaker_switch_acc_pct": 94.7,
+        "diar_rtf": 0.0202
+      },
+      {
+        "meeting_id": "EN2002c",
+        "ref_speakers": 3,
+        "pred_speakers": 2,
+        "der_pct": 53.43,
+        "missed_speech_pct": 15.57,
+        "false_alarm_pct": 11.77,
+        "speaker_confusion_pct": 26.08,
+        "overlap_der_pct": 43.34,
+        "clean_der_pct": 56.56,
+        "turn_attribution_acc_pct": 63.2,
+        "speaker_switch_acc_pct": 60.9,
+        "diar_rtf": 0.0209
+      },
+      {
+        "meeting_id": "EN2002d",
+        "ref_speakers": 4,
+        "pred_speakers": 2,
+        "der_pct": 38.56,
+        "missed_speech_pct": 9.66,
+        "false_alarm_pct": 7.43,
+        "speaker_confusion_pct": 21.46,
+        "overlap_der_pct": 47.88,
+        "clean_der_pct": 36.72,
+        "turn_attribution_acc_pct": 71.1,
+        "speaker_switch_acc_pct": 33.3,
+        "diar_rtf": 0.0205
+      },
+      {
+        "meeting_id": "ES2004a",
+        "ref_speakers": 4,
+        "pred_speakers": 2,
+        "der_pct": 32.24,
+        "missed_speech_pct": 10.73,
+        "false_alarm_pct": 0.8,
+        "speaker_confusion_pct": 20.7,
+        "overlap_der_pct": 33.66,
+        "clean_der_pct": 31.96,
+        "turn_attribution_acc_pct": 67.6,
+        "speaker_switch_acc_pct": 33.3,
+        "diar_rtf": 0.02
+      },
+      {
+        "meeting_id": "ES2004b",
+        "ref_speakers": 4,
+        "pred_speakers": 4,
+        "der_pct": 28.15,
+        "missed_speech_pct": 10.17,
+        "false_alarm_pct": 15.72,
+        "speaker_confusion_pct": 2.26,
+        "overlap_der_pct": 52.12,
+        "clean_der_pct": 22.8,
+        "turn_attribution_acc_pct": 81.6,
+        "speaker_switch_acc_pct": 83.3,
+        "diar_rtf": 0.0206
+      },
+      {
+        "meeting_id": "ES2004c",
+        "ref_speakers": 4,
+        "pred_speakers": 3,
+        "der_pct": 26.64,
+        "missed_speech_pct": 11.02,
+        "false_alarm_pct": 5.81,
+        "speaker_confusion_pct": 9.81,
+        "overlap_der_pct": 43.0,
+        "clean_der_pct": 22.66,
+        "turn_attribution_acc_pct": 84.4,
+        "speaker_switch_acc_pct": 95.8,
+        "diar_rtf": 0.0213
+      },
+      {
+        "meeting_id": "ES2004d",
+        "ref_speakers": 4,
+        "pred_speakers": 2,
+        "der_pct": 18.38,
+        "missed_speech_pct": 9.95,
+        "false_alarm_pct": 2.37,
+        "speaker_confusion_pct": 6.06,
+        "overlap_der_pct": 29.58,
+        "clean_der_pct": 15.81,
+        "turn_attribution_acc_pct": 84.2,
+        "speaker_switch_acc_pct": 66.7,
+        "diar_rtf": 0.0199
+      },
+      {
+        "meeting_id": "IS1009a",
+        "ref_speakers": 4,
+        "pred_speakers": 4,
+        "der_pct": 43.7,
+        "missed_speech_pct": 4.4,
+        "false_alarm_pct": 30.67,
+        "speaker_confusion_pct": 8.63,
+        "overlap_der_pct": 51.66,
+        "clean_der_pct": 42.19,
+        "turn_attribution_acc_pct": 78.9,
+        "speaker_switch_acc_pct": 73.1,
+        "diar_rtf": 0.0216
+      },
+      {
+        "meeting_id": "IS1009b",
+        "ref_speakers": 4,
+        "pred_speakers": 3,
+        "der_pct": 19.83,
+        "missed_speech_pct": 4.44,
+        "false_alarm_pct": 8.64,
+        "speaker_confusion_pct": 6.75,
+        "overlap_der_pct": 26.65,
+        "clean_der_pct": 17.52,
+        "turn_attribution_acc_pct": 65.8,
+        "speaker_switch_acc_pct": 73.1,
+        "diar_rtf": 0.0226
+      },
+      {
+        "meeting_id": "IS1009c",
+        "ref_speakers": 4,
+        "pred_speakers": 4,
+        "der_pct": 60.29,
+        "missed_speech_pct": 7.01,
+        "false_alarm_pct": 8.04,
+        "speaker_confusion_pct": 45.24,
+        "overlap_der_pct": 51.76,
+        "clean_der_pct": 61.36,
+        "turn_attribution_acc_pct": 47.4,
+        "speaker_switch_acc_pct": 70.8,
+        "diar_rtf": 0.0194
+      },
+      {
+        "meeting_id": "IS1009d",
+        "ref_speakers": 4,
+        "pred_speakers": 4,
+        "der_pct": 27.88,
+        "missed_speech_pct": 6.12,
+        "false_alarm_pct": 6.85,
+        "speaker_confusion_pct": 14.91,
+        "overlap_der_pct": 44.66,
+        "clean_der_pct": 23.67,
+        "turn_attribution_acc_pct": 60.5,
+        "speaker_switch_acc_pct": 69.2,
+        "diar_rtf": 0.0223
+      }
+    ]
+  },
+  "tts_closing_the_loop": {
+    "model_id": "facebook/mms-tts-eng",
+    "sampling_rate_hz": 16000,
+    "ttfa_p50_ms": 45.4,
+    "ttfa_p95_ms": 69.2,
+    "tts_rtf": 0.0101,
+    "per_meeting": [
+      {
+        "meeting_id": "EN2002a",
+        "ttfa_ms": 96.1,
+        "full_brief_ms": 320.4,
+        "audio_sec": 11.84,
+        "tts_rtf": 0.0271
+      },
+      {
+        "meeting_id": "EN2002b",
+        "ttfa_ms": 45.9,
+        "full_brief_ms": 101.7,
+        "audio_sec": 11.62,
+        "tts_rtf": 0.0088
+      },
+      {
+        "meeting_id": "EN2002c",
+        "ttfa_ms": 43.4,
+        "full_brief_ms": 97.8,
+        "audio_sec": 11.47,
+        "tts_rtf": 0.0085
+      },
+      {
+        "meeting_id": "EN2002d",
+        "ttfa_ms": 45.3,
+        "full_brief_ms": 101.1,
+        "audio_sec": 11.71,
+        "tts_rtf": 0.0086
+      },
+      {
+        "meeting_id": "ES2004a",
+        "ttfa_ms": 46.3,
+        "full_brief_ms": 102.8,
+        "audio_sec": 12.02,
+        "tts_rtf": 0.0086
+      },
+      {
+        "meeting_id": "ES2004b",
+        "ttfa_ms": 44.0,
+        "full_brief_ms": 100.3,
+        "audio_sec": 11.79,
+        "tts_rtf": 0.0085
+      },
+      {
+        "meeting_id": "ES2004c",
+        "ttfa_ms": 45.1,
+        "full_brief_ms": 98.4,
+        "audio_sec": 11.31,
+        "tts_rtf": 0.0087
+      },
+      {
+        "meeting_id": "ES2004d",
+        "ttfa_ms": 43.7,
+        "full_brief_ms": 100.8,
+        "audio_sec": 11.81,
+        "tts_rtf": 0.0085
+      },
+      {
+        "meeting_id": "IS1009a",
+        "ttfa_ms": 45.9,
+        "full_brief_ms": 99.3,
+        "audio_sec": 11.33,
+        "tts_rtf": 0.0088
+      },
+      {
+        "meeting_id": "IS1009b",
+        "ttfa_ms": 45.4,
+        "full_brief_ms": 102.0,
+        "audio_sec": 11.9,
+        "tts_rtf": 0.0086
+      },
+      {
+        "meeting_id": "IS1009c",
+        "ttfa_ms": 47.2,
+        "full_brief_ms": 103.3,
+        "audio_sec": 12.1,
+        "tts_rtf": 0.0085
+      },
+      {
+        "meeting_id": "IS1009d",
+        "ttfa_ms": 42.6,
+        "full_brief_ms": 103.8,
+        "audio_sec": 12.75,
+        "tts_rtf": 0.0081
+      }
+    ]
+  }
+}

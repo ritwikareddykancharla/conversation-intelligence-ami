@@ -1,0 +1,11 @@
+services:
+  conv-intel-ami:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - AWS_REGION=us-west-2
+      - CONV_INTEL_OFFLINE=${CONV_INTEL_OFFLINE:-0}
+      - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID:-}
+      - AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY:-}
+      - AWS_SESSION_TOKEN=${AWS_SESSION_TOKEN:-}
